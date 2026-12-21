@@ -37,7 +37,7 @@ import requests
 import pandas as pd
 import numpy as np
 
-try:  # Charge le fichier .env en local (sans effet sur GitHub Actions)
+try:  # Load the local .env file (no effect on GitHub Actions)
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
@@ -58,7 +58,7 @@ CONFIG = {
     "LFB_DATASTORE_API":     "https://data.london.gov.uk/api/v2/dataset/{slug}",
     "LFB_MOB_SLUG":          "london-fire-brigade-mobilisation-records",
     "LFB_INC_SLUG":          "london-fire-brigade-incident-records",
-    "KPI_WINDOW_DAYS":       30,       # Fenêtre glissante des KPIs (derniers jours publiés)
+    "KPI_WINDOW_DAYS":       30,       # Rolling KPI window (latest published days)
     
     # Met Office DataHub
     "MET_OFFICE_BASE":       "https://data.hub.api.metoffice.gov.uk/sitespecific/v0",
@@ -190,8 +190,8 @@ class APIClient:
 
 def parse_dates(series: pd.Series) -> pd.Series:
     """
-    Convertit une colonne de dates en essayant les formats publiés par la LFB
-    (ISO, JJ/MM/AAAA, MM/JJ/AAAA selon les fichiers) et garde le plus fiable.
+    Parse a date column by trying the formats used in LFB files
+    (ISO, DD/MM/YYYY or MM/DD/YYYY depending on the file) and keep the best match.
     """
     formats = ["ISO8601", "%d/%m/%Y %H:%M", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y",
                "%m/%d/%Y", "%m/%d/%Y %H:%M"]
@@ -209,13 +209,13 @@ def parse_dates(series: pd.Series) -> pd.Series:
 
 class LFBDataSource:
     """
-    Récupère les derniers fichiers publiés par la LFB sur le London Datastore.
+    Fetches the latest files published by the LFB on the London Datastore.
 
-    Le Datastore n'expose pas de requête ligne à ligne : chaque jeu de données
-    est une liste de fichiers (CSV ou XLSX) mis à jour chaque mois. On lit donc
-    les métadonnées du jeu (API v2), on prend le fichier qui couvre la période
-    la plus récente, on le télécharge (sauf s'il est déjà en cache avec le même
-    hash) et on calcule les KPIs sur la dernière fenêtre disponible.
+    The Datastore does not offer row-level queries: each dataset is a list of
+    files (CSV or XLSX) updated every month. So we read the dataset metadata
+    (API v2), pick the file covering the most recent period, download it
+    (unless a cached copy with the same hash exists) and compute the KPIs on
+    the latest window available.
 
     API : https://data.london.gov.uk/api/v2/dataset/<slug>
     """
@@ -232,16 +232,16 @@ class LFBDataSource:
         self.raw_dir = CONFIG["DATA_DIR"] / "raw"
         self.raw_dir.mkdir(parents=True, exist_ok=True)
 
-    # ── Métadonnées et téléchargement ──
+    # ── Metadata and download ──
 
     def latest_resource(self, slug: str) -> Optional[dict]:
-        """Ressource (fichier) du jeu `slug` couvrant la période la plus récente."""
+        """Resource (file) of dataset `slug` covering the most recent period."""
         meta = self.client.get(
             CONFIG["LFB_DATASTORE_API"].format(slug=slug),
             cache_key=f"datastore_meta_{slug}_{datetime.utcnow().strftime('%Y%m%d')}",
         )
         if not meta or not meta.get("resources"):
-            log.error(f"London Datastore : métadonnées indisponibles pour {slug}")
+            log.error(f"London Datastore: metadata unavailable for {slug}")
             return None
 
         candidates = [
@@ -250,22 +250,22 @@ class LFBDataSource:
             and r.get("url", "").lower().split("?")[0].endswith((".csv", ".xlsx"))
         ]
         if not candidates:
-            log.error(f"London Datastore : aucun fichier de données pour {slug}")
+            log.error(f"London Datastore: no data file for {slug}")
             return None
         return max(candidates, key=lambda r: r["temporal_coverage_to"])
 
     def download(self, resource: dict) -> Optional[Path]:
-        """Télécharge la ressource, ou réutilise la copie locale si le hash n'a pas changé."""
+        """Download the resource, or reuse the local copy if its hash has not changed."""
         filename = requests.utils.unquote(resource["url"].rsplit("/", 1)[-1])
         target = self.raw_dir / filename
         hash_file = target.with_name(target.name + ".hash")
         remote_hash = resource.get("check_hash", "")
 
         if target.exists() and hash_file.exists() and hash_file.read_text() == remote_hash:
-            log.info(f"Fichier à jour, pas de téléchargement : {filename}")
+            log.info(f"File up to date, no download needed: {filename}")
             return target
 
-        log.info(f"Téléchargement de {filename} ({resource.get('check_size', 0) / 1e6:.0f} Mo)...")
+        log.info(f"Downloading {filename} ({resource.get('check_size', 0) / 1e6:.0f} MB)...")
         tmp = target.with_name(target.name + ".part")
         try:
             with self.client.session.get(resource["url"], stream=True, timeout=300) as r:
@@ -274,7 +274,7 @@ class LFBDataSource:
                     for chunk in r.iter_content(chunk_size=1 << 20):
                         f.write(chunk)
         except requests.exceptions.RequestException as e:
-            log.error(f"Échec du téléchargement de {filename} : {e}")
+            log.error(f"Download failed for {filename}: {e}")
             tmp.unlink(missing_ok=True)
             return target if target.exists() else None
 
@@ -289,7 +289,7 @@ class LFBDataSource:
         if path.suffix.lower() == ".csv":
             return pd.read_csv(path, usecols=lambda c: c.lstrip("\ufeff") in columns,
                                dtype=str, encoding="utf-8-sig")
-        # XLSX : lecture en flux pour limiter la mémoire
+        # XLSX: streamed read to limit memory use
         from openpyxl import load_workbook
         wb = load_workbook(path, read_only=True, data_only=True)
         rows = wb.worksheets[0].iter_rows(values_only=True)
@@ -300,7 +300,7 @@ class LFBDataSource:
         return pd.DataFrame(data, columns=[header[i] for i in idx]).astype(str)
 
     def fetch_latest_mobilisations(self) -> Optional[pd.DataFrame]:
-        """Mobilisations du dernier fichier publié, avec dates et durées typées."""
+        """Mobilisations from the latest published file, with parsed dates and durations."""
         log.info("Fetching LFB mobilisation data...")
         resource = self.latest_resource(CONFIG["LFB_MOB_SLUG"])
         path = self.download(resource) if resource else None
@@ -319,7 +319,7 @@ class LFBDataSource:
         return df
 
     def fetch_latest_incidents(self) -> Optional[pd.DataFrame]:
-        """Incidents du dernier fichier publié (type d'incident et date d'appel)."""
+        """Incidents from the latest published file (incident type and call date)."""
         log.info("Fetching LFB incident data...")
         resource = self.latest_resource(CONFIG["LFB_INC_SLUG"])
         path = self.download(resource) if resource else None
@@ -336,10 +336,10 @@ class LFBDataSource:
 
     def compute_live_kpis(self, df_mob: pd.DataFrame, df_inc: Optional[pd.DataFrame] = None) -> dict:
         """
-        KPIs sur les `KPI_WINDOW_DAYS` derniers jours de données publiées.
+        KPIs over the last `KPI_WINDOW_DAYS` days of published data.
 
-        Le seuil des 6 minutes s'applique au premier engin arrivé sur les lieux
-        (PumpOrder = 1), comme dans les rapports de performance de la LFB.
+        The 6-minute target applies to the first engine to arrive at the scene
+        (PumpOrder = 1), as in the LFB's performance reports.
         """
         if df_mob is None or df_mob.empty:
             return {}
@@ -370,14 +370,14 @@ class LFBDataSource:
             "data_freshness": "live",
         }
 
-        # Boroughs les plus lents (premier engin, au moins 50 incidents)
+        # Slowest boroughs (first engine, at least 50 incidents)
         by_borough = first.groupby("BoroughName")["AttendanceTimeSeconds"].agg(["mean", "size"])
         by_borough = by_borough[by_borough["size"] >= 50].sort_values("mean", ascending=False)
         kpis["worst_boroughs"] = {
             str(b).title(): round(v / 60, 2) for b, v in by_borough["mean"].head(10).items()
         }
 
-        # Tendance mensuelle sur 12 mois (premier engin)
+        # 12-month monthly trend (first engine)
         all_first = df_mob[df_mob["PumpOrder"] == 1].dropna(subset=["AttendanceTimeSeconds"])
         monthly = all_first.groupby(all_first["DateAndTimeMobilised"].dt.to_period("M"))["AttendanceTimeSeconds"]
         trend = pd.DataFrame({"avg": monthly.mean(), "sla": monthly.apply(lambda s: (s <= 360).mean())}).tail(12)
@@ -387,7 +387,7 @@ class LFBDataSource:
             for m, r in trend.iterrows()
         ]
 
-        # Répartition par type d'incident (fichier incidents, même fenêtre)
+        # Breakdown by incident type (incident file, same window)
         if df_inc is not None and not df_inc.empty:
             inc = df_inc[df_inc["DateOfCall"] > start.normalize()]
             if not inc.empty:
@@ -635,11 +635,11 @@ class TfLDataSource:
 
 # ── SOURCE 4: ONS CENSUS 2021 (via Nomis) ─────────────────────────────────────
 
-# Recensement 2021 (ONS), tables TS001 (résidents) et TS006 (densité), au 21 mars 2021.
-# Source : https://www.nomisweb.co.uk/sources/census_2021_ts — copie de secours
-# utilisée quand l'API Nomis ne répond pas. Superficie = population / densité.
+# Census 2021 (ONS), tables TS001 (residents) and TS006 (density), as at 21 March 2021.
+# Source: https://www.nomisweb.co.uk/sources/census_2021_ts — fallback copy
+# used when the Nomis API does not respond. Area = population / density.
 CENSUS_2021_BOROUGHS = {
-    # code: (nom, résidents, densité hab./km²)
+    # code: (name, residents, density per km²)
     "E09000001": ("City of London", 8583, 2975.0),
     "E09000002": ("Barking and Dagenham", 218869, 6065.8),
     "E09000003": ("Barnet", 389344, 4488.7),
@@ -678,8 +678,8 @@ CENSUS_2021_BOROUGHS = {
 
 class ONSDataSource:
     """
-    Population et densité des 33 boroughs (recensement 2021) via l'API Nomis.
-    Docs : https://www.nomisweb.co.uk/api/v01/help — pas de clé nécessaire.
+    Population and density of the 33 boroughs (Census 2021) via the Nomis API.
+    Docs: https://www.nomisweb.co.uk/api/v01/help — no key needed.
     """
 
     def __init__(self):
@@ -696,7 +696,7 @@ class ONSDataSource:
             df = pd.read_csv(StringIO(r.text), dtype={"GEOGRAPHY_CODE": str})
             return df[df["GEOGRAPHY_CODE"].str.startswith("E09")]
         except Exception as e:
-            log.warning(f"Nomis {dataset} indisponible : {e}")
+            log.warning(f"Nomis {dataset} unavailable: {e}")
             return None
 
     def fetch_borough_demographics(self) -> Optional[dict]:
@@ -705,10 +705,10 @@ class ONSDataSource:
         if cached:
             return cached
 
-        pop = self._nomis_csv("NM_2021_1", "&c2021_restype_3=0")   # TS001, total résidents
-        dens = self._nomis_csv("NM_2026_1")                         # TS006, densité
+        pop = self._nomis_csv("NM_2021_1", "&c2021_restype_3=0")   # TS001, all usual residents
+        dens = self._nomis_csv("NM_2026_1")                         # TS006, density
         if pop is None or dens is None or len(pop) != 33 or len(dens) != 33:
-            log.warning("Nomis indisponible — utilisation de la copie locale du recensement 2021")
+            log.warning("Nomis unavailable — using the local copy of the 2021 census")
             return self._embedded_demographics()
 
         pop_by = dict(zip(pop["GEOGRAPHY_CODE"], pop["OBS_VALUE"]))

@@ -1,16 +1,16 @@
 # LFB Intelligence Pipeline
 # ─────────────────────────────────────────────────────────────────────────────
-# Lance le pipeline automatiquement :
-#   - toutes les 6 heures (UTC : 00:00, 06:00, 12:00, 18:00)
-#   - à chaque push sur main qui touche le code
-#   - à la main depuis l'onglet Actions (workflow_dispatch)
+# Runs the pipeline automatically:
+#   - every 6 hours (UTC: 00:00, 06:00, 12:00, 18:00)
+#   - on every push to main that touches the code
+#   - manually from the Actions tab (workflow_dispatch)
 #
-# Secrets (Settings → Secrets and variables → Actions) :
-#   - MET_OFFICE_API_KEY        météo live (sinon estimation saisonnière)
-#   - TFL_APP_KEY               optionnel
-#   - NOTION_API_KEY            optionnel, active la synchro Notion
-#   - NOTION_DASHBOARD_PAGE_ID  page Notion à mettre à jour (requis pour la synchro)
-# Tous sont facultatifs : sans eux, le pipeline tourne avec ses données de secours.
+# Secrets (Settings → Secrets and variables → Actions):
+#   - MET_OFFICE_API_KEY        live weather (otherwise a seasonal estimate)
+#   - TFL_APP_KEY               optional
+#   - NOTION_API_KEY            optional, enables the Notion sync
+#   - NOTION_DASHBOARD_PAGE_ID  Notion page to update (required for the sync)
+# All are optional: without them, the pipeline runs on its fallback data.
 # ─────────────────────────────────────────────────────────────────────────────
 
 name: LFB Intelligence Pipeline
@@ -28,8 +28,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # publication sur la branche gh-pages
-  issues: write     # ouverture d'une issue en cas d'échec
+  contents: write   # publish to the gh-pages branch
+  issues: write     # open an issue when a run fails
 
 concurrency:
   group: lfb-pipeline
@@ -59,8 +59,8 @@ jobs:
         id: day
         run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
 
-      # Les fichiers LFB (~180 Mo) changent une fois par mois : on les garde en
-      # cache pour ne pas les retélécharger à chaque run (le hash est revérifié).
+      # LFB files (~180 MB) change once a month: keep them in the cache so they
+      # are not downloaded on every run (their hash is still checked).
       - name: Restore LFB raw files
         uses: actions/cache@v4
         with:
@@ -80,11 +80,11 @@ jobs:
           NOTION_DASHBOARD_PAGE_ID: ${{ secrets.NOTION_DASHBOARD_PAGE_ID }}
         run: |
           if [ -z "$NOTION_API_KEY" ] || [ -z "$NOTION_DASHBOARD_PAGE_ID" ]; then
-            echo "Secrets Notion absents : synchro ignorée."
+            echo "Notion secrets not set: skipping sync."
             exit 0
           fi
           python notion_sync.py --page-id "$NOTION_DASHBOARD_PAGE_ID"
-        continue-on-error: true   # Notion indisponible ne doit pas casser le run
+        continue-on-error: true   # Notion being down must not fail the run
 
       - name: Upload dashboard data as artifact
         uses: actions/upload-artifact@v4
@@ -93,7 +93,7 @@ jobs:
           path: output/dashboard_data.json
           retention-days: 30
 
-      - name: Build site (rapport + données live)
+      - name: Build site (report + live data)
         run: |
           mkdir -p site
           cp -r docs/. site/
@@ -123,6 +123,6 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: `[ALERT] LFB Pipeline Failed - ${new Date().toISOString()}`,
-              body: `Le pipeline a échoué (run #${context.runNumber}).\n\nLogs : ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              body: `The pipeline failed (run #${context.runNumber}).\n\nLogs: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
               labels: ['pipeline-failure']
             })

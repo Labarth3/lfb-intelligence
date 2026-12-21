@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 import requests
 
-try:  # Charge le fichier .env en local (sans effet sur GitHub Actions)
+try:  # Load the local .env file (no effect on GitHub Actions)
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:

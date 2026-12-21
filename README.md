@@ -1,161 +1,161 @@
-# Les pompiers de Londres arrivent-ils à temps ?
+# Do London's firefighters arrive in time?
 
-![Bannière du projet](docs/img/banner.png)
+![Project banner](docs/img/banner.png)
 
-**En bref :** j'ai analysé 15 ans d'interventions des pompiers de Londres (la *London Fire Brigade*, ou LFB) pour comprendre pourquoi ils mettent parfois plus de 6 minutes à arriver, et ce qui pourrait être fait pour s'améliorer. J'ai ensuite automatisé le suivi : un programme récupère plusieurs fois par jour les dernières données publiques et recalcule les indicateurs, sans intervention humaine.
+**In short:** I analysed 15 years of London Fire Brigade (LFB) call-outs to understand why fire engines sometimes take more than 6 minutes to arrive, and what could be done about it. I then automated the follow-up: a program fetches the latest public data several times a day and recalculates the indicators, with no manual work.
 
-| Je veux… | Où aller |
+| I want to… | Go to |
 | --- | --- |
-| Lire les résultats, sans technique | [Le rapport interactif](https://labarth3.github.io/lfb-intelligence/) |
-| Voir le détail chiffré des recommandations | [Le rapport enrichi](https://labarth3.github.io/lfb-intelligence/enhanced-report.html) |
-| Voir les casernes sur une carte | [Carte des casernes](https://labarth3.github.io/LFB-Map/) · [Carte densité et casernes](https://labarth3.github.io/LFB_London_Density_Heatmap/) |
-| Comprendre le code | [La partie technique](#partie-technique) plus bas |
+| Read the findings, no technical background needed | [Interactive report](https://labarth3.github.io/lfb-intelligence/) |
+| See the costed recommendations in detail | [Extended report](https://labarth3.github.io/lfb-intelligence/enhanced-report.html) |
+| See the fire stations on a map | [Fire station map](https://labarth3.github.io/LFB-Map/) · [Population density and stations map](https://labarth3.github.io/LFB_London_Density_Heatmap/) |
+| Understand the code | [Technical section](#technical-section) below |
 
 ---
 
-## Le contexte
+## Background
 
-La London Fire Brigade est l'un des plus grands services d'incendie au monde : une centaine de casernes pour près de 9 millions d'habitants. Son objectif est que **le premier camion arrive en moins de 6 minutes** après l'appel.
+The London Fire Brigade is one of the largest fire and rescue services in the world: around a hundred fire stations serving almost 9 million people. Its target is for **the first fire engine to arrive within 6 minutes** of the emergency call.
 
-La LFB publie librement le détail de chacune de ses interventions depuis 2009. Ce projet utilise ces données : **2,67 millions de sorties de camions**, avec pour chacune l'heure de l'appel, le quartier, la caserne de départ et les temps de trajet.
+The LFB publishes the details of every call-out since 2009 as open data. This project uses that data: **2.67 million fire engine dispatches**, each with the time of the call, the area, the station the engine came from and how long it took.
 
-Le projet a été réalisé pendant ma formation **Data Analyst chez DataScientest** (février 2026, équipe de 4 personnes), puis je l'ai prolongé seul avec la partie automatisée.
+The project started during my **Data Analyst training at DataScientest** (February 2026, team of 4). I then extended it on my own with the automated part.
 
-## Ce que j'ai trouvé
+## What I found
 
-| Ce qu'on mesure | Résultat |
+| What is measured | Result |
 | --- | --- |
-| Temps moyen pour arriver sur place | **5 min 54 s** |
-| Interventions où l'objectif des 6 minutes est tenu | **60 %** (4 sur 10 arrivent en retard) |
-| Part des appels qui sont de fausses alarmes | **52 %**, soit environ 39 millions de livres par an |
-| Écart entre le centre de Londres et la périphérie | **48 secondes** de plus en périphérie |
+| Average time to arrive at the scene | **5 min 54 s** |
+| Call-outs meeting the 6-minute target | **60%** (4 in 10 arrive late) |
+| Share of calls that are false alarms | **52%**, costing around £39 million a year |
+| Gap between central London and the outskirts | **48 seconds** slower on the outskirts |
 
-**Les quatre leçons principales :**
+**Four main lessons:**
 
-1. **Le retard vient surtout de la route.** Le trajet représente environ 78 % du temps total. Ce qui compte le plus, c'est donc la distance entre la caserne et l'incident, pas la rapidité des pompiers à partir.
-2. **Les fausses alarmes mobilisent énormément de moyens.** Plus d'un appel sur deux. Elles sont plus fréquentes dans les quartiers défavorisés, probablement parce que les systèmes d'alarme y sont plus anciens.
-3. **La périphérie est désavantagée par construction.** Les casernes y sont plus espacées : aucune organisation interne ne peut compenser cette distance.
-4. **Les embouteillages pèsent lourd.** Aux heures de pointe, il faut compter 25 à 45 secondes de plus.
+1. **Most of the delay is on the road.** Driving accounts for about 78% of the total time. What matters most is the distance between the station and the incident, not how fast crews leave the station.
+2. **False alarms tie up a lot of resources.** More than one call in two. They are more common in deprived areas, probably because alarm systems there are older.
+3. **The outskirts are at a structural disadvantage.** Stations are further apart, and no internal reorganisation can make up for that distance.
+4. **Traffic matters.** At rush hour, response times grow by 25 to 45 seconds.
 
-**Un constat surprenant :** en 2014, Londres a fermé 10 casernes pour faire des économies. Or ces casernes étaient parmi les plus rapides (5,2 minutes en moyenne, contre 5,9 pour celles restées ouvertes).
+**A surprising finding:** in 2014, London closed 10 fire stations to save money. Yet these were among the fastest stations (5.2 minutes on average, against 5.9 for those that stayed open).
 
-À partir de ces constats, je propose **six actions chiffrées** (camions mobiles en périphérie, double vérification des alarmes, itinéraires tenant compte du trafic…) qui pourraient faire passer le taux de réussite de **60 % à 72 %** d'ici 2030. Tout est détaillé dans le [rapport enrichi](https://labarth3.github.io/lfb-intelligence/enhanced-report.html).
+Based on these findings, I propose **six costed actions** (mobile units on the outskirts, a second check before responding to automatic alarms, traffic-aware routing…) that could raise the share of call-outs on target from **60% to 72%** by 2030. Everything is detailed in the [extended report](https://labarth3.github.io/lfb-intelligence/enhanced-report.html).
 
-## Comment fonctionne le suivi automatique
+## How the automated monitoring works
 
 ```
-  Données publiques             Programme (pipeline.py)          Résultats
+  Public data                   Program (pipeline.py)             Results
  ─────────────────────        ─────────────────────────        ─────────────────────
-  Pompiers de Londres  ──┐
-  Météo (Met Office)   ──┤──▶  récupère, nettoie,        ──▶   indicateurs à jour
-  Trafic (TfL)         ──┤     calcule les indicateurs         sur le site et Notion
+  London Fire Brigade  ──┐
+  Weather (Met Office) ──┤──▶  fetches, cleans,          ──▶   up-to-date indicators
+  Traffic (TfL)        ──┤     computes the indicators         on the website and Notion
   Population (ONS)     ──┘
 ```
 
-Toutes les 6 heures, GitHub lance automatiquement le programme. Il :
+Every 6 hours, GitHub runs the program automatically. It:
 
-1. **récupère** le dernier fichier publié par les pompiers de Londres, ainsi que la météo, le trafic et la population de chaque quartier ;
-2. **calcule** les indicateurs du dernier mois disponible : temps moyen, part des interventions sous 6 minutes, quartiers les plus lents, évolution sur 12 mois ;
-3. **publie** les résultats sur le site du projet et, si c'est configuré, dans un tableau de bord Notion.
+1. **fetches** the latest file published by the London Fire Brigade, along with the weather, traffic and the population of each borough;
+2. **computes** the indicators for the latest month available: average response time, share of call-outs within 6 minutes, slowest boroughs, 12-month trend;
+3. **publishes** the results on the project website and, if configured, on a Notion dashboard.
 
-Si une source ne répond pas, le programme utilise une valeur de secours au lieu de s'arrêter.
+If a source does not respond, the program uses a fallback value instead of stopping.
 
-## Ma contribution dans l'équipe
+## My contribution to the team
 
-- Préparation des données récentes (2021 à 2025), dont le format avait changé.
-- Assemblage de tous les fichiers de 2009 à 2025 en un seul jeu cohérent.
-- **Croisement des deux sources** : les incidents (ce qui s'est passé) et les mobilisations (quels camions sont partis, et en combien de temps). C'est cette étape qui rend possible toute l'analyse.
-- Vérification de la qualité des données par des graphiques.
-- Tableau de bord Power BI sur l'activité opérationnelle.
-- Seul ensuite : le suivi automatique, les rapports interactifs et les cartes.
+- Prepared the recent data (2021 to 2025), whose format had changed.
+- Combined every file from 2009 to 2025 into one consistent dataset.
+- **Joined the two sources**: incidents (what happened) and mobilisations (which engines were sent, and how long they took). This is the step that makes the whole analysis possible.
+- Checked data quality with charts.
+- Built a Power BI dashboard on operational activity.
+- Then, on my own: the automated monitoring, the interactive reports and the maps.
 
-## Petit lexique
+## Glossary
 
-| Mot | Signification |
+| Term | Meaning |
 | --- | --- |
-| **LFB** | London Fire Brigade, les pompiers de Londres |
-| **Borough** | Arrondissement de Londres (il y en a 33) |
-| **Mobilisation** | Le départ d'un camion vers un incident. Un incident peut en mobiliser plusieurs. |
-| **Temps de réponse** | Temps entre l'appel et l'arrivée du premier camion sur place |
-| **Inner / Outer London** | Le centre de Londres / la périphérie |
-| **Pipeline** | Programme qui enchaîne automatiquement récupération, nettoyage et calcul des données |
-| **API** | Adresse web qui fournit des données à un programme plutôt qu'à un humain |
+| **LFB** | London Fire Brigade |
+| **Borough** | One of London's 33 local districts |
+| **Mobilisation** | One fire engine sent to an incident. An incident can involve several. |
+| **Response time** | Time between the call and the arrival of the first fire engine |
+| **Inner / Outer London** | Central London / the outskirts |
+| **Pipeline** | A program that automatically chains fetching, cleaning and computing data |
+| **API** | A web address that serves data to a program rather than to a person |
 
 ---
 
-## Partie technique
+## Technical section
 
-### Contenu du dépôt
+### Repository contents
 
 ```
-├── pipeline.py                 Le programme principal : collecte, calculs, export
-├── notion_sync.py              Publication des indicateurs dans Notion
-├── requirements.txt            Bibliothèques Python nécessaires
-├── .env.template               Modèle de fichier pour les clés d'accès
+├── pipeline.py                 Main program: data collection, calculations, export
+├── notion_sync.py              Publishes the indicators to Notion
+├── requirements.txt            Required Python libraries
+├── .env.template               Template for the access keys
 ├── notebooks/
-│   └── 01_fusion_incidents_mobilisations.ipynb   Croisement des deux sources (Google Colab)
-├── docs/                       Le site : rapports interactifs et visuels
+│   └── 01_merge_incidents_mobilisations.ipynb   Joining the two sources (Google Colab)
+├── docs/                       The website: interactive reports and images
 └── .github/workflows/
-    └── lfb_pipeline.yml        Lancement automatique toutes les 6 heures
+    └── lfb_pipeline.yml        Automatic run every 6 hours
 ```
 
-### Lancer le projet sur son ordinateur
+### Running the project on your computer
 
-Il faut Python 3.11 ou plus récent.
+Requires Python 3.11 or later.
 
 ```bash
 git clone https://github.com/Labarth3/lfb-intelligence.git
 cd lfb-intelligence
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.template .env          # facultatif : y mettre ses clés d'accès
+cp .env.template .env          # optional: add your access keys
 
-python pipeline.py             # lance tout
-python pipeline.py --source weather   # une seule source
-python pipeline.py --dry-run   # récupère sans rien enregistrer
+python pipeline.py             # full run
+python pipeline.py --source weather   # a single source
+python pipeline.py --dry-run   # fetch without saving anything
 ```
 
-Les résultats sont écrits dans `output/dashboard_data.json`, l'historique dans `data/lfb_live.db` (SQLite) et le journal dans `logs/`.
+Results are written to `output/dashboard_data.json`, the history to `data/lfb_live.db` (SQLite) and the log to `logs/`.
 
-### Détail des calculs
+### How the indicators are computed
 
-- **Source LFB** : le programme lit le catalogue du [London Datastore](https://data.london.gov.uk/dataset/london-fire-brigade-mobilisation-records), choisit le fichier le plus récent (CSV ou Excel), ne le télécharge que s'il a changé, puis travaille sur les 30 derniers jours publiés.
-- **Seuil des 6 minutes** : mesuré sur le premier camion arrivé (`PumpOrder = 1`), comme dans les rapports officiels de la LFB.
-- **Indicateurs** : moyenne, médiane et 90e centile du temps de réponse, part sous 6 minutes, temps de trajet et de départ, quartiers les plus lents, tendance mensuelle, répartition des types d'incidents.
-- **Population** : recensement 2021 de l'ONS (tables TS001 et TS006) via l'API [Nomis](https://www.nomisweb.co.uk/sources/census_2021_ts).
-- **Valeurs de secours** : moyennes saisonnières pour la météo, heure de la journée pour le trafic, copie des chiffres officiels du recensement.
+- **LFB data**: the program reads the [London Datastore](https://data.london.gov.uk/dataset/london-fire-brigade-mobilisation-records) catalogue, picks the most recent file (CSV or Excel), downloads it only if it has changed, then works on the last 30 days published.
+- **6-minute target**: measured on the first engine to arrive (`PumpOrder = 1`), as in the LFB's official performance reports.
+- **Indicators**: mean, median and 90th percentile response time, share within 6 minutes, travel and turnout times, slowest boroughs, monthly trend, breakdown by incident type.
+- **Population**: ONS Census 2021 (tables TS001 and TS006) via the [Nomis](https://www.nomisweb.co.uk/sources/census_2021_ts) API.
+- **Fallback values**: seasonal averages for weather, time of day for traffic, a copy of the official census figures.
 
-### Clés d'accès pour le lancement automatique
+### Access keys for the automated run
 
-Toutes sont facultatives. À ajouter dans **Settings → Secrets and variables → Actions → New repository secret** :
+All of them are optional. Add them under **Settings → Secrets and variables → Actions → New repository secret**:
 
-| Nom | À quoi ça sert | Où l'obtenir |
+| Name | Purpose | Where to get it |
 | --- | --- | --- |
-| `MET_OFFICE_API_KEY` | Météo en direct | [datahub.metoffice.gov.uk](https://datahub.metoffice.gov.uk), API *Site Specific*, gratuite |
-| `TFL_APP_KEY` | Plus d'appels autorisés vers l'API trafic | [api-portal.tfl.gov.uk](https://api-portal.tfl.gov.uk) |
-| `NOTION_API_KEY` | Publication dans Notion | [notion.so/my-integrations](https://www.notion.so/my-integrations), puis partager la page avec l'intégration |
-| `NOTION_DASHBOARD_PAGE_ID` | Page Notion à mettre à jour | Identifiant à la fin de l'adresse de la page |
+| `MET_OFFICE_API_KEY` | Live weather | [datahub.metoffice.gov.uk](https://datahub.metoffice.gov.uk), *Site Specific* API, free |
+| `TFL_APP_KEY` | Higher request limit on the traffic API | [api-portal.tfl.gov.uk](https://api-portal.tfl.gov.uk) |
+| `NOTION_API_KEY` | Publishing to Notion | [notion.so/my-integrations](https://www.notion.so/my-integrations), then share the page with the integration |
+| `NOTION_DASHBOARD_PAGE_ID` | Notion page to update | The ID at the end of the page's address |
 
 ### Sources
 
-- Pompiers de Londres : [incidents](https://data.london.gov.uk/dataset/london-fire-brigade-incident-records) et [mobilisations](https://data.london.gov.uk/dataset/london-fire-brigade-mobilisation-records), London Datastore, licence Open Government
-- Met Office DataHub (météo), TfL Unified API (trafic), ONS recensement 2021 (population), indice de défavorisation IMD 2019, rapport d'inspection HMICFRS 2024
+- London Fire Brigade: [incident records](https://data.london.gov.uk/dataset/london-fire-brigade-incident-records) and [mobilisation records](https://data.london.gov.uk/dataset/london-fire-brigade-mobilisation-records), London Datastore, Open Government Licence
+- Met Office DataHub (weather), TfL Unified API (traffic), ONS Census 2021 (population), English Indices of Deprivation 2019, HMICFRS 2024 inspection report
 
-Les fichiers de données bruts (plusieurs Go) ne sont pas stockés dans le dépôt.
+Raw data files (several GB) are not stored in the repository.
 
-### Limites et prochaines étapes
+### Limitations and next steps
 
-- Les pompiers publient leurs données avec environ un mois de décalage : les indicateurs décrivent le dernier mois disponible, pas la journée en cours.
-- L'analyse décrit le passé. Prochaine étape : prédire le temps de réponse selon la météo, le trafic, le quartier et l'heure, et repérer à l'avance les probables fausses alarmes.
+- The LFB publishes its data about a month late, so the indicators describe the latest month available, not the current day.
+- The analysis describes the past. Next step: predict response times from weather, traffic, borough and time of day, and flag likely false alarms in advance.
 
-### Outils
+### Tools
 
-Python (pandas, NumPy, SciPy) · SQLite · Power BI / DAX · Chart.js · Leaflet · GitHub Actions · API Notion
+Python (pandas, NumPy, SciPy) · SQLite · Power BI / DAX · Chart.js · Leaflet · GitHub Actions · Notion API
 
-## Projets liés
+## Related projects
 
-- [LFB-Map](https://github.com/Labarth3/LFB-Map) : carte des 113 casernes, dont les 10 fermées en 2014
-- [LFB London Density Heatmap](https://github.com/Labarth3/LFB_London_Density_Heatmap) : densité de population par quartier croisée avec les casernes
+- [LFB-Map](https://github.com/Labarth3/LFB-Map): map of the 113 fire stations, including the 10 closed in 2014
+- [LFB London Density Heatmap](https://github.com/Labarth3/LFB_London_Density_Heatmap): population density by borough, overlaid with the fire stations
 
 ---
 
