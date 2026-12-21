@@ -392,7 +392,10 @@ class LFBDataSource:
             inc = df_inc[df_inc["DateOfCall"] > start.normalize()]
             if not inc.empty:
                 shares = inc["IncidentGroup"].value_counts(normalize=True)
-                kpis["incident_type_pct"] = {str(k): round(v * 100, 1) for k, v in shares.items()}
+                kpis["incident_type_pct"] = {
+                    str(k): round(v * 100, 1) for k, v in shares.items()
+                    if str(k).strip().upper() not in ("NULL", "NONE", "NAN", "")
+                }
 
         return kpis
 
@@ -579,7 +582,7 @@ class TfLDataSource:
         
         # TfL road traffic disruption API
         data = self.client.get(
-            "/Road/all",
+            "/Road/all/Status",
             params=self.default_params,
             cache_key=f"tfl_roads_{datetime.utcnow().strftime('%Y%m%d_%H')}"
         )
@@ -588,10 +591,12 @@ class TfLDataSource:
             return self._estimate_traffic_level()
         
         if isinstance(data, list):
-            statuses = [d.get("statusSeverityDescription", "Unknown") for d in data]
+            # statusSeverity is "Good" when traffic flows normally, otherwise
+            # "Minor", "Moderate", "Serious", "Severe" or "Closure".
+            statuses = [d.get("statusSeverity", "Unknown") for d in data]
             return {
                 "road_statuses": statuses,
-                "roads_with_disruption": sum(1 for s in statuses if s.lower() not in ["no disruptions", "good"]),
+                "roads_with_disruption": sum(1 for s in statuses if s.lower() != "good"),
                 "congestion_level": self._classify_congestion(statuses),
                 "estimated_travel_impact_seconds": self._estimate_impact(statuses),
                 "source": "tfl_live",
@@ -601,7 +606,7 @@ class TfLDataSource:
         return self._estimate_traffic_level()
     
     def _classify_congestion(self, statuses: list) -> str:
-        disrupted = sum(1 for s in statuses if s.lower() not in ["no disruptions", "good"])
+        disrupted = sum(1 for s in statuses if s.lower() != "good")
         total = len(statuses) or 1
         ratio = disrupted / total
         if ratio > 0.5: return "HIGH"
