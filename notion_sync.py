@@ -17,6 +17,12 @@ from datetime import datetime
 from pathlib import Path
 import requests
 
+try:  # Load the local .env file (no effect on GitHub Actions)
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 log = logging.getLogger("lfb.notion")
 
 NOTION_API_KEY  = os.getenv("NOTION_API_KEY", "")
