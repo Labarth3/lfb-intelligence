@@ -193,6 +193,7 @@ input[type=range]{width:100%;accent-color:var(--fire);background:transparent;mar
 /* ANIMATED */
 .aos{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
 .aos.in{opacity:1;transform:none}
+.dark-tiles{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) grayscale(.4)}
 </style>
 </head>
 <body>
@@ -771,7 +772,7 @@ function setMapLayer(l){currentLayer=l;document.querySelectorAll('.mlb').forEach
 function initMap(){
   if(mapInited)return;mapInited=true;
   mapInstance=L.map('lfb-map',{center:[51.505,-0.09],zoom:10,preferCanvas:true});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:18}).addTo(mapInstance);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19,className:'dark-tiles'}).addTo(mapInstance);
   window._mapCircles=[];
   boroughs.forEach(b=>{
     const r=6+b.incidents/1800;
