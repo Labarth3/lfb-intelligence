@@ -10,7 +10,7 @@ APIs covered:
   1. London Fire Brigade Open Data (London Datastore)
   2. Met Office DataHub (UK weather)
   3. TfL Unified API (London traffic)
-  4. ONS API (demographics)
+  4. ONS Census 2021 via Nomis (demographics)
   5. Notion API (output)
 
 Run:
@@ -55,8 +55,10 @@ CONFIG = {
     "TFL_APP_KEY":           os.getenv("TFL_APP_KEY", ""),  # Optional but increases rate limit
     
     # LFB Open Data (London Datastore) — no auth required
-    "LFB_INCIDENTS_URL":     "https://data.london.gov.uk/api/dataset/london-fire-brigade-incident-records",
-    "LFB_MOB_URL":           "https://data.london.gov.uk/api/dataset/london-fire-brigade-mobilisation-records",
+    "LFB_DATASTORE_API":     "https://data.london.gov.uk/api/v2/dataset/{slug}",
+    "LFB_MOB_SLUG":          "london-fire-brigade-mobilisation-records",
+    "LFB_INC_SLUG":          "london-fire-brigade-incident-records",
+    "KPI_WINDOW_DAYS":       30,       # Fenêtre glissante des KPIs (derniers jours publiés)
     
     # Met Office DataHub
     "MET_OFFICE_BASE":       "https://data.hub.api.metoffice.gov.uk/sitespecific/v0",
@@ -66,7 +68,7 @@ CONFIG = {
     "TFL_BASE":              "https://api.tfl.gov.uk",
     
     # ONS API
-    "ONS_BASE":              "https://api.beta.ons.gov.uk/v1",
+    "NOMIS_BASE":            "https://www.nomisweb.co.uk/api/v01",
     
     # Local paths
     "DATA_DIR":              Path("./data"),
@@ -186,112 +188,212 @@ class APIClient:
         return None
 
 
+def parse_dates(series: pd.Series) -> pd.Series:
+    """
+    Convertit une colonne de dates en essayant les formats publiés par la LFB
+    (ISO, JJ/MM/AAAA, MM/JJ/AAAA selon les fichiers) et garde le plus fiable.
+    """
+    formats = ["ISO8601", "%d/%m/%Y %H:%M", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y",
+               "%m/%d/%Y", "%m/%d/%Y %H:%M"]
+    best = None
+    for fmt in formats:
+        parsed = pd.to_datetime(series, format=fmt, errors="coerce")
+        if best is None or parsed.notna().sum() > best.notna().sum():
+            best = parsed
+        if best.notna().all():
+            break
+    return best
+
+
 # ── SOURCE 1: LFB OPEN DATA ────────────────────────────────────────────────────
 
 class LFBDataSource:
     """
-    Fetches latest incident and mobilisation data from the London Datastore.
-    
-    London Datastore API docs: https://data.london.gov.uk/developers/
-    LFB dataset: https://data.london.gov.uk/dataset/london-fire-brigade-incident-records
+    Récupère les derniers fichiers publiés par la LFB sur le London Datastore.
+
+    Le Datastore n'expose pas de requête ligne à ligne : chaque jeu de données
+    est une liste de fichiers (CSV ou XLSX) mis à jour chaque mois. On lit donc
+    les métadonnées du jeu (API v2), on prend le fichier qui couvre la période
+    la plus récente, on le télécharge (sauf s'il est déjà en cache avec le même
+    hash) et on calcule les KPIs sur la dernière fenêtre disponible.
+
+    API : https://data.london.gov.uk/api/v2/dataset/<slug>
     """
-    
+
+    MOB_COLUMNS = [
+        "IncidentNumber", "BoroughName", "DateAndTimeMobilised",
+        "TurnoutTimeSeconds", "TravelTimeSeconds", "AttendanceTimeSeconds",
+        "PumpOrder", "DeployedFromStation_Name", "DelayCode_Description",
+    ]
+    INC_COLUMNS = ["IncidentNumber", "DateOfCall", "IncidentGroup"]
+
     def __init__(self):
         self.client = APIClient()
-    
-    def fetch_latest_incidents(self, limit: int = 10000) -> Optional[pd.DataFrame]:
-        """Fetch most recent incidents from LFB open data."""
-        log.info("Fetching LFB incident data...")
-        
-        # London Datastore uses the CKAN API format
-        params = {
-            "resource_id": "bf21e3f5-a7eb-4e9c-8fd8-4d5a7dd2a1e7",  # Incident records resource ID
-            "limit": limit,
-            "sort": "DateOfCall DESC",
-        }
-        
-        data = self.client.get(
-            "https://data.london.gov.uk/api/action/datastore_search",
-            params=params,
-            cache_key=f"lfb_incidents_{datetime.utcnow().strftime('%Y%m%d_%H')}"
+        self.raw_dir = CONFIG["DATA_DIR"] / "raw"
+        self.raw_dir.mkdir(parents=True, exist_ok=True)
+
+    # ── Métadonnées et téléchargement ──
+
+    def latest_resource(self, slug: str) -> Optional[dict]:
+        """Ressource (fichier) du jeu `slug` couvrant la période la plus récente."""
+        meta = self.client.get(
+            CONFIG["LFB_DATASTORE_API"].format(slug=slug),
+            cache_key=f"datastore_meta_{slug}_{datetime.utcnow().strftime('%Y%m%d')}",
         )
-        
-        if not data or not data.get("success"):
-            log.error("Failed to fetch LFB incident data")
+        if not meta or not meta.get("resources"):
+            log.error(f"London Datastore : métadonnées indisponibles pour {slug}")
             return None
-        
-        records = data.get("result", {}).get("records", [])
-        if not records:
-            log.warning("No incident records returned")
+
+        candidates = [
+            r for r in meta["resources"].values()
+            if r.get("temporal_coverage_to")
+            and r.get("url", "").lower().split("?")[0].endswith((".csv", ".xlsx"))
+        ]
+        if not candidates:
+            log.error(f"London Datastore : aucun fichier de données pour {slug}")
             return None
-        
-        df = pd.DataFrame(records)
-        log.info(f"Fetched {len(df):,} incident records")
-        return df
-    
-    def fetch_latest_mobilisations(self, limit: int = 10000) -> Optional[pd.DataFrame]:
-        """Fetch most recent mobilisation data."""
+        return max(candidates, key=lambda r: r["temporal_coverage_to"])
+
+    def download(self, resource: dict) -> Optional[Path]:
+        """Télécharge la ressource, ou réutilise la copie locale si le hash n'a pas changé."""
+        filename = requests.utils.unquote(resource["url"].rsplit("/", 1)[-1])
+        target = self.raw_dir / filename
+        hash_file = target.with_name(target.name + ".hash")
+        remote_hash = resource.get("check_hash", "")
+
+        if target.exists() and hash_file.exists() and hash_file.read_text() == remote_hash:
+            log.info(f"Fichier à jour, pas de téléchargement : {filename}")
+            return target
+
+        log.info(f"Téléchargement de {filename} ({resource.get('check_size', 0) / 1e6:.0f} Mo)...")
+        tmp = target.with_name(target.name + ".part")
+        try:
+            with self.client.session.get(resource["url"], stream=True, timeout=300) as r:
+                r.raise_for_status()
+                with open(tmp, "wb") as f:
+                    for chunk in r.iter_content(chunk_size=1 << 20):
+                        f.write(chunk)
+        except requests.exceptions.RequestException as e:
+            log.error(f"Échec du téléchargement de {filename} : {e}")
+            tmp.unlink(missing_ok=True)
+            return target if target.exists() else None
+
+        tmp.replace(target)
+        hash_file.write_text(remote_hash)
+        return target
+
+    # ── Lecture ──
+
+    @staticmethod
+    def _read_table(path: Path, columns: list) -> pd.DataFrame:
+        if path.suffix.lower() == ".csv":
+            return pd.read_csv(path, usecols=lambda c: c.lstrip("\ufeff") in columns,
+                               dtype=str, encoding="utf-8-sig")
+        # XLSX : lecture en flux pour limiter la mémoire
+        from openpyxl import load_workbook
+        wb = load_workbook(path, read_only=True, data_only=True)
+        rows = wb.worksheets[0].iter_rows(values_only=True)
+        header = [str(h).strip() if h is not None else "" for h in next(rows)]
+        idx = [i for i, h in enumerate(header) if h in columns]
+        data = [[row[i] for i in idx] for row in rows if row and any(v is not None for v in row)]
+        wb.close()
+        return pd.DataFrame(data, columns=[header[i] for i in idx]).astype(str)
+
+    def fetch_latest_mobilisations(self) -> Optional[pd.DataFrame]:
+        """Mobilisations du dernier fichier publié, avec dates et durées typées."""
         log.info("Fetching LFB mobilisation data...")
-        
-        params = {
-            "resource_id": "9f7a1b2c-3d4e-5f6a-7b8c-9d0e1f2a3b4c",  # Mobilisation resource ID
-            "limit": limit,
-            "sort": "DateAndTimeMobilised DESC",
-        }
-        
-        data = self.client.get(
-            "https://data.london.gov.uk/api/action/datastore_search",
-            params=params,
-            cache_key=f"lfb_mob_{datetime.utcnow().strftime('%Y%m%d_%H')}"
-        )
-        
-        if not data or not data.get("success"):
-            log.error("Failed to fetch LFB mobilisation data")
+        resource = self.latest_resource(CONFIG["LFB_MOB_SLUG"])
+        path = self.download(resource) if resource else None
+        if path is None:
             return None
-        
-        records = data.get("result", {}).get("records", [])
-        df = pd.DataFrame(records)
-        log.info(f"Fetched {len(df):,} mobilisation records")
+
+        df = self._read_table(path, self.MOB_COLUMNS)
+        df.columns = [c.lstrip("\ufeff") for c in df.columns]
+        df["DateAndTimeMobilised"] = parse_dates(df["DateAndTimeMobilised"])
+        for col in ["TurnoutTimeSeconds", "TravelTimeSeconds", "AttendanceTimeSeconds", "PumpOrder"]:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+        df = df.dropna(subset=["DateAndTimeMobilised"])
+        df.attrs["source_title"] = resource.get("title", path.name)
+        df.attrs["coverage_to"] = resource.get("temporal_coverage_to")
+        log.info(f"Fetched {len(df):,} mobilisation records ({df.attrs['source_title']})")
         return df
-    
-    def compute_live_kpis(self, df_mob: pd.DataFrame) -> dict:
-        """Compute key performance indicators from latest mobilisation data."""
+
+    def fetch_latest_incidents(self) -> Optional[pd.DataFrame]:
+        """Incidents du dernier fichier publié (type d'incident et date d'appel)."""
+        log.info("Fetching LFB incident data...")
+        resource = self.latest_resource(CONFIG["LFB_INC_SLUG"])
+        path = self.download(resource) if resource else None
+        if path is None:
+            return None
+
+        df = self._read_table(path, self.INC_COLUMNS)
+        df.columns = [c.lstrip("\ufeff") for c in df.columns]
+        df["DateOfCall"] = parse_dates(df["DateOfCall"])
+        log.info(f"Fetched {len(df):,} incident records")
+        return df.dropna(subset=["DateOfCall"])
+
+    # ── KPIs ──
+
+    def compute_live_kpis(self, df_mob: pd.DataFrame, df_inc: Optional[pd.DataFrame] = None) -> dict:
+        """
+        KPIs sur les `KPI_WINDOW_DAYS` derniers jours de données publiées.
+
+        Le seuil des 6 minutes s'applique au premier engin arrivé sur les lieux
+        (PumpOrder = 1), comme dans les rapports de performance de la LFB.
+        """
         if df_mob is None or df_mob.empty:
             return {}
-        
-        # Ensure numeric types
-        for col in ["AttendanceTimeSeconds", "TravelTimeSeconds", "TurnoutTimeSeconds"]:
-            if col in df_mob.columns:
-                df_mob[col] = pd.to_numeric(df_mob[col], errors="coerce")
-        
-        if "AttendanceTimeSeconds" not in df_mob.columns:
+
+        end = df_mob["DateAndTimeMobilised"].max()
+        start = end - timedelta(days=CONFIG["KPI_WINDOW_DAYS"])
+        window = df_mob[df_mob["DateAndTimeMobilised"] > start]
+        first = window[(window["PumpOrder"] == 1)].dropna(subset=["AttendanceTimeSeconds"])
+        if first.empty:
             return {}
-        
-        df_valid = df_mob.dropna(subset=["AttendanceTimeSeconds"])
-        
+
+        att = first["AttendanceTimeSeconds"]
         kpis = {
-            "avg_attendance_seconds": round(df_valid["AttendanceTimeSeconds"].mean(), 1),
-            "avg_attendance_minutes": round(df_valid["AttendanceTimeSeconds"].mean() / 60, 2),
-            "median_attendance_seconds": round(df_valid["AttendanceTimeSeconds"].median(), 1),
-            "total_mobilisations": len(df_mob),
-            "within_6min_count": int((df_valid["AttendanceTimeSeconds"] <= 360).sum()),
-            "within_6min_pct": round((df_valid["AttendanceTimeSeconds"] <= 360).mean() * 100, 1),
-            "avg_travel_seconds": round(df_valid.get("TravelTimeSeconds", pd.Series()).mean(), 1) if "TravelTimeSeconds" in df_valid.columns else None,
-            "avg_turnout_seconds": round(df_valid.get("TurnoutTimeSeconds", pd.Series()).mean(), 1) if "TurnoutTimeSeconds" in df_valid.columns else None,
+            "period_start": start.strftime("%Y-%m-%d"),
+            "period_end": end.strftime("%Y-%m-%d"),
+            "source_file": df_mob.attrs.get("source_title"),
+            "avg_attendance_seconds": round(att.mean(), 1),
+            "avg_attendance_minutes": round(att.mean() / 60, 2),
+            "median_attendance_seconds": round(att.median(), 1),
+            "p90_attendance_seconds": round(att.quantile(0.9), 1),
+            "within_6min_count": int((att <= 360).sum()),
+            "within_6min_pct": round((att <= 360).mean() * 100, 1),
+            "avg_travel_seconds": round(first["TravelTimeSeconds"].mean(), 1),
+            "avg_turnout_seconds": round(first["TurnoutTimeSeconds"].mean(), 1),
+            "total_mobilisations": int(len(window)),
+            "total_incidents": int(window["IncidentNumber"].nunique()),
             "computed_at": datetime.utcnow().isoformat(),
-            "data_freshness": "live" if len(df_mob) > 0 else "stale",
+            "data_freshness": "live",
         }
-        
-        # Incident type breakdown
-        if "IncidentGroup" in df_mob.columns:
-            type_counts = df_mob["IncidentGroup"].value_counts(normalize=True)
-            kpis["incident_type_pct"] = {k: round(v * 100, 1) for k, v in type_counts.items()}
-        
-        # Borough breakdown (top 10 worst)
-        if "BoroughName" in df_valid.columns:
-            borough_avg = df_valid.groupby("BoroughName")["AttendanceTimeSeconds"].mean().sort_values(ascending=False)
-            kpis["worst_boroughs"] = {k: round(v / 60, 2) for k, v in borough_avg.head(10).items()}
-        
+
+        # Boroughs les plus lents (premier engin, au moins 50 incidents)
+        by_borough = first.groupby("BoroughName")["AttendanceTimeSeconds"].agg(["mean", "size"])
+        by_borough = by_borough[by_borough["size"] >= 50].sort_values("mean", ascending=False)
+        kpis["worst_boroughs"] = {
+            str(b).title(): round(v / 60, 2) for b, v in by_borough["mean"].head(10).items()
+        }
+
+        # Tendance mensuelle sur 12 mois (premier engin)
+        all_first = df_mob[df_mob["PumpOrder"] == 1].dropna(subset=["AttendanceTimeSeconds"])
+        monthly = all_first.groupby(all_first["DateAndTimeMobilised"].dt.to_period("M"))["AttendanceTimeSeconds"]
+        trend = pd.DataFrame({"avg": monthly.mean(), "sla": monthly.apply(lambda s: (s <= 360).mean())}).tail(12)
+        kpis["monthly_trend"] = [
+            {"month": str(m), "avg_attendance_minutes": round(r["avg"] / 60, 2),
+             "within_6min_pct": round(r["sla"] * 100, 1)}
+            for m, r in trend.iterrows()
+        ]
+
+        # Répartition par type d'incident (fichier incidents, même fenêtre)
+        if df_inc is not None and not df_inc.empty:
+            inc = df_inc[df_inc["DateOfCall"] > start.normalize()]
+            if not inc.empty:
+                shares = inc["IncidentGroup"].value_counts(normalize=True)
+                kpis["incident_type_pct"] = {str(k): round(v * 100, 1) for k, v in shares.items()}
+
         return kpis
 
 
@@ -531,93 +633,112 @@ class TfLDataSource:
         }
 
 
-# ── SOURCE 4: ONS API ──────────────────────────────────────────────────────────
+# ── SOURCE 4: ONS CENSUS 2021 (via Nomis) ─────────────────────────────────────
+
+# Recensement 2021 (ONS), tables TS001 (résidents) et TS006 (densité), au 21 mars 2021.
+# Source : https://www.nomisweb.co.uk/sources/census_2021_ts — copie de secours
+# utilisée quand l'API Nomis ne répond pas. Superficie = population / densité.
+CENSUS_2021_BOROUGHS = {
+    # code: (nom, résidents, densité hab./km²)
+    "E09000001": ("City of London", 8583, 2975.0),
+    "E09000002": ("Barking and Dagenham", 218869, 6065.8),
+    "E09000003": ("Barnet", 389344, 4488.7),
+    "E09000004": ("Bexley", 246472, 4070.7),
+    "E09000005": ("Brent", 339816, 7859.6),
+    "E09000006": ("Bromley", 329992, 2197.7),
+    "E09000007": ("Camden", 210136, 9640.9),
+    "E09000008": ("Croydon", 390719, 4516.0),
+    "E09000009": ("Ealing", 367115, 6611.6),
+    "E09000010": ("Enfield", 329984, 4082.5),
+    "E09000011": ("Greenwich", 289068, 6108.6),
+    "E09000012": ("Hackney", 259146, 13593.3),
+    "E09000013": ("Hammersmith and Fulham", 183157, 11161.1),
+    "E09000014": ("Haringey", 264238, 8930.2),
+    "E09000015": ("Harrow", 261203, 5175.4),
+    "E09000016": ("Havering", 262052, 2332.3),
+    "E09000017": ("Hillingdon", 305909, 2644.0),
+    "E09000018": ("Hounslow", 288181, 5148.0),
+    "E09000019": ("Islington", 216589, 14574.9),
+    "E09000020": ("Kensington and Chelsea", 143375, 11816.5),
+    "E09000021": ("Kingston upon Thames", 168063, 4512.1),
+    "E09000022": ("Lambeth", 317654, 11839.1),
+    "E09000023": ("Lewisham", 300553, 8551.5),
+    "E09000024": ("Merton", 215186, 5721.6),
+    "E09000025": ("Newham", 351036, 9690.1),
+    "E09000026": ("Redbridge", 310260, 5501.9),
+    "E09000027": ("Richmond upon Thames", 195278, 3401.9),
+    "E09000028": ("Southwark", 307637, 10659.0),
+    "E09000029": ("Sutton", 209639, 4781.0),
+    "E09000030": ("Tower Hamlets", 310306, 15702.9),
+    "E09000031": ("Waltham Forest", 278426, 7173.3),
+    "E09000032": ("Wandsworth", 327506, 9560.0),
+    "E09000033": ("Westminster", 204236, 9514.2),
+}
+
 
 class ONSDataSource:
     """
-    Fetches demographic data from ONS API.
-    Docs: https://api.beta.ons.gov.uk/
-    No API key required.
+    Population et densité des 33 boroughs (recensement 2021) via l'API Nomis.
+    Docs : https://www.nomisweb.co.uk/api/v01/help — pas de clé nécessaire.
     """
-    
+
     def __init__(self):
-        self.client = APIClient(base_url=CONFIG["ONS_BASE"])
-    
+        self.client = APIClient()
+
+    def _nomis_csv(self, dataset: str, extra: str = "") -> Optional[pd.DataFrame]:
+        url = (f"{CONFIG['NOMIS_BASE']}/dataset/{dataset}.data.csv"
+               f"?date=latest&geography=TYPE154&measures=20100{extra}"
+               "&select=geography_code,obs_value")
+        try:
+            r = self.client.session.get(url, timeout=CONFIG["REQUEST_TIMEOUT"])
+            r.raise_for_status()
+            from io import StringIO
+            df = pd.read_csv(StringIO(r.text), dtype={"GEOGRAPHY_CODE": str})
+            return df[df["GEOGRAPHY_CODE"].str.startswith("E09")]
+        except Exception as e:
+            log.warning(f"Nomis {dataset} indisponible : {e}")
+            return None
+
     def fetch_borough_demographics(self) -> Optional[dict]:
-        """Get latest population estimates by London borough."""
-        log.info("Fetching ONS demographic data...")
-        
-        # ONS mid-year population estimates for London
-        data = self.client.get(
-            "/datasets/TS006/editions/2021/versions/1/observations",
-            params={
-                "geography": "E09000001,E09000002,E09000003,E09000004,E09000005,E09000006,E09000007,E09000008,E09000009,E09000010,E09000011,E09000012,E09000013,E09000014,E09000015,E09000016,E09000017,E09000018,E09000019,E09000020,E09000021,E09000022,E09000023,E09000024,E09000025,E09000026,E09000027,E09000028,E09000029,E09000030,E09000031,E09000032,E09000033",
-                "sex": "0",  # All persons
-                "age": "0",  # All ages
-            },
-            cache_key="ons_borough_demographics_2021"  # Long TTL effectively — census data is static
-        )
-        
-        if not data:
-            log.warning("ONS API unavailable — using embedded 2021 census data")
+        log.info("Fetching ONS Census 2021 data (Nomis)...")
+        cached = cache.get("ons_census2021_boroughs")
+        if cached:
+            return cached
+
+        pop = self._nomis_csv("NM_2021_1", "&c2021_restype_3=0")   # TS001, total résidents
+        dens = self._nomis_csv("NM_2026_1")                         # TS006, densité
+        if pop is None or dens is None or len(pop) != 33 or len(dens) != 33:
+            log.warning("Nomis indisponible — utilisation de la copie locale du recensement 2021")
             return self._embedded_demographics()
-        
-        return self._parse_ons_response(data)
-    
-    def _parse_ons_response(self, data: dict) -> dict:
-        """Parse ONS API response into borough-level demographics."""
-        observations = data.get("observations", [])
-        demographics = {}
-        
-        for obs in observations:
-            borough_code = obs.get("dimensions", {}).get("geography", {}).get("id")
-            population = obs.get("observation")
-            if borough_code and population:
-                demographics[borough_code] = {"population": population}
-        
-        return demographics or self._embedded_demographics()
-    
-    def _embedded_demographics(self) -> dict:
-        """Embedded ONS 2021 Census data — used as fallback."""
+
+        pop_by = dict(zip(pop["GEOGRAPHY_CODE"], pop["OBS_VALUE"]))
+        dens_by = dict(zip(dens["GEOGRAPHY_CODE"], dens["OBS_VALUE"]))
+        result = self._build(
+            {code: (CENSUS_2021_BOROUGHS[code][0], pop_by[code], dens_by[code])
+             for code in CENSUS_2021_BOROUGHS if code in pop_by and code in dens_by},
+            source="ons_census_2021_nomis",
+        )
+        cache.set("ons_census2021_boroughs", result)
+        return result
+
+    @staticmethod
+    def _build(rows: dict, source: str) -> dict:
         return {
-            "source": "ons_census_2021_embedded",
+            "source": source,
             "data_date": "2021-03-21",
             "boroughs": {
-                "City of London":           {"population": 8600,   "area_km2": 2.9,   "density": 2965},
-                "Westminster":              {"population": 261000,  "area_km2": 21.5,  "density": 12140},
-                "Kensington & Chelsea":     {"population": 157100,  "area_km2": 12.1,  "density": 12983},
-                "Hammersmith & Fulham":     {"population": 185500,  "area_km2": 16.4,  "density": 11311},
-                "Wandsworth":               {"population": 331900,  "area_km2": 34.3,  "density": 9678},
-                "Lambeth":                  {"population": 318800,  "area_km2": 27.0,  "density": 11807},
-                "Southwark":                {"population": 318800,  "area_km2": 28.9,  "density": 11028},
-                "Tower Hamlets":            {"population": 310300,  "area_km2": 19.8,  "density": 15672},
-                "Hackney":                  {"population": 259900,  "area_km2": 19.0,  "density": 13679},
-                "Islington":                {"population": 242100,  "area_km2": 14.9,  "density": 16248},
-                "Camden":                   {"population": 262600,  "area_km2": 21.8,  "density": 12046},
-                "Lewisham":                 {"population": 305900,  "area_km2": 35.1,  "density": 8715},
-                "Greenwich":                {"population": 296800,  "area_km2": 47.3,  "density": 6273},
-                "Newham":                   {"population": 351900,  "area_km2": 36.2,  "density": 9721},
-                "Haringey":                 {"population": 264700,  "area_km2": 29.6,  "density": 8943},
-                "Brent":                    {"population": 334100,  "area_km2": 43.2,  "density": 7733},
-                "Ealing":                   {"population": 342800,  "area_km2": 55.6,  "density": 6165},
-                "Hounslow":                 {"population": 286600,  "area_km2": 56.0,  "density": 5118},
-                "Richmond upon Thames":     {"population": 198200,  "area_km2": 57.3,  "density": 3459},
-                "Kingston upon Thames":     {"population": 177900,  "area_km2": 37.3,  "density": 4768},
-                "Merton":                   {"population": 210500,  "area_km2": 37.6,  "density": 5599},
-                "Sutton":                   {"population": 207100,  "area_km2": 43.9,  "density": 4718},
-                "Croydon":                  {"population": 387900,  "area_km2": 86.5,  "density": 4483},
-                "Bromley":                  {"population": 336800,  "area_km2": 150.5, "density": 2237},
-                "Bexley":                   {"population": 248100,  "area_km2": 60.0,  "density": 4135},
-                "Havering":                 {"population": 261800,  "area_km2": 112.4, "density": 2329},
-                "Barking & Dagenham":       {"population": 217500,  "area_km2": 36.1,  "density": 6025},
-                "Redbridge":                {"population": 302700,  "area_km2": 56.4,  "density": 5366},
-                "Waltham Forest":           {"population": 277200,  "area_km2": 38.8,  "density": 7144},
-                "Barnet":                   {"population": 395900,  "area_km2": 86.7,  "density": 4566},
-                "Enfield":                  {"population": 333900,  "area_km2": 81.9,  "density": 4077},
-                "Harrow":                   {"population": 251700,  "area_km2": 50.5,  "density": 4984},
-                "Hillingdon":               {"population": 309300,  "area_km2": 115.7, "density": 2674},
-            }
+                name: {
+                    "code": code,
+                    "population": int(population),
+                    "area_km2": round(population / density, 1),
+                    "density": round(float(density), 1),
+                }
+                for code, (name, population, density) in rows.items()
+            },
         }
+
+    def _embedded_demographics(self) -> dict:
+        return self._build(CENSUS_2021_BOROUGHS, source="ons_census_2021_embedded")
 
 
 # ── DATABASE LAYER ──────────────────────────────────────────────────────────────
@@ -929,7 +1050,8 @@ class LFBPipeline:
         # ── Fetch all sources ──
         if not sources or "lfb" in sources:
             df_mob = self.lfb.fetch_latest_mobilisations()
-            kpis = self.lfb.compute_live_kpis(df_mob) if df_mob is not None else {}
+            df_inc = self.lfb.fetch_latest_incidents() if df_mob is not None else None
+            kpis = self.lfb.compute_live_kpis(df_mob, df_inc) if df_mob is not None else {}
             results["kpis"] = kpis
             if not self.dry_run and kpis:
                 self.db.save_kpis(kpis)

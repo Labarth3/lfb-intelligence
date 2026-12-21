@@ -39,7 +39,7 @@ Six recommandations chiffrées (unités mobiles, protocole fausses alarmes, disp
 ## Architecture
 
 ```
-LFB Open Data   Met Office   TfL API   ONS API
+LFB Datastore   Met Office   TfL API   ONS (Nomis)
       ↓              ↓          ↓         ↓
    ─────────────────────────────────────────
             pipeline.py  (ETL Python)
@@ -52,7 +52,7 @@ LFB Open Data   Met Office   TfL API   ONS API
 
 GitHub Actions lance le pipeline toutes les 6 heures, publie le rapport et les données fraîches sur la branche `gh-pages`, et met à jour un tableau de bord Notion si les clés sont configurées.
 
-Chaque source a un **mode dégradé** : sans clé ou sans réseau, le pipeline bascule sur une estimation (moyennes saisonnières pour la météo, heure de la journée pour le trafic, recensement 2021 embarqué pour la démographie). Il ne plante donc jamais faute d'API.
+Chaque source a un **mode dégradé** : sans clé ou sans réseau, le pipeline bascule sur une estimation (moyennes saisonnières pour la météo, heure de la journée pour le trafic, copie locale du recensement 2021 pour la démographie). Il ne plante donc jamais faute d'API.
 
 ## Structure du dépôt
 
@@ -103,9 +103,16 @@ Dans **Settings → Secrets and variables → Actions → New repository secret*
 
 Les fichiers bruts (plusieurs Go) ne sont pas versionnés.
 
+## Ce que calcule le pipeline
+
+- **Données LFB** : le pipeline interroge l'API du London Datastore, repère le dernier fichier publié (mobilisations depuis 2025, incidents depuis 2024, mis à jour chaque mois), le télécharge seulement si son hash a changé, puis calcule les KPIs sur les **30 derniers jours publiés**.
+- **Définition du seuil des 6 minutes** : temps d'arrivée du **premier engin** sur les lieux (`PumpOrder = 1`), comme dans les rapports de performance de la LFB.
+- **Indicateurs produits** : temps moyen, médian et 90e centile, part sous 6 minutes, trajet et sortie de caserne, boroughs les plus lents, tendance mensuelle sur 12 mois, répartition des types d'incidents.
+- **Démographie** : population et densité des 33 boroughs issues du recensement 2021 (tables TS001 et TS006 de l'ONS, via l'API Nomis), avec une copie locale des valeurs officielles en secours.
+
 ## Limites et suite
 
-- La récupération live des données LFB passe par l'API du London Datastore, qui publie surtout des fichiers mensuels : les KPIs « live » dépendent donc de la date de publication et la source est à fiabiliser (téléchargement direct du dernier fichier CSV).
+- Les données LFB sont publiées avec environ un mois de décalage : les KPIs décrivent le dernier mois disponible, pas l'activité du jour.
 - L'analyse est descriptive. Prochaine étape : modèle prédictif du temps de réponse (météo, trafic, borough, heure) et classification fausse alarme / incident réel.
 
 ## Stack

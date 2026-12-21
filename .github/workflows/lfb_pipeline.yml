@@ -55,6 +55,19 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Compute cache key
+        id: day
+        run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      # Les fichiers LFB (~180 Mo) changent une fois par mois : on les garde en
+      # cache pour ne pas les retélécharger à chaque run (le hash est revérifié).
+      - name: Restore LFB raw files
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: lfb-raw-${{ steps.day.outputs.date }}
+          restore-keys: lfb-raw-
+
       - name: Run data pipeline
         env:
           MET_OFFICE_API_KEY: ${{ secrets.MET_OFFICE_API_KEY }}
