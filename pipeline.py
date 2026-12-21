@@ -37,13 +37,19 @@ import requests
 import pandas as pd
 import numpy as np
 
+try:  # Charge le fichier .env en local (sans effet sur GitHub Actions)
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # ── CONFIGURATION ──────────────────────────────────────────────────────────────
 
 CONFIG = {
     # API Keys (set via environment variables — never hardcode)
     "MET_OFFICE_API_KEY":    os.getenv("MET_OFFICE_API_KEY", ""),
     "NOTION_API_KEY":        os.getenv("NOTION_API_KEY", ""),
-    "NOTION_PAGE_ID":        os.getenv("NOTION_PAGE_ID", "30f2a90315ae80e0bbebf014dff6139c"),
+    "NOTION_PAGE_ID":        os.getenv("NOTION_PAGE_ID", ""),
     
     # TfL — free tier, no key needed for most endpoints
     "TFL_APP_KEY":           os.getenv("TFL_APP_KEY", ""),  # Optional but increases rate limit
@@ -81,12 +87,13 @@ for d in [CONFIG["DATA_DIR"], CONFIG["CACHE_DIR"], CONFIG["OUTPUT_DIR"]]:
 
 # ── LOGGING ────────────────────────────────────────────────────────────────────
 
+Path("logs").mkdir(exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     handlers=[
         logging.StreamHandler(),
-        logging.FileHandler("logs/pipeline.log") if Path("logs").exists() else logging.StreamHandler(),
+        logging.FileHandler("logs/pipeline.log"),
     ]
 )
 log = logging.getLogger("lfb.pipeline")
@@ -992,7 +999,8 @@ if __name__ == "__main__":
     if kpis:
         print(f"Avg Response Time:  {kpis.get('avg_attendance_minutes', 'N/A')} min")
         print(f"SLA Compliance:     {kpis.get('within_6min_pct', 'N/A')}%")
-        print(f"Total Mobilisations:{kpis.get('total_mobilisations', 'N/A'):,}")
+        total = kpis.get('total_mobilisations')
+        print(f"Total Mobilisations:{total:,}" if isinstance(total, (int, float)) else "Total Mobilisations: N/A")
     
     weather = results.get("weather", {})
     if weather:

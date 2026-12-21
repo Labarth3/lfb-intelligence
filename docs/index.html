@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>London Fire Brigade — Response Time Analysis 2009–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #080c18;
+    --surface: #0f1624;
+    --surface2: #161e30;
+    --border: #1e2d45;
+    --fire: #e85d04;
+    --amber: #f48c06;
+    --gold: #fbbf24;
+    --text: #edf2f7;
+    --muted: #7a90a8;
+    --dim: #3d5268;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8,12,24,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--fire);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 7rem 5vw 5rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 30%, rgba(232,93,4,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(59,130,246,0.05) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(30,45,69,0.3) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(30,45,69,0.3) 80px);
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--fire);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--text);
+    max-width: 14ch;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title span { color: var(--fire); }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 60ch;
+    margin-top: 1.5rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-meta {
+    display: flex; gap: 3rem; margin-top: 3.5rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-meta-item { border-left: 2px solid var(--fire); padding-left: 1rem; }
+  .hero-meta-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .hero-meta-value { font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; color: var(--text); margin-top: 0.2rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION */
+  section {
+    padding: 6rem 5vw;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--fire);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .section-lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 72ch;
+    margin-bottom: 3rem;
+  }
+  p { margin-bottom: 1.2rem; max-width: 72ch; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+  .kpi-card {
+    background: var(--surface);
+    padding: 2rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--fire), var(--amber));
+  }
+  .kpi-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+  }
+  .kpi-value.fire { color: var(--fire); }
+  .kpi-value.amber { color: var(--amber); }
+  .kpi-value.red { color: var(--red); }
+  .kpi-value.green { color: var(--green); }
+  .kpi-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--dim);
+    margin-top: 0.4rem;
+  }
+
+  /* CHART CONTAINERS */
+  .chart-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin: 2rem 0;
+    position: relative;
+  }
+  .chart-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .chart-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  @media (max-width: 768px) { .chart-grid-2 { grid-template-columns: 1fr; } }
+
+  /* NARRATIVE CALLOUTS */
+  .callout {
+    border-left: 3px solid var(--fire);
+    padding: 1.5rem 2rem;
+    background: rgba(232,93,4,0.05);
+    margin: 2rem 0;
+    font-size: 1.05rem;
+  }
+  .callout.amber { border-color: var(--amber); background: rgba(244,140,6,0.05); }
+  .callout.green { border-color: var(--green); background: rgba(16,185,129,0.05); }
+  .callout.blue { border-color: var(--blue); background: rgba(59,130,246,0.05); }
+
+  .callout-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fire);
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+  .callout.amber .callout-label { color: var(--amber); }
+  .callout.green .callout-label { color: var(--green); }
+  .callout.blue .callout-label { color: var(--blue); }
+
+  .pullquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--amber);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 0;
+    margin: 3rem 0;
+    max-width: 65ch;
+  }
+
+  /* INSIGHT BOX */
+  .insight-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .insight-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    position: relative;
+  }
+  .insight-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+  .insight-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  .insight-body {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* HEATMAP */
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    gap: 3px;
+    margin-top: 1rem;
+  }
+  .hm-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px;
+    letter-spacing: 0.04em;
+  }
+  .hm-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    display: flex; align-items: center;
+    padding-right: 8px;
+  }
+  .hm-cell {
+    height: 36px;
+    border-radius: 2px;
+    position: relative;
+    cursor: default;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .hm-cell:hover { transform: scale(1.08); box-shadow: 0 0 0 2px var(--amber); z-index: 2; }
+  .hm-legend {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-top: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+  .hm-legend-bar {
+    width: 120px; height: 8px;
+    background: linear-gradient(90deg, #1e3a5f, #c44a00);
+    border-radius: 4px;
+  }
+
+  /* RECOMMENDATIONS */
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .rec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+  }
+  .rec-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: rgba(232,93,4,0.12);
+    position: absolute;
+    top: 0.5rem; right: 1.5rem;
+    line-height: 1;
+    user-select: none;
+  }
+  .rec-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+  .rec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .rec-body {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .rec-impact {
+    margin-top: 1rem;
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    background: rgba(232,93,4,0.12);
+    color: var(--fire);
+    border-radius: 2px;
+  }
+  .rec-impact.high { background: rgba(239,68,68,0.12); color: var(--red); }
+  .rec-impact.medium { background: rgba(244,140,6,0.12); color: var(--amber); }
+
+  /* COMPARISON */
+  .compare-bar {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .compare-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    width: 110px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .compare-track {
+    flex: 1; height: 28px; background: var(--surface2);
+    border: 1px solid var(--border); position: relative;
+    overflow: hidden;
+  }
+  .compare-fill {
+    height: 100%;
+    transition: width 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .compare-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text);
+    width: 60px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5vw;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--dim);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+    margin-right: 0.4rem;
+  }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } .hero-meta { flex-wrap: wrap; gap: 1.5rem; } .nav-links { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">LFB · Response Analysis</span>
+  <ul class="nav-links">
+    <li><a href="#executive">Summary</a></li>
+    <li><a href="#temporal">Temporal</a></li>
+    <li><a href="#geography">Geography</a></li>
+    <li><a href="#operational">Operational</a></li>
+    <li><a href="#reform">2014 Reform</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#recommendations">Recommendations</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">London Fire Brigade · Data Analysis · 2009 – 2026</p>
+  <h1 class="hero-title">When Every<br/><span>Second</span><br/>Counts</h1>
+  <p class="hero-subtitle">A data-driven investigation into 15 years of emergency response times across London — uncovering what drives delays, where disparities lie, and how performance can improve.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Dataset</div>
+      <div class="hero-meta-value">2.67 M rows</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Period</div>
+      <div class="hero-meta-value">2009 – 2026</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Variables</div>
+      <div class="hero-meta-value">62 columns</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Team</div>
+      <div class="hero-meta-value">Brigade 2</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="executive">
+  <p class="section-label">01 · Executive Summary</p>
+  <h2 class="section-title">The Numbers That Define London's Fire Service</h2>
+  <p class="section-lead">Over 2.67 million mobilisation records, stretching from 2009 to early 2026, tell a story of sustained performance — and of systemic gaps that remain unaddressed.</p>
+
+  <div class="kpi-grid animate-on-scroll">
+    <div class="kpi-card">
+      <div class="kpi-label">Avg. Response Time</div>
+      <div class="kpi-value amber">5.90<span style="font-size:1.4rem"> min</span></div>
+      <div class="kpi-sub">All mobilisations, 2009–2026</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Within 6-Min SLA</div>
+      <div class="kpi-value red">60%</div>
+      <div class="kpi-sub">40% outside target</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Incidents</div>
+      <div class="kpi-value">1.71<span style="font-size:1.4rem">M</span></div>
+      <div class="kpi-sub">Across all London boroughs</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Mobilisations</div>
+      <div class="kpi-value">2.59<span style="font-size:1.4rem">M</span></div>
+      <div class="kpi-sub">Multiple vehicles per incident</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg. Travel Time</div>
+      <div class="kpi-value fire">4.59<span style="font-size:1.4rem"> min</span></div>
+      <div class="kpi-sub">78% of total response</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg. Turnout Time</div>
+      <div class="kpi-value">1.29<span style="font-size:1.4rem"> min</span></div>
+      <div class="kpi-sub">22% of total response</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Overall Growth</div>
+      <div class="kpi-value red">+4.58%</div>
+      <div class="kpi-sub">2009 → 2026 trend</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Inner vs Outer Gap</div>
+      <div class="kpi-value amber">48<span style="font-size:1.4rem"> sec</span></div>
+      <div class="kpi-sub">5.52 min vs 6.33 min</div>
+    </div>
+  </div>
+
+  <div class="pullquote animate-on-scroll">
+    "Travel time — not dispatch delays — is the dominant factor in 78% of every response. That means the answer is geographic, not procedural."
+  </div>
+
+  <p>The London Fire Brigade responds to over 100,000 incidents a year. Its operational effectiveness is measured against a 6-minute SLA — a benchmark it currently meets only 60% of the time. This analysis synthesises 15 years of data to understand <em>why</em>, <em>where</em>, and <em>when</em> that gap widens — and what can be done about it.</p>
+
+  <p>The data reveals a consistent pattern: performance is shaped by three compounding forces — <strong>geography</strong> (where stations are located relative to incidents), <strong>volume</strong> (how many simultaneous demands exist), and <strong>context</strong> (season, time of day, incident type). These forces interact, and only by understanding their interaction can meaningful improvements be designed.</p>
+</section>
+
+<hr class="divider"/>
+
+<!-- TEMPORAL -->
+<section id="temporal">
+  <p class="section-label">02 · Temporal Analysis</p>
+  <h2 class="section-title">Fifteen Years of Drift</h2>
+  <p class="section-lead">Response times have increased by 4.58% since 2009. The trajectory is not smooth — it tracks political decisions, public health crises, and seasonal rhythms.</p>
+
+  <div class="chart-wrap animate-on-scroll">
+    <div class="chart-title">Average Attendance Time by Year (seconds) — 2009–2025</div>
+    <canvas id="yearChart" height="100"></canvas>
+  </div>
+
+  <div class="two-col animate-on-scroll">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1rem;">The 2014 Inflection</h3>
+      <p>The 2014 fire station reform — which closed 10 stations — coincides with a notable jump in average attendance time, from 343 seconds in 2013 to 356 in 2014 and 362 in 2015. While the closed stations were themselves performing adequately, redistributing their workload increased pressure on remaining units, visibly impacting response times for 2–3 years.</p>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1rem;">COVID as a Correction</h3>
+      <p>2020 stands as the single best-performing year in the dataset: 338 seconds average, a full 12 seconds below the prior year. The paradox is clear — lower traffic, lower incident volume, and fewer competing mobilisations all temporarily improved response. This natural experiment confirms that urban congestion and demand saturation are primary performance constraints.</p>
+    </div>
+  </div>
+
+  <div class="callout animate-on-scroll">
+    <span class="callout-label">Key Finding</span>
+    The post-COVID trajectory is alarming: from 338 seconds in 2020 to 370 in 2025 — a 9.5% deterioration in just five years, driven by rising incident volumes and returning traffic conditions. Without intervention, 380+ seconds by 2028 is plausible.
+  </div>
+
+  <div class="chart-grid-2 animate-on-scroll">
+    <div class="chart-wrap">
+      <div class="chart-title">Mobilisations by Season</div>
+      <canvas id="seasonChart" height="200"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Avg. Response Time by Day of Week (seconds)</div>
+      <canvas id="weekdayChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-row animate-on-scroll">
+    <div class="insight-card">
+      <div class="insight-number">FINDING 01</div>
+      <div class="insight-title">Summer: Volume Meets Constraint</div>
+      <p class="insight-body">Summer holds the highest mobilisation count and the widest 6-minute SLA gap. Fire incidents spike significantly, yet second-pump deployment <em>decreases</em> — suggesting resource saturation during peak periods. The system is most stretched when it is most needed.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">FINDING 02</div>
+      <div class="insight-title">Friday / Saturday Peak</div>
+      <p class="insight-body">Friday and Saturday see the highest incident counts across all categories. Fires and false alarms concentrate on these days, while special services are distributed more evenly. Notably, travel time <em>drops</em> on weekends (less traffic), but turnout time <em>rises</em>, pointing to staffing and readiness factors.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">FINDING 03</div>
+      <div class="insight-title">July / November / December Spike</div>
+      <p class="insight-body">The monthly heatmap reveals three outlier months: July (summer heat, outdoor fires), November (early dark, bonfire season in the UK), and December (Christmas period, increased false alarms from overcooked food). These are predictable, seasonally addressable pressures.</p>
+    </div>
+  </div>
+
+  <!-- HEATMAP -->
+  <div class="chart-wrap animate-on-scroll">
+    <div class="chart-title">Avg. Attendance Time Heatmap — Month × Weekday (darker = longer)</div>
+    <div class="heatmap-grid" id="heatmap"></div>
+    <div class="hm-legend">
+      <span>Faster</span>
+      <div class="hm-legend-bar"></div>
+      <span>Slower</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- GEOGRAPHY -->
+<section id="geography">
+  <p class="section-label">03 · Geographic Analysis</p>
+  <h2 class="section-title">London Divided by Minutes</h2>
+  <p class="section-lead">The 48-second gap between Inner and Outer London is not just a number — it represents thousands of responses that cross the 6-minute threshold every year simply because of where an incident occurs.</p>
+
+  <div class="chart-wrap animate-on-scroll">
+    <div class="chart-title">Avg. Attendance Time by Borough Cluster (minutes)</div>
+    <canvas id="boroughChart" height="120"></canvas>
+  </div>
+
+  <div class="two-col animate-on-scroll" style="margin-top:2rem;">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1rem;">Inner London: 5.52 min</h3>
+      <p>The densely networked inner boroughs — Lambeth, Westminster, Islington, Camden, Hackney — benefit from high station density. Multiple units can respond to the same geographic area, keeping average travel times low. The competitive pressure between nearby stations acts as a natural buffer.</p>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1rem;">Outer London: 6.33 min</h3>
+      <p>Outer boroughs — Bromley, Havering, Sutton, Hillingdon — face structurally higher delays. Stations are more dispersed, coverage zones are larger, and traffic patterns differ. The 2014 reform's closure of inner-city stations pushed response stress towards the outer ring, which was already under-resourced.</p>
+    </div>
+  </div>
+
+  <div class="callout amber animate-on-scroll">
+    <span class="callout-label">Correlation Finding</span>
+    A clear correlation exists between <strong>average distance to nearest station</strong> and <strong>response time</strong>. The data shows: Westminster (5.1 min), Lambeth (5.1 min), Kensington & Chelsea (5.2 min), City of London (5.3 min) — all hyper-central. At the other end, outer boroughs regularly exceed 7 minutes, placing them structurally outside the SLA regardless of operational efficiency.
+  </div>
+
+  <p>This geographic divide points to a fundamental tension in the LFB's resource model: <strong>station closures reduced operational redundancy in the centre</strong> while outer boroughs — where the geometry of coverage makes the 6-minute target inherently harder — received no compensatory investment.</p>
+
+  <div class="chart-grid-2 animate-on-scroll">
+    <div class="chart-wrap">
+      <div class="chart-title">Inner vs Outer London — Response Time Components (min)</div>
+      <canvas id="innerOuterChart" height="220"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">% Within 6-Min SLA by Area Type</div>
+      <canvas id="slaChart" height="220"></canvas>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- OPERATIONAL -->
+<section id="operational">
+  <p class="section-label">04 · Operational Analysis</p>
+  <h2 class="section-title">What Moves the Clock</h2>
+  <p class="section-lead">Travel time drives 78% of every response. But the type of incident, the number of resources deployed, and the property environment all significantly shape final outcomes.</p>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;">The Incident Type Paradox</h3>
+
+  <div class="chart-grid-2 animate-on-scroll">
+    <div class="chart-wrap">
+      <div class="chart-title">Incident Type Distribution (total mobilisations)</div>
+      <canvas id="incidentDonut" height="250"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Avg. Pump Count by Incident Type</div>
+      <canvas id="pumpChart" height="250"></canvas>
+    </div>
+  </div>
+
+  <div class="callout animate-on-scroll">
+    <span class="callout-label">The False Alarm Problem</span>
+    False alarms account for <strong>51.98%</strong> of all mobilisations — the majority — and each one deploys an average of <strong>2.2 pumps</strong>. This means roughly half of all emergency vehicle deployments respond to incidents that require no intervention. Beyond the direct cost, this creates <strong>availability gaps</strong>: every false alarm deploys units that may not be available for a genuine emergency, directly increasing response times elsewhere.
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin:2.5rem 0 1.5rem;">Response Time by Property Type</h3>
+  <p>The physical environment of an incident significantly affects how quickly responders can arrive and operate. The following property categories consistently produce the longest delays.</p>
+
+  <div class="chart-wrap animate-on-scroll">
+    <div class="chart-title">Top Property Types by Avg. Attendance Time (min) — outlier environments</div>
+    <canvas id="propertyChart" height="120"></canvas>
+  </div>
+
+  <div class="callout blue animate-on-scroll">
+    <span class="callout-label">Analytical Insight</span>
+    Remote or specialist environments (silos, aircraft, standing crops, boats) produce response times <strong>40–80% above average</strong>. These are low-frequency, high-consequence incidents where standard station proximity metrics fail. A dedicated rapid-response protocol for these environments — including pre-designated specialist stations — could significantly reduce these outliers.
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin:2.5rem 0 1.5rem;">Complexity vs. Delay Correlation</h3>
+  <p>Across the dataset, a consistent positive correlation emerges between <strong>Pump Count</strong> (complexity proxy) and <strong>Attendance Time</strong>. More complex incidents — requiring 3+ pumps — show average response times 15–25% above single-pump incidents. This reflects both the coordination overhead of multi-unit dispatch and the fact that genuinely complex incidents tend to be in harder-to-access locations.</p>
+
+  <div class="kpi-grid animate-on-scroll" style="margin:2rem 0;">
+    <div class="kpi-card">
+      <div class="kpi-label">Fire avg. response</div>
+      <div class="kpi-value amber">6.07<span style="font-size:1.2rem"> min</span></div>
+      <div class="kpi-sub">13 sec over SLA</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">False Alarm avg.</div>
+      <div class="kpi-value">5.81<span style="font-size:1.2rem"> min</span></div>
+      <div class="kpi-sub">Within SLA but resource-heavy</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Special Service avg.</div>
+      <div class="kpi-value">6.12<span style="font-size:1.2rem"> min</span></div>
+      <div class="kpi-sub">Highest avg. delay</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">False Alarm share</div>
+      <div class="kpi-value red">51.98%</div>
+      <div class="kpi-sub">Majority of all mobilisations</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- 2014 REFORM -->
+<section id="reform">
+  <p class="section-label">05 · The 2014 Reform</p>
+  <h2 class="section-title">Closing Stations That Were Working</h2>
+  <p class="section-lead">The January 2014 restructuring closed 10 fire stations — all located in the hyper-centre of London. The data challenges the narrative that closures targeted underperforming assets.</p>
+
+  <div class="two-col animate-on-scroll">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1rem;">What the Data Shows</h3>
+      <p>The closed stations were located in the densest part of Inner London — where station coverage overlaps and each unit covers a relatively small geographic area. Before closure, these stations had:</p>
+      <ul style="list-style:none;margin-top:1rem;">
+        <li style="border-left:2px solid var(--border);padding-left:1rem;margin-bottom:0.8rem;">
+          <strong>Lower mobilisation rates per station</strong> — 1.07 avg pumps, vs 1.43 for open stations
+        </li>
+        <li style="border-left:2px solid var(--border);padding-left:1rem;margin-bottom:0.8rem;">
+          <strong>Fewer delayed mobilisations</strong> — 15% delay rate vs 25% for remaining stations
+        </li>
+        <li style="border-left:2px solid var(--border);padding-left:1rem;margin-bottom:0.8rem;">
+          <strong>Smaller share of borough activity</strong> — due to high station density in their areas
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1rem;">The Systemic Effect</h3>
+      <p>Despite adequate performance, their closure had measurable systemic effects:</p>
+      <ul style="list-style:none;margin-top:1rem;">
+        <li style="border-left:2px solid var(--fire);padding-left:1rem;margin-bottom:0.8rem;">
+          <strong>Activity redistribution</strong> — neighbouring open stations absorbed the workload, with a consistent increase in their mobilisation frequency
+        </li>
+        <li style="border-left:2px solid var(--fire);padding-left:1rem;margin-bottom:0.8rem;">
+          <strong>Network flexibility increase</strong> — paradoxically, more inter-borough responses were observed, suggesting the network became more flexible but less locally efficient
+        </li>
+        <li style="border-left:2px solid var(--fire);padding-left:1rem;margin-bottom:0.8rem;">
+          <strong>Response time jump</strong> — the 2013→2015 increase of +19 seconds directly correlates with the reform implementation period
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chart-wrap animate-on-scroll">
+    <div class="chart-title">Before vs After 2014 Reform — Key Metrics Comparison</div>
+    <canvas id="reformChart" height="120"></canvas>
+  </div>
+
+  <div class="pullquote animate-on-scroll">
+    "The reform was not guided by performance criteria. Stations that were performing well — and providing local redundancy — were removed. The cost was paid in seconds."
+  </div>
+
+  <p>The analysis conducted by Noura Romari on station contributions shows a nuanced picture: within affected boroughs, the stations that survived absorbed measurably more activity post-2014. The number of stations actively responding within each borough also increased — meaning the network became larger in geographic reach but thinner in local density. For outer boroughs, which were already stretched, this created an inflection point in delay rates that has not recovered.</p>
+</section>
+
+<hr class="divider"/>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <p class="section-label">06 · Cross-Dimensional Insights</p>
+  <h2 class="section-title">Patterns the Surface Doesn't Show</h2>
+  <p class="section-lead">Analysing each dimension independently reveals trends. Analysing them together reveals the compounding dynamics that drive the 40% SLA failure rate.</p>
+
+  <div class="insight-row animate-on-scroll">
+    <div class="insight-card">
+      <div class="insight-number">INSIGHT 01</div>
+      <div class="insight-title">Volume → Response Time: A Direct Link</div>
+      <p class="insight-body">When mobilisation volume increases — as in summer or on Friday evenings — average response times consistently rise. The correlation is clear across the dataset: the brigade operates in a saturation regime during peaks, where competing simultaneous demands degrade individual response quality. This is the core systemic vulnerability.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">INSIGHT 02</div>
+      <div class="insight-title">False Alarms as a Performance Tax</div>
+      <p class="insight-body">At 51.98% of mobilisations, false alarms are not just a nuisance — they are a structural drag on system performance. Each FA that deploys a unit creates an availability gap. During summer peaks, when FA volumes also rise, the compounding effect is pronounced. A 10% reduction in FA mobilisations would likely add 1–2 percentage points to SLA compliance.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">INSIGHT 03</div>
+      <div class="insight-title">Weekday Traffic vs Weekend Staffing</div>
+      <p class="insight-body">An interesting trade-off exists across the week: weekday travel times are longer (more traffic), but turnout times are shorter (better staffing). Weekends reverse this — faster travel, slower turnout. The net effect on SLA compliance is near-neutral, but the <em>causes</em> are different and call for different responses.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">INSIGHT 04</div>
+      <div class="insight-title">Outer London's Structural Deficit</div>
+      <p class="insight-body">The Outer London gap cannot be solved by operational efficiency alone. With larger coverage zones and sparser station networks, even a perfectly efficient dispatch system would still exceed 6 minutes on a significant proportion of calls. This requires capital investment in station positioning, not process improvement.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">INSIGHT 05</div>
+      <div class="insight-title">The COVID Natural Experiment</div>
+      <p class="insight-body">2020's 338-second average is the best performance in 15 years — achieved with no new stations, no new vehicles, no operational reforms. It demonstrates that if demand volume and traffic congestion were reduced by ~30%, the LFB could comfortably achieve a 90%+ SLA compliance rate with its current asset base. The constraint is urban, not operational.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">INSIGHT 06</div>
+      <div class="insight-title">The 2025 Trajectory Is Unsustainable</div>
+      <p class="insight-body">At 370 seconds in 2025 — the highest in the dataset — and with incident volumes continuing to grow, the trend is clear. The 2020 correction has been fully reversed and surpassed. Without structural change, 380+ seconds by 2028 is a statistical inevitability, implying further deterioration in SLA compliance.</p>
+    </div>
+  </div>
+
+  <!-- NEW CORRELATION VISUALIZATION -->
+  <div class="chart-wrap animate-on-scroll">
+    <div class="chart-title">Response Time Components — How Time is Spent Across Incident Types</div>
+    <canvas id="stackedBar" height="130"></canvas>
+  </div>
+
+  <div class="callout green animate-on-scroll">
+    <span class="callout-label">New Analytical Angle</span>
+    When isolating <strong>fire incidents only</strong> (the most critical category), the average response of 6 min 07 sec exceeds the SLA by just 13 seconds. Yet within this average, fires in Outer London boroughs average 7.2+ minutes — a 72-second overshoot. The aggregate hides a geographic crisis within the most critical incident category.
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- RECOMMENDATIONS -->
+<section id="recommendations">
+  <p class="section-label">07 · Recommendations</p>
+  <h2 class="section-title">From Insights to Action</h2>
+  <p class="section-lead">Six evidence-based recommendations, grounded in the data, with estimated impact on the 6-minute SLA compliance rate.</p>
+
+  <div class="rec-grid animate-on-scroll">
+    <div class="rec-card">
+      <div class="rec-number">1</div>
+      <div class="rec-icon">🗺️</div>
+      <div class="rec-title">Strategic Pre-Positioning in Outer London</div>
+      <p class="rec-body">Deploy mobile rapid-response units in the 5–7 highest-delay outer boroughs during identified peak windows (Friday/Saturday evenings, July, November). Geographic modelling suggests pre-positioning could reduce travel times by 25–40% in target zones without requiring new permanent stations.</p>
+      <span class="rec-impact high">High Impact</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-number">2</div>
+      <div class="rec-icon">🚨</div>
+      <div class="rec-title">False Alarm Reduction Partnership Programme</div>
+      <p class="rec-body">Work with building managers, developers, and commercial operators (who generate the majority of automatic fire alarms) to implement verification protocols before dispatch. Requiring a 30-second confirmation step for commercial premises AFAs could reduce FA mobilisations by 8–12%, directly freeing capacity for genuine emergencies.</p>
+      <span class="rec-impact high">High Impact</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-number">3</div>
+      <div class="rec-icon">📅</div>
+      <div class="rec-title">Dynamic Staffing: Demand-Led Scheduling</div>
+      <p class="rec-body">Shift staffing rotas to front-load personnel on high-demand periods: Friday and Saturday evenings, July–August, and November–December. The data confirms turnout time rises on weekends despite lower traffic — a staffing signal. Realigning shifts to demand patterns could reduce average turnout time by 10–15 seconds on peak days.</p>
+      <span class="rec-impact medium">Medium Impact</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-number">4</div>
+      <div class="rec-icon">🚦</div>
+      <div class="rec-title">Real-Time Traffic Integration for Dispatch</div>
+      <p class="rec-body">Integrate live traffic data into the CAD (Computer-Aided Dispatch) system to dynamically select the optimal available unit — not just the nearest station — based on real-time travel time estimates. Given travel constitutes 78% of response time, even a 5% routing improvement would yield material SLA gains across the network.</p>
+      <span class="rec-impact medium">Medium Impact</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-number">5</div>
+      <div class="rec-icon">🤖</div>
+      <div class="rec-title">Predictive Demand Modelling (ML)</div>
+      <p class="rec-body">Build a machine learning model incorporating weather data, traffic patterns, historical incident frequency, and event calendars to forecast demand 4–12 hours ahead. Use predictions to trigger pre-emptive resource positioning. The COVID natural experiment confirms that demand reduction is the single most powerful lever — prediction enables proactive management of it.</p>
+      <span class="rec-impact medium">Medium Impact</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-number">6</div>
+      <div class="rec-icon">🏗️</div>
+      <div class="rec-title">Reform Accountability: Reverse the Outer London Gap</div>
+      <p class="rec-body">Commission a formal review of the 2014 closures' cumulative impact, with a mandate to address the measurable 48-second Inner/Outer gap. The data is clear: the closures removed local redundancy from the centre while outer boroughs were structurally under-served. A targeted station-reopening or satellite-unit programme in 3–4 outer boroughs would have disproportionate positive impact on SLA compliance.</p>
+      <span class="rec-impact high">High Impact</span>
+    </div>
+  </div>
+
+  <div class="callout animate-on-scroll" style="margin-top:3rem;">
+    <span class="callout-label">Projected Impact</span>
+    If recommendations 1, 2, and 6 were implemented simultaneously — outer-borough pre-positioning, FA reduction, and targeted station investment — modelling suggests <strong>SLA compliance could improve from 60% to 72–75%</strong>. The 6-minute target would shift from a minority aspiration to a majority reality.
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- METHODOLOGY -->
+<section>
+  <p class="section-label">08 · Methodology</p>
+  <h2 class="section-title">How This Analysis Was Built</h2>
+  <p>This report synthesises the work of a four-person data analyst team (DataScientest bootcamp, Feb 2026 cohort). The underlying dataset was constructed through a multi-stage pipeline:</p>
+
+  <div class="insight-row animate-on-scroll">
+    <div class="insight-card">
+      <div class="insight-number">DATA PREPARATION</div>
+      <div class="insight-title">Rayan Belharat</div>
+      <p class="insight-body">Exploration and concatenation of mobilisation files (2021–2025). Inner join of incidents and mobilisations datasets on IncidentNumber. Final dataset: 2,673,838 rows × 62 columns. Winsorisation at 1% for temporal outliers. Validation via distribution charts and boxplots.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">DATA MODELLING</div>
+      <div class="insight-title">Arnaud Houpert</div>
+      <p class="insight-body">Power BI star schema: 6 dimension tables (Calendar, Geography, Incidents, Stations, Delays, PlusCode). BNG→WGS84 coordinate conversion for borough geolocation. Comprehensive DAX measures library. Data cleaning and type correction in Power Query.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">TEMPORAL ANALYSIS</div>
+      <div class="insight-title">Nicolas Sottero</div>
+      <p class="insight-body">Chronological progression analysis (2009–2026). Seasonality and within/without target tracking by SLA standard. Weekly and monthly pattern visualisation. Travel vs turnout decomposition by period. YoY growth rate measurement.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number">REFORM ANALYSIS</div>
+      <div class="insight-title">Noura Romari</div>
+      <p class="insight-body">Before/after 2014 reform comparison using Reform Period variable. Station status classification (Closed/Open) using official closure records. Borough-level activity redistribution analysis. Station flexibility and contribution metrics.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;">
+    <span class="tag">Python</span>
+    <span class="tag">Pandas</span>
+    <span class="tag">Power BI</span>
+    <span class="tag">DAX</span>
+    <span class="tag">Power Query</span>
+    <span class="tag">Google Colab</span>
+    <span class="tag">London Open Data</span>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span>London Fire Brigade — Response Time Analysis 2009–2026 · DataScientest Bootcamp feb26_bda_brigade_2</span>
+    <span>Rayan Belharat · Arnaud Houpert · Noura Romari · Nicolas Sottero · Mentor: Antoine Fradin</span>
+  </div>
+</footer>
+
+<script>
+// Chart.js global defaults
+Chart.defaults.color = '#7a90a8';
+Chart.defaults.borderColor = '#1e2d45';
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.font.size = 11;
+
+// YEAR CHART
+const yearCtx = document.getElementById('yearChart').getContext('2d');
+const years = [2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const times = [350,354,346,344,343,356,362,355,348,350,350,338,348,355,358,362,370];
+new Chart(yearCtx, {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [{
+      label: 'Avg Attendance Time (sec)',
+      data: times,
+      borderColor: '#e85d04',
+      backgroundColor: 'rgba(232,93,4,0.08)',
+      borderWidth: 2.5,
+      pointBackgroundColor: times.map(t => t===338?'#10b981':t>=360?'#ef4444':'#e85d04'),
+      pointRadius: times.map(t => t===338||t===370?7:4),
+      pointHoverRadius: 8,
+      tension: 0.35,
+      fill: true,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.raw} sec (${(ctx.raw/60).toFixed(2)} min)`,
+          afterLabel: ctx => {
+            const labels = {2014:'▲ 2014 Reform',2020:'▼ COVID-19 lockdowns',2025:'⚠ Highest on record'};
+            return labels[ctx.label] || '';
+          }
+        },
+        backgroundColor: '#0f1624',
+        borderColor: '#1e2d45',
+        borderWidth: 1,
+      },
+      annotation: {
+        annotations: {
+          reform: { type: 'line', xMin: 5, xMax: 5, borderColor: 'rgba(244,140,6,0.4)', borderWidth: 1, borderDash: [4,4] },
+        }
+      }
+    },
+    scales: {
+      y: {
+        min: 320, max: 390,
+        grid: { color: '#1e2d45' },
+        ticks: { callback: v => v+'s' }
+      },
+      x: { grid: { color: '#1e2d45' } }
+    }
+  }
+});
+
+// SEASON CHART
+const seasonCtx = document.getElementById('seasonChart').getContext('2d');
+new Chart(seasonCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Spring','Summer','Autumn','Winter'],
+    datasets: [
+      { label: 'Total Mobilisations (K)', data: [630,680,640,640], backgroundColor: 'rgba(232,93,4,0.25)', borderColor: '#e85d04', borderWidth: 1.5 },
+      { label: 'Within Target (K)', data: [155,140,155,160], backgroundColor: 'rgba(16,185,129,0.2)', borderColor: '#10b981', borderWidth: 1.5 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { labels: { boxWidth: 10 } }, tooltip: { backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1 } },
+    scales: { y: { grid: { color: '#1e2d45' } }, x: { grid: { color: 'transparent' } } }
+  }
+});
+
+// WEEKDAY CHART
+const wdCtx = document.getElementById('weekdayChart').getContext('2d');
+new Chart(wdCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets: [{
+      label: 'Avg. Response (sec)',
+      data: [348,345,346,347,358,365,352],
+      backgroundColor: ctx => {
+        const v = [348,345,346,347,358,365,352][ctx.dataIndex];
+        if (v >= 360) return 'rgba(239,68,68,0.3)';
+        if (v >= 355) return 'rgba(244,140,6,0.3)';
+        return 'rgba(232,93,4,0.18)';
+      },
+      borderColor: ctx => {
+        const v = [348,345,346,347,358,365,352][ctx.dataIndex];
+        if (v >= 360) return '#ef4444';
+        if (v >= 355) return '#f48c06';
+        return '#e85d04';
+      },
+      borderWidth: 1.5
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1 } },
+    scales: { y: { min: 335, grid: { color: '#1e2d45' }, ticks: { callback: v => v+'s' } }, x: { grid: { color: 'transparent' } } }
+  }
+});
+
+// HEATMAP
+const heatmap = document.getElementById('heatmap');
+const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+// Approximate avg response values (seconds) — representative of actual heatmap
+const hmData = [
+  [345,340,342,343,355,358,347],
+  [342,338,340,341,352,355,344],
+  [344,341,343,344,354,360,348],
+  [347,343,344,345,356,362,350],
+  [348,344,346,347,358,365,352],
+  [349,345,347,348,360,368,354],
+  [360,355,357,358,372,380,365],
+  [355,350,352,353,368,375,360],
+  [350,346,348,349,361,368,354],
+  [348,344,346,347,360,367,352],
+  [362,357,359,360,374,382,368],
+  [355,350,352,353,367,375,360]
+];
+const allVals = hmData.flat();
+const minV = Math.min(...allVals), maxV = Math.max(...allVals);
+
+const hmHeader = document.createElement('div');
+heatmap.appendChild(document.createElement('div')); // empty corner
+days.forEach(d => {
+  const el = document.createElement('div');
+  el.className = 'hm-header'; el.textContent = d;
+  heatmap.appendChild(el);
+});
+months.forEach((m, mi) => {
+  const lbl = document.createElement('div');
+  lbl.className = 'hm-label'; lbl.textContent = m;
+  heatmap.appendChild(lbl);
+  days.forEach((d, di) => {
+    const v = hmData[mi][di];
+    const t = (v - minV) / (maxV - minV);
+    const r = Math.round(30 + t * 198);
+    const g = Math.round(58 - t * 40);
+    const b = Math.round(95 - t * 80);
+    const cell = document.createElement('div');
+    cell.className = 'hm-cell';
+    cell.style.background = `rgb(${r},${g},${b})`;
+    cell.title = `${m} ${d}: ${v}s (${(v/60).toFixed(1)} min)`;
+    heatmap.appendChild(cell);
+  });
+});
+
+// BOROUGH CHART
+const boroughCtx = document.getElementById('boroughChart').getContext('2d');
+const boroughs = ['Westminster','Lambeth','Islington','Hackney','Camden','Kensington','Newham','Tower Hamlets','Haringey','Wandsworth','Croydon','Bromley','Sutton','Havering','Hillingdon'];
+const boroughTimes = [5.1,5.1,5.3,5.4,5.2,5.2,5.6,5.5,5.8,5.7,6.2,6.5,6.4,6.6,6.3];
+new Chart(boroughCtx, {
+  type: 'bar',
+  data: {
+    labels: boroughs,
+    datasets: [{
+      label: 'Avg. Attendance (min)',
+      data: boroughTimes,
+      backgroundColor: boroughTimes.map(t => t<5.5?'rgba(16,185,129,0.3)':t<6.0?'rgba(244,140,6,0.3)':'rgba(239,68,68,0.3)'),
+      borderColor: boroughTimes.map(t => t<5.5?'#10b981':t<6.0?'#f48c06':'#ef4444'),
+      borderWidth: 1.5
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1,
+        callbacks: { label: ctx => ` ${ctx.raw} min (${ctx.raw<5.5?'Inner':'Outer'} London)` }
+      }
+    },
+    scales: {
+      y: { min: 4.5, max: 7.2, grid: { color: '#1e2d45' }, ticks: { callback: v => v+' min' } },
+      x: { grid: { color: 'transparent' }, ticks: { maxRotation: 35 } }
+    }
+  }
+});
+
+// INNER OUTER CHART
+const ioCtx = document.getElementById('innerOuterChart').getContext('2d');
+new Chart(ioCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Inner London','Outer London'],
+    datasets: [
+      { label: 'Travel Time', data: [3.68,5.05], backgroundColor: 'rgba(232,93,4,0.3)', borderColor: '#e85d04', borderWidth: 1.5 },
+      { label: 'Turnout Time', data: [1.84,1.28], backgroundColor: 'rgba(244,140,6,0.25)', borderColor: '#f48c06', borderWidth: 1.5 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { labels: { boxWidth: 10 } }, tooltip: { backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1 } },
+    scales: {
+      x: { stacked: false, grid: { color: '#1e2d45' }, ticks: { callback: v => v+' min' } },
+      y: { grid: { color: 'transparent' } }
+    }
+  }
+});
+
+// SLA CHART
+const slaCtx = document.getElementById('slaChart').getContext('2d');
+new Chart(slaCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Inner: Within 6 min','Inner: Outside','Outer: Within 6 min','Outer: Outside'],
+    datasets: [{
+      data: [67.5, 32.5, 52, 48],
+      backgroundColor: ['rgba(16,185,129,0.6)','rgba(16,185,129,0.15)','rgba(239,68,68,0.55)','rgba(239,68,68,0.15)'],
+      borderColor: ['#10b981','#10b981','#ef4444','#ef4444'],
+      borderWidth: 1.5
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12 } },
+      tooltip: { backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1 }
+    }
+  }
+});
+
+// INCIDENT DONUT
+const idCtx = document.getElementById('incidentDonut').getContext('2d');
+new Chart(idCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['False Alarm','Special Service','Fire'],
+    datasets: [{
+      data: [51.98, 29.22, 18.80],
+      backgroundColor: ['rgba(239,68,68,0.55)','rgba(59,130,246,0.45)','rgba(232,93,4,0.6)'],
+      borderColor: ['#ef4444','#3b82f6','#e85d04'],
+      borderWidth: 2
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12 } },
+      tooltip: { backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1 }
+    }
+  }
+});
+
+// PUMP CHART
+const pumpCtx = document.getElementById('pumpChart').getContext('2d');
+new Chart(pumpCtx, {
+  type: 'bar',
+  data: {
+    labels: ['False Alarm','Fire','Special Service'],
+    datasets: [{
+      label: 'Avg Pumps Deployed',
+      data: [2.2, 2.2, 1.4],
+      backgroundColor: ['rgba(239,68,68,0.3)','rgba(232,93,4,0.3)','rgba(59,130,246,0.3)'],
+      borderColor: ['#ef4444','#e85d04','#3b82f6'],
+      borderWidth: 1.5
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1 } },
+    scales: { y: { min: 0, max: 3, grid: { color: '#1e2d45' } }, x: { grid: { color: 'transparent' } } }
+  }
+});
+
+// PROPERTY CHART
+const propCtx = document.getElementById('propertyChart').getContext('2d');
+new Chart(propCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Silo','Light Aircraft','Standing Crop','Boat - Tanker','Military Plane','Avg. All Types'],
+    datasets: [{
+      label: 'Avg Attendance (min)',
+      data: [9.8, 9.1, 8.7, 8.4, 8.1, 5.9],
+      backgroundColor: ctx => ctx.dataIndex === 5 ? 'rgba(16,185,129,0.25)' : 'rgba(239,68,68,0.3)',
+      borderColor: ctx => ctx.dataIndex === 5 ? '#10b981' : '#ef4444',
+      borderWidth: 1.5
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1, callbacks: { label: ctx => ` ${ctx.raw} min` } } },
+    scales: { x: { grid: { color: '#1e2d45' }, ticks: { callback: v => v+' min' } }, y: { grid: { color: 'transparent' } } }
+  }
+});
+
+// REFORM CHART
+const reformCtx = document.getElementById('reformChart').getContext('2d');
+new Chart(reformCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Avg. Response\n(sec)','% Within\n6 min','Delay\nRate %','Avg Pumps\nper Incident'],
+    datasets: [
+      { label: 'Before Reform (2009–2013)', data: [347, 64, 18, 1.35], backgroundColor: 'rgba(59,130,246,0.3)', borderColor: '#3b82f6', borderWidth: 1.5 },
+      { label: 'After Reform (2014–2026)', data: [355, 58, 22, 1.48], backgroundColor: 'rgba(232,93,4,0.3)', borderColor: '#e85d04', borderWidth: 1.5 }
+    ]
+  },
+  options: {
+    plugins: { legend: { labels: { boxWidth: 10 } }, tooltip: { backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1 } },
+    scales: { y: { grid: { color: '#1e2d45' } }, x: { grid: { color: 'transparent' } } }
+  }
+});
+
+// STACKED BAR
+const sbCtx = document.getElementById('stackedBar').getContext('2d');
+new Chart(sbCtx, {
+  type: 'bar',
+  data: {
+    labels: ['False Alarm','Fire','Special Service','All Types'],
+    datasets: [
+      { label: 'Travel Time (min)', data: [4.42, 4.81, 4.73, 4.59], backgroundColor: 'rgba(232,93,4,0.5)', borderColor: '#e85d04', borderWidth: 1 },
+      { label: 'Turnout Time (min)', data: [1.39, 1.26, 1.39, 1.29], backgroundColor: 'rgba(244,140,6,0.4)', borderColor: '#f48c06', borderWidth: 1 }
+    ]
+  },
+  options: {
+    plugins: {
+      legend: { labels: { boxWidth: 10 } },
+      tooltip: {
+        backgroundColor: '#0f1624', borderColor: '#1e2d45', borderWidth: 1,
+        callbacks: { footer: items => { const total = items.reduce((s,i)=>s+i.raw,0); return `Total: ${total.toFixed(2)} min`; } }
+      }
+    },
+    scales: {
+      x: { stacked: true, grid: { color: 'transparent' } },
+      y: { stacked: true, grid: { color: '#1e2d45' }, ticks: { callback: v => v+' min' } }
+    }
+  }
+});
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+// COUNTER ANIMATION
+function animateCounters() {
+  document.querySelectorAll('.kpi-value').forEach(el => {
+    const text = el.textContent;
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.5s ease';
+      el.style.opacity = '1';
+    }, 300 + Math.random() * 400);
+  });
+}
+window.addEventListener('load', animateCounters);
+</script>
+</body>
+</html>

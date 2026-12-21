@@ -1,27 +1,39 @@
-# .github/workflows/lfb_pipeline.yml
+# LFB Intelligence Pipeline
 # ─────────────────────────────────────────────────────────────────────────────
-# Runs the LFB Intelligence Pipeline automatically:
-#   - Every 6 hours (UTC: 00:00, 06:00, 12:00, 18:00)
-#   - On every push to main branch
-#   - Manually via GitHub UI (workflow_dispatch)
+# Lance le pipeline automatiquement :
+#   - toutes les 6 heures (UTC : 00:00, 06:00, 12:00, 18:00)
+#   - à chaque push sur main qui touche le code
+#   - à la main depuis l'onglet Actions (workflow_dispatch)
 #
-# Setup:
-#   1. Add secrets in GitHub repo → Settings → Secrets and variables → Actions:
-#      - MET_OFFICE_API_KEY
-#      - TFL_APP_KEY (optional)
-#      - NOTION_API_KEY
-#      - NOTION_PAGE_ID
-#   2. Enable GitHub Pages (Settings → Pages → Source: GitHub Actions) if deploying HTML
+# Secrets (Settings → Secrets and variables → Actions) :
+#   - MET_OFFICE_API_KEY        météo live (sinon estimation saisonnière)
+#   - TFL_APP_KEY               optionnel
+#   - NOTION_API_KEY            optionnel, active la synchro Notion
+#   - NOTION_DASHBOARD_PAGE_ID  page Notion à mettre à jour (requis pour la synchro)
+# Tous sont facultatifs : sans eux, le pipeline tourne avec ses données de secours.
 # ─────────────────────────────────────────────────────────────────────────────
 
 name: LFB Intelligence Pipeline
 
 on:
   schedule:
-    - cron: '0 */6 * * *'   # Every 6 hours
+    - cron: '0 */6 * * *'
   push:
     branches: [ main ]
-  workflow_dispatch:          # Manual trigger from GitHub UI
+    paths:
+      - '*.py'
+      - 'requirements.txt'
+      - 'docs/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # publication sur la branche gh-pages
+  issues: write     # ouverture d'une issue en cas d'échec
+
+concurrency:
+  group: lfb-pipeline
+  cancel-in-progress: false
 
 jobs:
   run-pipeline:
@@ -43,27 +55,23 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Create required directories
-        run: |
-          mkdir -p data cache output logs
-
       - name: Run data pipeline
         env:
           MET_OFFICE_API_KEY: ${{ secrets.MET_OFFICE_API_KEY }}
           TFL_APP_KEY:        ${{ secrets.TFL_APP_KEY }}
-          NOTION_API_KEY:     ${{ secrets.NOTION_API_KEY }}
-          NOTION_PAGE_ID:     ${{ secrets.NOTION_PAGE_ID }}
-        run: |
-          python pipeline.py
-          echo "Pipeline completed successfully"
+        run: python pipeline.py
 
       - name: Sync to Notion
         env:
-          NOTION_API_KEY:  ${{ secrets.NOTION_API_KEY }}
-          NOTION_PAGE_ID:  ${{ secrets.NOTION_PAGE_ID }}
+          NOTION_API_KEY:           ${{ secrets.NOTION_API_KEY }}
+          NOTION_DASHBOARD_PAGE_ID: ${{ secrets.NOTION_DASHBOARD_PAGE_ID }}
         run: |
-          python notion_sync.py --page-id ${{ secrets.NOTION_DASHBOARD_PAGE_ID }}
-        continue-on-error: true   # Don't fail the whole workflow if Notion is down
+          if [ -z "$NOTION_API_KEY" ] || [ -z "$NOTION_DASHBOARD_PAGE_ID" ]; then
+            echo "Secrets Notion absents : synchro ignorée."
+            exit 0
+          fi
+          python notion_sync.py --page-id "$NOTION_DASHBOARD_PAGE_ID"
+        continue-on-error: true   # Notion indisponible ne doit pas casser le run
 
       - name: Upload dashboard data as artifact
         uses: actions/upload-artifact@v4
@@ -72,13 +80,18 @@ jobs:
           path: output/dashboard_data.json
           retention-days: 30
 
-      - name: Deploy HTML dashboard to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Build site (rapport + données live)
+        run: |
+          mkdir -p site
+          cp -r docs/. site/
+          cp output/dashboard_data.json site/dashboard_data.json
+
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         if: github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./output
-          destination_dir: dashboard
+          publish_dir: ./site
 
       - name: Upload pipeline logs
         if: always()
@@ -89,7 +102,7 @@ jobs:
           retention-days: 7
 
       - name: Notify on failure
-        if: failure()
+        if: failure() && github.event_name == 'schedule'
         uses: actions/github-script@v7
         with:
           script: |
@@ -97,6 +110,6 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: `[ALERT] LFB Pipeline Failed - ${new Date().toISOString()}`,
-              body: `The LFB Intelligence Pipeline failed on run #${context.runNumber}.\n\nCheck the [workflow logs](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}) for details.`,
+              body: `Le pipeline a échoué (run #${context.runNumber}).\n\nLogs : ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
               labels: ['pipeline-failure']
             })
