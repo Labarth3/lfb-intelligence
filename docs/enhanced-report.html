@@ -29,7 +29,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(7,13,26,.94)
 .nav-links a:hover{color:var(--amber)}
 
 /* ── TAB NAV ── */
-.tab-nav{background:var(--s1);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 5vw;margin-top:52px}
+.tab-nav{background:var(--s1);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 5vw;position:sticky;top:52px;z-index:150}
 .tab-nav::-webkit-scrollbar{display:none}
 .tab-btn{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;padding:.9rem 1.2rem;cursor:pointer;white-space:nowrap;transition:all .2s}
 .tab-btn.active,.tab-btn:hover{color:var(--fire);border-bottom-color:var(--fire)}
@@ -235,15 +235,15 @@ input[type=range]{width:100%;accent-color:var(--fire);background:transparent;mar
 
 <!-- TAB NAV -->
 <div class="tab-nav" id="tab-nav-bar">
-  <button class="tab-btn active" onclick="switchTab('brief')">01 · Executive Brief</button>
-  <button class="tab-btn" onclick="switchTab('core')">02 · Core Analysis</button>
-  <button class="tab-btn" onclick="switchTab('map')">03 · Interactive Map</button>
-  <button class="tab-btn" onclick="switchTab('external')">04 · External Data</button>
-  <button class="tab-btn" onclick="switchTab('costs')">05 · Cost Analysis</button>
-  <button class="tab-btn" onclick="switchTab('benchmark')">06 · UK Benchmarks</button>
-  <button class="tab-btn" onclick="switchTab('simulator')">07 · Unit Simulator</button>
-  <button class="tab-btn" onclick="switchTab('prediction')">08 · 2030 Model</button>
-  <button class="tab-btn" onclick="switchTab('recs')">09 · Recommendations</button>
+  <button class="tab-btn active" data-tab="brief" onclick="switchTab('brief')">01 · Executive Brief</button>
+  <button class="tab-btn" data-tab="core" onclick="switchTab('core')">02 · Core Analysis</button>
+  <button class="tab-btn" data-tab="map" onclick="switchTab('map')">03 · Interactive Map</button>
+  <button class="tab-btn" data-tab="external" onclick="switchTab('external')">04 · External Data</button>
+  <button class="tab-btn" data-tab="costs" onclick="switchTab('costs')">05 · Cost Analysis</button>
+  <button class="tab-btn" data-tab="benchmark" onclick="switchTab('benchmark')">06 · UK Benchmarks</button>
+  <button class="tab-btn" data-tab="simulator" onclick="switchTab('simulator')">07 · Unit Simulator</button>
+  <button class="tab-btn" data-tab="prediction" onclick="switchTab('prediction')">08 · 2030 Model</button>
+  <button class="tab-btn" data-tab="recs" onclick="switchTab('recs')">09 · Recommendations</button>
 </div>
 
 <!-- ═══════════════ 01 · EXECUTIVE BRIEF ═══════════════ -->
@@ -695,10 +695,22 @@ function switchTab(id){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   const sec=document.getElementById('tab-'+id);
   if(sec){sec.classList.add('active');sec.querySelectorAll('.aos').forEach(el=>{el.classList.add('in')});}
-  document.querySelectorAll('.tab-btn').forEach(b=>{if(b.textContent.toLowerCase().includes(id.slice(0,4)))b.classList.add('active');});
+  document.querySelectorAll('.tab-btn[data-tab="'+id+'"]').forEach(b=>{b.classList.add('active');b.scrollIntoView({block:'nearest',inline:'nearest'});});
   if(id==='map')setTimeout(initMap,200);
-  window.scrollTo({top:52,behavior:'smooth'});
+  if(history.replaceState)history.replaceState(null,'','#'+id);
+  // Bring the start of the new section just under the sticky tab bar,
+  // instead of jumping back to the top of the page.
+  const bar=document.getElementById('tab-nav-bar');
+  if(!sec)return;
+  const target=Math.max(0,sec.getBoundingClientRect().top+window.scrollY-52-bar.offsetHeight);
+  if(Math.abs(window.scrollY-target)>4)window.scrollTo({top:target,behavior:'smooth'});
 }
+
+// open the tab named in the address (e.g. enhanced-report.html#map)
+window.addEventListener('DOMContentLoaded',()=>{
+  const h=location.hash.slice(1);
+  if(h&&document.getElementById('tab-'+h))switchTab(h);
+});
 
 // activate first tab
 document.getElementById('tab-brief').querySelectorAll('.aos').forEach(el=>el.classList.add('in'));
