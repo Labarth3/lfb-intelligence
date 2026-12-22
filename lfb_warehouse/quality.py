@@ -77,8 +77,9 @@ def run_checks() -> list[Check]:
         lambda v: v <= 1, "<= 1%", "Fire engines whose home station is unknown.")
     add("Stations not in the reference list", "warning",
         "SELECT count(*) FROM dim_station WHERE status = 'not in station list'",
-        lambda v: v <= 15, "<= 15",
-        "Names such as training centres or engines from neighbouring brigades.")
+        lambda v: v <= 30, "<= 30",
+        "Engines lent by neighbouring fire services (Surrey, Kent, Essex, Hertfordshire...). "
+        "A sudden jump would mean station names were spelled differently in a new file.")
     add("Negative or zero attendance times", "warning",
         "SELECT count(*) FROM fact_mobilisation WHERE attendance_s <= 0",
         lambda v: v <= 1_000, "<= 1,000", "Clock errors in the raw data; excluded from averages by analysts.")

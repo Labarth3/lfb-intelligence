@@ -18,8 +18,6 @@ name: LFB warehouse (monthly ingestion)
 on:
   schedule:
     - cron: '30 5 * * 1'   # Mondays 05:30 UTC
-  push:   # TEMPORARY: test run from the feature branch, removed before merging
-    branches: [ feat/data-engineering ]
   workflow_dispatch:
     inputs:
       force:

@@ -15,8 +15,6 @@ name: Live snapshots (traffic + weather)
 on:
   schedule:
     - cron: '*/30 * * * *'
-  push:   # TEMPORARY: test run from the feature branch, removed before merging
-    branches: [ feat/data-engineering ]
   workflow_dispatch:
 
 permissions:
