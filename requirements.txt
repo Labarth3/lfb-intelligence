@@ -4,3 +4,8 @@ numpy>=1.25.0
 python-dotenv>=1.0.0
 scipy>=1.11.0
 openpyxl>=3.1.0
+# Data warehouse (lfb_warehouse/)
+duckdb>=1.1.0
+pyarrow>=15.0.0
+python-calamine>=0.2.0
+pyproj>=3.6.0
