@@ -1,6 +1,6 @@
 # Data quality report
 
-_Generated automatically on 2026-12-22 13:31 UTC by the warehouse job._
+_Generated automatically on 2026-12-22 13:34 UTC by the warehouse job._
 
 **Status: ✅ all checks passed** · data from 01 January 2009 to 30 October 2026
 
