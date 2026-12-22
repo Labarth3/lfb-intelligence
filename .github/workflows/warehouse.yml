@@ -1,0 +1,139 @@
+# LFB warehouse: monthly ingestion
+# ─────────────────────────────────────────────────────────────────────────────
+# The LFB publishes its data once a month. Every Monday this job asks the
+# London Datastore whether a file changed (by comparing hashes):
+#   - nothing changed  -> it only adds last week's weather and stops (~2 min);
+#   - a file changed   -> download it, clean it, rebuild the warehouse,
+#                         run the quality checks, publish the new tables.
+# The very first run loads the whole history since 2009 (~1 GB, ~30 min).
+#
+# Where things are stored between runs:
+#   - silver Parquet files  -> GitHub release "warehouse-data" (too big for git)
+#   - gold CSV tables       -> data/gold/ on main (small, readable on GitHub)
+#   - quality report        -> docs/data-quality.md on main
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: LFB warehouse (monthly ingestion)
+
+on:
+  schedule:
+    - cron: '30 5 * * 1'   # Mondays 05:30 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Reprocess every file, even unchanged ones'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # update the release and commit data/gold
+  issues: write     # open an issue when a scheduled run fails
+
+concurrency:
+  group: lfb-warehouse
+  cancel-in-progress: false
+
+jobs:
+  warehouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE: warehouse-data
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore silver files from the previous run
+        run: |
+          mkdir -p data/silver
+          if gh release view "$RELEASE" > /dev/null 2>&1; then
+            gh release download "$RELEASE" --dir data/silver --clobber
+            ls -la data/silver
+          else
+            echo "No release yet: first run, the full history since 2009 will be loaded."
+          fi
+
+      - name: Get the live traffic readings (snapshots branch)
+        run: |
+          if git fetch --depth 1 origin snapshots; then
+            git worktree add --detach data/snapshots FETCH_HEAD
+          else
+            echo "No snapshots branch yet."
+          fi
+
+      - name: Ingest, build the warehouse, check, export gold tables
+        run: python -m lfb_warehouse run ${{ inputs.force && '--force' || '' }}
+
+      - name: Publish silver files to the release
+        run: |
+          if ! gh release view "$RELEASE" > /dev/null 2>&1; then
+            gh release create "$RELEASE" --latest=false \
+              --title "Warehouse data (silver layer)" \
+              --notes "Clean Parquet files built by the monthly warehouse job, one per file published by the LFB, plus hourly weather. Updated automatically; download them with: python -m lfb_warehouse pull"
+          fi
+          # Upload only files whose content changed (compare SHA-256 with the release).
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE}" \
+            --jq '.assets[] | [.name, (.digest // "")] | @tsv' > remote.tsv
+          for f in data/silver/*.parquet data/silver/manifest.json; do
+            name=$(basename "$f")
+            local_digest="sha256:$(sha256sum "$f" | cut -d' ' -f1)"
+            if grep -qP "^${name}\t${local_digest}$" remote.tsv; then
+              echo "unchanged: $name"
+            else
+              echo "uploading: $name"
+              gh release upload "$RELEASE" "$f" --clobber
+            fi
+          done
+          # Remove files that no longer exist (a file withdrawn by the LFB).
+          cut -f1 remote.tsv | while read -r name; do
+            if [ ! -f "data/silver/$name" ]; then
+              echo "removing: $name"
+              gh release delete-asset "$RELEASE" "$name" --yes
+            fi
+          done
+
+      - name: Commit gold tables and quality report
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gold docs/data-quality.md
+          if git diff --cached --quiet; then
+            echo "No change in the gold tables."
+          else
+            git commit -m "Warehouse: data update $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Keep the quality report of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-quality-${{ github.run_number }}
+          path: docs/data-quality.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Open an issue on failure
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[ALERT] Warehouse ingestion failed - ${new Date().toISOString().slice(0, 10)}`,
+              body: `The monthly warehouse job failed (run #${context.runNumber}). Nothing was published.\n\nLogs and quality report: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              labels: ['pipeline-failure']
+            })

@@ -1,0 +1,75 @@
+# Live readings: TfL road status + current weather, every 30 minutes
+# ─────────────────────────────────────────────────────────────────────────────
+# Traffic and weather change all the time and nobody keeps their history
+# for us, so we record it ourselves. Each run appends one reading to monthly
+# CSV files on the `snapshots` branch (kept apart so the main branch history
+# is not filled with automatic commits). The monthly warehouse job then
+# joins these readings to the incidents.
+#
+# Optional secret: TFL_APP_KEY (TfL works without it, with a lower rate limit).
+# Note: GitHub may start scheduled runs a few minutes late; that is fine here.
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: Live snapshots (traffic + weather)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lfb-snapshots
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Open the snapshots branch
+        run: |
+          if git fetch --depth 1 origin snapshots; then
+            git worktree add -B snapshots data/snapshots FETCH_HEAD
+          else
+            # First run: create an empty branch with a short README.
+            git worktree add --orphan -b snapshots data/snapshots
+            printf '%s\n' \
+              '# Live readings (automatic)' '' \
+              'Written every 30 minutes by `.github/workflows/snapshots.yml` on the main branch.' '' \
+              '- `tfl_roads/YYYY-MM.csv`: status of each main London road (TfL Unified API).' \
+              '- `weather_now/YYYY-MM.csv`: current weather in central London (Open-Meteo, CC BY 4.0).' \
+              '' 'Times are UTC. Do not edit by hand.' > data/snapshots/README.md
+          fi
+
+      - name: Take a reading
+        env:
+          TFL_APP_KEY: ${{ secrets.TFL_APP_KEY }}
+        run: python -m lfb_warehouse snapshot
+
+      - name: Save it on the snapshots branch
+        working-directory: data/snapshots
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            git push -q origin HEAD:snapshots && exit 0
+            sleep $((attempt * 5))
+            git fetch -q --depth 1 origin snapshots && git rebase -q FETCH_HEAD
+          done
+          exit 1

@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Incidents loaded",
+    "level": "error",
+    "value": 2056817.0,
+    "limit": ">= 100,000",
+    "passed": true,
+    "explanation": "The incident table must not be (almost) empty."
+  },
+  {
+    "name": "Mobilisations loaded",
+    "level": "error",
+    "value": 2902917.0,
+    "limit": ">= 100,000",
+    "passed": true,
+    "explanation": "The mobilisation table must not be (almost) empty."
+  },
+  {
+    "name": "Mobilisations linked to an incident (%)",
+    "level": "error",
+    "value": 99.655,
+    "limit": ">= 90%",
+    "passed": true,
+    "explanation": "Each fire engine sent should match an incident. A drop means the incident numbers are written differently in a new file."
+  },
+  {
+    "name": "Incidents with a known borough (%)",
+    "level": "error",
+    "value": 100.0,
+    "limit": ">= 99%",
+    "passed": true,
+    "explanation": "Borough codes must match the 33 London boroughs."
+  },
+  {
+    "name": "Months missing since 2009",
+    "level": "error",
+    "value": 0.0,
+    "limit": "0",
+    "passed": true,
+    "explanation": "Every month between January 2009 and the latest data must have incidents."
+  },
+  {
+    "name": "Call times that disagree with HourOfCall (%)",
+    "level": "error",
+    "value": 0.0,
+    "limit": "<= 1%",
+    "passed": true,
+    "explanation": "The time of call is rebuilt from two columns; it must match the hour the LFB gives."
+  },
+  {
+    "name": "Incidents dated in the future",
+    "level": "error",
+    "value": 0.0,
+    "limit": "0",
+    "passed": true,
+    "explanation": "A date after today means a date format was misread."
+  },
+  {
+    "name": "Mobilisations without a station",
+    "level": "warning",
+    "value": 0.001,
+    "limit": "<= 1%",
+    "passed": true,
+    "explanation": "Fire engines whose home station is unknown."
+  },
+  {
+    "name": "Stations not in the reference list",
+    "level": "warning",
+    "value": 18.0,
+    "limit": "<= 30",
+    "passed": true,
+    "explanation": "Engines lent by neighbouring fire services (Surrey, Kent, Essex, Hertfordshire...). A sudden jump would mean station names were spelled differently in a new file."
+  },
+  {
+    "name": "Negative or zero attendance times",
+    "level": "warning",
+    "value": 8.0,
+    "limit": "<= 1,000",
+    "passed": true,
+    "explanation": "Clock errors in the raw data; excluded from averages by analysts."
+  },
+  {
+    "name": "Attendance times over 2 hours",
+    "level": "warning",
+    "value": 0.0,
+    "limit": "<= 1,000",
+    "passed": true,
+    "explanation": "Probably engines that were reassigned while travelling."
+  },
+  {
+    "name": "Incidents without first pump time (%)",
+    "level": "warning",
+    "value": 7.34,
+    "limit": "<= 10%",
+    "passed": true,
+    "explanation": "Incidents where no engine arrived (cancelled on the way, or handled by phone)."
+  },
+  {
+    "name": "Hours of weather missing (%)",
+    "level": "warning",
+    "value": 0.0,
+    "limit": "<= 1%",
+    "passed": true,
+    "explanation": "Incidents that could not be matched to the weather of that hour."
+  }
+]

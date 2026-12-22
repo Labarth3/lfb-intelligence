@@ -2,13 +2,16 @@
 
 ![Project banner](docs/img/banner.png)
 
-**In short:** I analysed 15 years of London Fire Brigade (LFB) call-outs to understand why fire engines sometimes take more than 6 minutes to arrive, and what could be done about it. I then automated the follow-up: a program fetches the latest public data several times a day and recalculates the indicators, with no manual work.
+**In short:** I analysed 15 years of London Fire Brigade (LFB) call-outs to understand why fire engines sometimes take more than 6 minutes to arrive, and what could be done about it. I then automated the follow-up: a program fetches the latest public data several times a day and recalculates the indicators, and a small **data warehouse** reloads the full history since 2009 every month, checks its quality and records live traffic and weather every 30 minutes.
 
 | I want to… | Go to |
 | --- | --- |
 | Read the findings, no technical background needed | [Interactive report](https://labarth3.github.io/lfb-intelligence/) |
 | See the costed recommendations in detail | [Extended report](https://labarth3.github.io/lfb-intelligence/enhanced-report.html) |
 | See the fire stations on a map | [Fire station map](https://labarth3.github.io/LFB-Map/) · [Population density and stations map](https://labarth3.github.io/LFB_London_Density_Heatmap/) |
+| See how the data is collected and stored | [The data warehouse](#the-data-warehouse) below |
+| Check the quality of the latest data | [Data quality report](docs/data-quality.md) |
+| Use the ready-made tables | [`data/gold/`](data/gold) (CSV, updated automatically) |
 | Understand the code | [Technical section](#technical-section) below |
 
 ---
@@ -60,6 +63,88 @@ Every 6 hours, GitHub runs the program automatically. It:
 
 If a source does not respond, the program uses a fallback value instead of stopping.
 
+## The data warehouse
+
+The pipeline above answers "how are things going this month?". The warehouse answers "how have things changed since 2009?". It keeps **every** incident and every fire engine sent since January 2009, cleaned and organised, and updates itself.
+
+```mermaid
+flowchart LR
+    subgraph Sources
+        A[London Datastore<br/>LFB files, monthly]
+        B[Open-Meteo<br/>hourly weather since 2009]
+        C[TfL + Open-Meteo<br/>live, every 30 min]
+    end
+    subgraph "Monthly job (every Monday)"
+        D[1. Extract<br/>download only files<br/>whose hash changed]
+        E[2. Clean<br/>one format for all years<br/>Parquet = silver layer]
+        F[3. Load<br/>DuckDB star schema]
+        G[4. Quality checks<br/>stop if data is wrong]
+        H[5. Gold tables<br/>small CSV files]
+    end
+    A --> D --> E --> F --> G --> H
+    B --> E
+    C -->|snapshots branch| F
+    H --> I[data/gold/*.csv<br/>docs/data-quality.md]
+```
+
+**In plain words:**
+
+1. **Extract, only what changed.** The LFB publishes its data as 9 large files (about 1 GB in total). Each file has a fingerprint (hash). Every Monday the job compares the fingerprints with those of the last run: old files never change, so in practice only the file of the current period is downloaded again, once a month, when the LFB publishes its update. The first run loads everything since 2009. Running the job twice is harmless.
+2. **Clean, the same way for every year.** Over 17 years the LFB has changed its formats: CSV or Excel files split over several sheets, dates written day-first, month-first or `01-Jan-09`, times on a 12-hour clock, incident numbers ending in `.00`, missing GPS positions. The cleaning step turns all of them into the same columns and types, and rebuilds missing GPS positions from the British National Grid coordinates. The result is stored as Parquet files (a compact table format), one per published file.
+3. **Load into a star schema.** A DuckDB database (a database in a single file, no server) organises the data the way an analyst queries it: two fact tables (incidents, fire engines sent) surrounded by dimensions (date, borough, fire station, incident type, delay reason, weather of that hour).
+4. **Check before publishing.** 13 automatic checks: tables not empty, every engine linked to an incident, every month present since 2009, no date in the future, call times consistent… A blocking error stops the job, nothing is published and an issue is opened. The latest report is in [docs/data-quality.md](docs/data-quality.md).
+5. **Publish small tables.** Monthly and daily summaries are exported to [`data/gold/`](data/gold), small enough to open in Excel, Power BI or pandas.
+
+**Why also record traffic and weather every 30 minutes?** LFB incidents are only published once a month, so "real time" does not make sense for them. Road traffic, however, is only available live: if nobody records it, it is lost. A separate job saves the status of London's main roads (TfL) and the current weather to the [`snapshots` branch](../../tree/snapshots). When the LFB publishes the matching month, the two can be compared: are fire engines slower on days of heavy traffic?
+
+### Star schema
+
+```mermaid
+erDiagram
+    fact_incident }o--|| dim_date : date_key
+    fact_incident }o--|| dim_borough : borough_code
+    fact_incident }o--|| dim_incident_type : incident_type_key
+    fact_incident }o--o| dim_weather_hour : weather_hour
+    fact_mobilisation }o--|| fact_incident : incident_number
+    fact_mobilisation }o--|| dim_date : date_key
+    fact_mobilisation }o--|| dim_station : station_key
+    fact_mobilisation }o--o| dim_delay : delay_code_id
+```
+
+| Table | One row per | Main columns |
+| --- | --- | --- |
+| `fact_incident` | emergency call | time of call, borough, ward, GPS position, incident type, first and second engine arrival time, number of engines, cost, within 6 minutes |
+| `fact_mobilisation` | fire engine sent | station, order of arrival, turnout time (call to departure), travel time, delay reason |
+| `dim_date` | day since 2009 | year, month, weekday, season, before/after the 2014 closures |
+| `dim_borough` | London borough | Census 2021 population and density |
+| `dim_station` | fire station | code, borough, position, closed in 2014 or not |
+| `dim_incident_type` | type | Fire / False Alarm / Special Service, and detail |
+| `dim_weather_hour` | hour since 2009 | temperature, rain, snow, wind |
+| `fact_road_status` | road per live reading | TfL status (Good, Moderate, Serious…) |
+
+### Gold tables (`data/gold/`)
+
+| File | Content |
+| --- | --- |
+| `monthly_london.csv` | incidents by type, response times (mean, median, 90th percentile), share within 6 min, turnout and travel times |
+| `monthly_borough.csv` | the same per borough, plus incidents per 1,000 residents |
+| `station_monthly.csv` | per station: engines sent, first to arrive, sent outside their area, times |
+| `daily_london_weather.csv` | incidents and response times per day, with the weather of the day |
+| `incidents_by_hour_and_weekday.csv` | when calls happen and how fast engines arrive |
+| `delay_reasons_yearly.csv` | reasons for delays recorded by crews, per year |
+| `daily_road_status.csv` | share of main roads disrupted per day (live readings) |
+
+### Using the warehouse yourself
+
+```bash
+pip install -r requirements.txt
+python -m lfb_warehouse pull     # download the clean Parquet files (~150 MB) built by the job
+python -m lfb_warehouse build    # build the DuckDB database (a few seconds)
+python -m lfb_warehouse sql "SELECT year, count(*) FROM fact_incident JOIN dim_date USING (date_key) GROUP BY year ORDER BY year"
+```
+
+Or rebuild everything from the LFB files: `python -m lfb_warehouse run` (about 30 minutes the first time).
+
 ## My contribution to the team
 
 - Prepared the recent data (2021 to 2025), whose format had changed.
@@ -67,7 +152,7 @@ If a source does not respond, the program uses a fallback value instead of stopp
 - **Joined the two sources**: incidents (what happened) and mobilisations (which engines were sent, and how long they took). This is the step that makes the whole analysis possible.
 - Checked data quality with charts.
 - Built a Power BI dashboard on operational activity.
-- Then, on my own: the automated monitoring, the interactive reports and the maps.
+- Then, on my own: the automated monitoring, the data warehouse, the interactive reports and the maps.
 
 ## Glossary
 
@@ -80,6 +165,10 @@ If a source does not respond, the program uses a fallback value instead of stopp
 | **Inner / Outer London** | Central London / the outskirts |
 | **Pipeline** | A program that automatically chains fetching, cleaning and computing data |
 | **API** | A web address that serves data to a program rather than to a person |
+| **Data warehouse** | A database organised for analysis, which keeps the full history |
+| **Star schema** | A way of organising a warehouse: a central table of events (facts) linked to descriptive tables (dimensions) |
+| **Parquet** | A compressed table file format, much smaller and faster to read than CSV |
+| **Incremental load** | Reloading only what changed since the last run, instead of everything |
 
 ---
 
@@ -88,15 +177,32 @@ If a source does not respond, the program uses a fallback value instead of stopp
 ### Repository contents
 
 ```
-├── pipeline.py                 Main program: data collection, calculations, export
+├── pipeline.py                 Live indicators: data collection, calculations, export
 ├── notion_sync.py              Publishes the indicators to Notion
+├── lfb_warehouse/              The data warehouse
+│   ├── catalogue.py            1. lists and downloads the LFB files
+│   ├── clean.py                2. cleans every file into the same format
+│   ├── ingest.py               incremental load (manifest of file hashes)
+│   ├── weather.py              hourly weather since 2009 (Open-Meteo)
+│   ├── sql/warehouse.sql       3. star schema (DuckDB)
+│   ├── sql/gold.sql            5. gold tables
+│   ├── quality.py              4. quality checks and report
+│   └── snapshot.py             live traffic and weather reading
+├── data/
+│   ├── gold/                   ready-made tables, updated by the monthly job
+│   └── reference/              fire station list, Census 2021 population
+├── tests/                      automatic tests (pytest)
 ├── requirements.txt            Required Python libraries
 ├── .env.template               Template for the access keys
 ├── notebooks/
 │   └── 01_merge_incidents_mobilisations.ipynb   Joining the two sources (Google Colab)
-├── docs/                       The website: interactive reports and images
+├── analysis/                   analyses on the warehouse (time trends, 2014 closures, weather)
+├── docs/                       The website: interactive reports, quality report
 └── .github/workflows/
-    └── lfb_pipeline.yml        Automatic run every 6 hours
+    ├── lfb_pipeline.yml        live indicators, every 6 hours
+    ├── warehouse.yml           warehouse update, every Monday
+    ├── snapshots.yml           traffic and weather reading, every 30 minutes
+    └── tests.yml               tests on every change
 ```
 
 ### Running the project on your computer
@@ -140,8 +246,9 @@ All of them are optional. Add them under **Settings → Secrets and variables �
 
 - London Fire Brigade: [incident records](https://data.london.gov.uk/dataset/london-fire-brigade-incident-records) and [mobilisation records](https://data.london.gov.uk/dataset/london-fire-brigade-mobilisation-records), London Datastore, Open Government Licence
 - Met Office DataHub (weather), TfL Unified API (traffic), ONS Census 2021 (population), English Indices of Deprivation 2019, HMICFRS 2024 inspection report
+- Historical and current weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
 
-Raw data files (several GB) are not stored in the repository.
+Raw data files (about 1 GB) are not stored in the repository. The clean Parquet files are attached to the [`warehouse-data` release](../../releases/tag/warehouse-data); only the small gold tables are committed.
 
 ### Limitations and next steps
 
@@ -150,7 +257,7 @@ Raw data files (several GB) are not stored in the repository.
 
 ### Tools
 
-Python (pandas, NumPy, SciPy) · SQLite · Power BI / DAX · Chart.js · Leaflet · GitHub Actions · Notion API
+Python (pandas, NumPy, SciPy) · DuckDB · SQL · Parquet · pytest · SQLite · Power BI / DAX · Chart.js · Leaflet · GitHub Actions · Notion API
 
 ## Related projects
 
