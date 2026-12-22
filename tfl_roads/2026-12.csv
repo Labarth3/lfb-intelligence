@@ -23,3 +23,27 @@ reading_at_utc,road_id,road_name,status_severity,status_description
 2026-12-22T13:25:00Z,silvertown tunnel,Silvertown Tunnel,Good,No Exceptional Delays
 2026-12-22T13:25:00Z,southern river route,Southern River Route,Good,No Exceptional Delays
 2026-12-22T13:25:00Z,western cross route,Western Cross Route,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a1,A1,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a10,A10,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a12,A12,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a13,A13,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a2,A2,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a20,A20,Serious,Serious
+2026-12-22T13:33:00Z,a205,South Circular (A205),Serious,Serious
+2026-12-22T13:33:00Z,a21,A21,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a23,A23,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a24,A24,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a3,A3,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a316,A316,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a4,A4,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a40,A40,Serious,Serious
+2026-12-22T13:33:00Z,a406,North Circular (A406),Good,No Exceptional Delays
+2026-12-22T13:33:00Z,a41,A41,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,bishopsgate cross route,Bishopsgate Cross Route,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,blackwall tunnel,Blackwall Tunnel,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,city route,City Route,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,farringdon cross route,Farringdon Cross Route,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,inner ring,Inner Ring,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,silvertown tunnel,Silvertown Tunnel,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,southern river route,Southern River Route,Good,No Exceptional Delays
+2026-12-22T13:33:00Z,western cross route,Western Cross Route,Good,No Exceptional Delays
