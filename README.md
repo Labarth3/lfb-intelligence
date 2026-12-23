@@ -73,6 +73,8 @@ Three interactive maps come with the analysis ([all maps](https://labarth3.githu
 | [Population density and stations](https://labarth3.github.io/lfb-intelligence/maps/density.html) | Residents per km² in each of the 33 boroughs (2021 census, with 1999 to compare), with the stations on top. Hover over a borough for its population, density and number of stations. The panel at the top right switches views. |
 | [Density in 1999](https://labarth3.github.io/lfb-intelligence/maps/density-1999.html) | The first version of the density map, 1999 figures only. |
 
+Each map also has its own standalone repository, for anyone who wants to reuse just that map: [LFB-Map](https://github.com/Labarth3/LFB-Map) (stations, with the list as a CSV file) and [LFB London Density Heatmap](https://github.com/Labarth3/LFB_London_Density_Heatmap) (density map and the program that builds it).
+
 **What they show:** central London is both very dense and well covered (Tower Hamlets, the densest borough with 15,700 residents per km², has 5 stations), while some crowded outer boroughs have few (Haringey and Harrow each have more than 260,000 residents and 2 stations). Most of the 10 stations closed in 2014 were in central London. These are indications only, since a station also covers neighbouring boroughs.
 
 ## The data warehouse
