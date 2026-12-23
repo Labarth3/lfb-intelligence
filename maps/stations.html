@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>London Fire Brigade fire stations</title>
+    <meta name="description" content="Map of the 113 London Fire Brigade fire stations, including the 10 closed in 2014.">
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a06891ad6b6505893e4827a97f530e74 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    <div style="position:fixed;top:12px;left:60px;z-index:9999;background:rgba(255,255,255,.92);padding:10px 14px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.25);font-family:system-ui,sans-serif;max-width:320px">
+      <div style="font-weight:700;font-size:15px">London Fire Brigade fire stations</div>
+      <div style="font-size:12px;color:#555;margin-top:3px"><span style="color:blue">&#9679;</span> 103 active stations &nbsp; <span style="color:red">&#9679;</span> 10 closed in 2014</div>
+      <div style="font-size:12px;margin-top:6px"><a href="../" style="color:#b3261e">&larr; Back to the analysis</a> &middot; <a href="./" style="color:#b3261e">All maps</a></div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_a06891ad6b6505893e4827a97f530e74" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a06891ad6b6505893e4827a97f530e74 = L.map(
+                "map_a06891ad6b6505893e4827a97f530e74",
+                {
+                    center: [51.50254082477876, -0.10682012566371682],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_a06891ad6b6505893e4827a97f530e74);
+
+            
+
+        
+    
+            var tile_layer_bebdde90bbe69cf73c85ddafcd03a4fa = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_bebdde90bbe69cf73c85ddafcd03a4fa.addTo(map_a06891ad6b6505893e4827a97f530e74);
+        
+    
+            var feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_64c88cbf74f6c0f4b033603bdb7722cf = L.circleMarker(
+                [51.5024329, -0.281742],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_80715334f07936bdf615fe270424fe9d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ccada48d61359eb51c5e39d79a385dcc = $(`<div id="html_ccada48d61359eb51c5e39d79a385dcc" style="width: 100.0%; height: 100.0%;"><b>Acton</b><br>27 Gunnersbury Lane, London, Greater London W3, UK<br>Ealing</div>`)[0];
+                popup_80715334f07936bdf615fe270424fe9d.setContent(html_ccada48d61359eb51c5e39d79a385dcc);
+            
+        
+
+        circle_marker_64c88cbf74f6c0f4b033603bdb7722cf.bindPopup(popup_80715334f07936bdf615fe270424fe9d)
+        ;
+
+        
+    
+    
+            var circle_marker_6434e455f8f589eef3cf7d91daf326df = L.circleMarker(
+                [51.3525455, -0.0253693],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_165abce959afea44091fe9f0f4e11fa3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_148cd9b7d174ba78a4c3b8dad3e5fe14 = $(`<div id="html_148cd9b7d174ba78a4c3b8dad3e5fe14" style="width: 100.0%; height: 100.0%;"><b>Addington</b><br>197 Lodge Lane, New Addington, Croydon, Greater London CR0 9DA, UK<br>Croydon</div>`)[0];
+                popup_165abce959afea44091fe9f0f4e11fa3.setContent(html_148cd9b7d174ba78a4c3b8dad3e5fe14);
+            
+        
+
+        circle_marker_6434e455f8f589eef3cf7d91daf326df.bindPopup(popup_165abce959afea44091fe9f0f4e11fa3)
+        ;
+
+        
+    
+    
+            var circle_marker_3ebfb01cc3ea85f7f24ee02a2838149b = L.circleMarker(
+                [51.5321042, 0.1032876],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_4c586c77ec47af48a2bf28bb8da22bc6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_83bb28cb1f34f25149bd8f1942e4d1d5 = $(`<div id="html_83bb28cb1f34f25149bd8f1942e4d1d5" style="width: 100.0%; height: 100.0%;"><b>Barking</b><br>Alfred's Way, Greater London, UK<br>Barking and Dagenham<br></div>`)[0];
+                popup_4c586c77ec47af48a2bf28bb8da22bc6.setContent(html_83bb28cb1f34f25149bd8f1942e4d1d5);
+            
+        
+
+        circle_marker_3ebfb01cc3ea85f7f24ee02a2838149b.bindPopup(popup_4c586c77ec47af48a2bf28bb8da22bc6)
+        ;
+
+        
+    
+    
+            var circle_marker_96dc2a1be28f263b6debc2c9fe5634b1 = L.circleMarker(
+                [51.6469946, -0.1858426],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_3a68b36bfaeb3c57310594edee23f8d2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_85cdd1672a84c7bf3f252fc0301bae59 = $(`<div id="html_85cdd1672a84c7bf3f252fc0301bae59" style="width: 100.0%; height: 100.0%;"><b>Barnet</b><br>144 Station Road, Barnet, Greater London EN5, UK<br>Barnet</div>`)[0];
+                popup_3a68b36bfaeb3c57310594edee23f8d2.setContent(html_85cdd1672a84c7bf3f252fc0301bae59);
+            
+        
+
+        circle_marker_96dc2a1be28f263b6debc2c9fe5634b1.bindPopup(popup_3a68b36bfaeb3c57310594edee23f8d2)
+        ;
+
+        
+    
+    
+            var circle_marker_898185e3965ddf5cdcb1e3e379ce0110 = L.circleMarker(
+                [51.466772, -0.1695098],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ea81c1933a9477e9e412f7a6acf4722a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a1bc9c7e9cb92001acf3d1fe14e8df68 = $(`<div id="html_a1bc9c7e9cb92001acf3d1fe14e8df68" style="width: 100.0%; height: 100.0%;"><b>Battersea</b><br>11 Este Road, London, Greater London SW11, UK<br>Wandsworth</div>`)[0];
+                popup_ea81c1933a9477e9e412f7a6acf4722a.setContent(html_a1bc9c7e9cb92001acf3d1fe14e8df68);
+            
+        
+
+        circle_marker_898185e3965ddf5cdcb1e3e379ce0110.bindPopup(popup_ea81c1933a9477e9e412f7a6acf4722a)
+        ;
+
+        
+    
+    
+            var circle_marker_050707a50ba57aca0d57d51d1975c8ce = L.circleMarker(
+                [51.4076586, -0.0334288],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_47f90637c0c191ff58380f7c741c05d3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_87225faa1220071081c187b9e9775308 = $(`<div id="html_87225faa1220071081c187b9e9775308" style="width: 100.0%; height: 100.0%;"><b>Beckenham</b><br>8 Beckenham Road, Beckenham, Greater London BR3, UK<br>Bromley</div>`)[0];
+                popup_47f90637c0c191ff58380f7c741c05d3.setContent(html_87225faa1220071081c187b9e9775308);
+            
+        
+
+        circle_marker_050707a50ba57aca0d57d51d1975c8ce.bindPopup(popup_47f90637c0c191ff58380f7c741c05d3)
+        ;
+
+        
+    
+    
+            var circle_marker_42662151de574c0ffe0a2d5f949ce657 = L.circleMarker(
+                [51.5286908, -0.0488381],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_08e66ad520cb7aa33926514c5a8e1274 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b41381f2c304913d970b8a60ec32e0fc = $(`<div id="html_b41381f2c304913d970b8a60ec32e0fc" style="width: 100.0%; height: 100.0%;"><b>Bethnal Green</b><br>Roman Road, London Borough of Tower Hamlets, London, UK<br>Tower Hamlets</div>`)[0];
+                popup_08e66ad520cb7aa33926514c5a8e1274.setContent(html_b41381f2c304913d970b8a60ec32e0fc);
+            
+        
+
+        circle_marker_42662151de574c0ffe0a2d5f949ce657.bindPopup(popup_08e66ad520cb7aa33926514c5a8e1274)
+        ;
+
+        
+    
+    
+            var circle_marker_75ef65b7be65c45597c31653fb79b75d = L.circleMarker(
+                [51.4625938, 0.1537688],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_c2014a7ff229007b3d47d268de952a63 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2f4ed73fbc03ad1b77f431c7d4aad03a = $(`<div id="html_2f4ed73fbc03ad1b77f431c7d4aad03a" style="width: 100.0%; height: 100.0%;"><b>Bexley</b><br>172 Erith Road, Bexleyheath, Greater London DA7, UK<br>Bexley&nbsp;</div>`)[0];
+                popup_c2014a7ff229007b3d47d268de952a63.setContent(html_2f4ed73fbc03ad1b77f431c7d4aad03a);
+            
+        
+
+        circle_marker_75ef65b7be65c45597c31653fb79b75d.bindPopup(popup_c2014a7ff229007b3d47d268de952a63)
+        ;
+
+        
+    
+    
+            var circle_marker_3889f58cba2b4695fa848b96d4fdcf66 = L.circleMarker(
+                [51.3140694, 0.0341239],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ad47681ee76d5922094e06066945bc07 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_238db5a140d47fb8b4194c6c9ff2a9a1 = $(`<div id="html_238db5a140d47fb8b4194c6c9ff2a9a1" style="width: 100.0%; height: 100.0%;"><b>Biggin Hill</b><br>Kingsmead, Biggin Hill, Westerham, Greater London TN16 3UB, UK<br>Bromley</div>`)[0];
+                popup_ad47681ee76d5922094e06066945bc07.setContent(html_238db5a140d47fb8b4194c6c9ff2a9a1);
+            
+        
+
+        circle_marker_3889f58cba2b4695fa848b96d4fdcf66.bindPopup(popup_ad47681ee76d5922094e06066945bc07)
+        ;
+
+        
+    
+    
+            var circle_marker_9bec24085e00695b0eda99b116b8bb3e = L.circleMarker(
+                [51.4637795, -0.1092369],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_68f7a7719d8f6de6e95e72034c2a4c28 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8cadc317d87fea514feae8cbc39d8542 = $(`<div id="html_8cadc317d87fea514feae8cbc39d8542" style="width: 100.0%; height: 100.0%;"><b>Brixton</b><br>84 Gresham Road, London, Greater London SW9, UK<br>Lambeth</div>`)[0];
+                popup_68f7a7719d8f6de6e95e72034c2a4c28.setContent(html_8cadc317d87fea514feae8cbc39d8542);
+            
+        
+
+        circle_marker_9bec24085e00695b0eda99b116b8bb3e.bindPopup(popup_68f7a7719d8f6de6e95e72034c2a4c28)
+        ;
+
+        
+    
+    
+            var circle_marker_29b734372a31a99927d2fda65bde545f = L.circleMarker(
+                [51.4067418, 0.0165016],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_989be9f5c2d8ea99b66491a8f433af09 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ff3f0237b9d94a1b17ab62cdd138f186 = $(`<div id="html_ff3f0237b9d94a1b17ab62cdd138f186" style="width: 100.0%; height: 100.0%;"><b>Bromley</b><br>South Street, Bromley, Kent BR1 1RH, UK<br>Bromley</div>`)[0];
+                popup_989be9f5c2d8ea99b66491a8f433af09.setContent(html_ff3f0237b9d94a1b17ab62cdd138f186);
+            
+        
+
+        circle_marker_29b734372a31a99927d2fda65bde545f.bindPopup(popup_989be9f5c2d8ea99b66491a8f433af09)
+        ;
+
+        
+    
+    
+            var circle_marker_8f7c8a15104efd3195eba57324b54a1f = L.circleMarker(
+                [51.4864648, -0.1714008],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_e4fb1807e528394aebecfa14de3ad8a8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1b276dce7b459c22d3086b50171d2b04 = $(`<div id="html_1b276dce7b459c22d3086b50171d2b04" style="width: 100.0%; height: 100.0%;"><b>Chelsea</b><br>264 King's Road, London, Greater London SW3, UK<br>Kensington and Chelsea</div>`)[0];
+                popup_e4fb1807e528394aebecfa14de3ad8a8.setContent(html_1b276dce7b459c22d3086b50171d2b04);
+            
+        
+
+        circle_marker_8f7c8a15104efd3195eba57324b54a1f.bindPopup(popup_e4fb1807e528394aebecfa14de3ad8a8)
+        ;
+
+        
+    
+    
+            var circle_marker_a07a6d92a09d3a9a3e780056d73f8f09 = L.circleMarker(
+                [51.6284753, -0.0059581],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_07f3fa63ccaeb3456d32d0ecfa295827 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e95c6342ae055822dc430362ff4aa392 = $(`<div id="html_e95c6342ae055822dc430362ff4aa392" style="width: 100.0%; height: 100.0%;"><b>Chingford</b><br>34 The Ridgeway, London, Greater London E4 6QW, UK<br>Waltham Forest</div>`)[0];
+                popup_07f3fa63ccaeb3456d32d0ecfa295827.setContent(html_e95c6342ae055822dc430362ff4aa392);
+            
+        
+
+        circle_marker_a07a6d92a09d3a9a3e780056d73f8f09.bindPopup(popup_07f3fa63ccaeb3456d32d0ecfa295827)
+        ;
+
+        
+    
+    
+            var circle_marker_e0cc901388474d860fe69d7989a65a2c = L.circleMarker(
+                [51.4917672, -0.2635207],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ed6d5a358931b62e035166f092713e79 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_162c98d18eefe355d1377809e0bbd36f = $(`<div id="html_162c98d18eefe355d1377809e0bbd36f" style="width: 100.0%; height: 100.0%;"><b>Chiswick</b><br>4 Heathfield Terrace, London, Greater London W4, UK<br>Hounslow&nbsp;</div>`)[0];
+                popup_ed6d5a358931b62e035166f092713e79.setContent(html_162c98d18eefe355d1377809e0bbd36f);
+            
+        
+
+        circle_marker_e0cc901388474d860fe69d7989a65a2c.bindPopup(popup_ed6d5a358931b62e035166f092713e79)
+        ;
+
+        
+    
+    
+            var circle_marker_526407a1f8d0f29345310711614222c9 = L.circleMarker(
+                [51.4640906, -0.1415365],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ce652cef531b87c07f35a039b1571282 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_26b0aae91739ea7f603f97344b7ffd31 = $(`<div id="html_26b0aae91739ea7f603f97344b7ffd31" style="width: 100.0%; height: 100.0%;"><b>Clapham</b><br>29 Old Town, London, Greater London SW4 0LB, UK<br>Lambeth</div>`)[0];
+                popup_ce652cef531b87c07f35a039b1571282.setContent(html_26b0aae91739ea7f603f97344b7ffd31);
+            
+        
+
+        circle_marker_526407a1f8d0f29345310711614222c9.bindPopup(popup_ce652cef531b87c07f35a039b1571282)
+        ;
+
+        
+    
+    
+            var circle_marker_401d23bd78ca424da04f542abf5a00a8 = L.circleMarker(
+                [51.36953829999999, -0.104952],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_bffd6143780afa3cba2d2a64af40bee0 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_614c94aa45c4c82bd202a5132bb2a44d = $(`<div id="html_614c94aa45c4c82bd202a5132bb2a44d" style="width: 100.0%; height: 100.0%;"><b>Croydon</b><br>90 Old Town, Croydon, Greater London CR0 1AW, UK<br>Croydon</div>`)[0];
+                popup_bffd6143780afa3cba2d2a64af40bee0.setContent(html_614c94aa45c4c82bd202a5132bb2a44d);
+            
+        
+
+        circle_marker_401d23bd78ca424da04f542abf5a00a8.bindPopup(popup_bffd6143780afa3cba2d2a64af40bee0)
+        ;
+
+        
+    
+    
+            var circle_marker_4255c1da30c6f7a6bbe5d941c805df1d = L.circleMarker(
+                [51.5587853, 0.1570539],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_630a82cf4b743d775749c5faf748f746 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9509b9df0ea1e7e1ddbc57f1758aa2b5 = $(`<div id="html_9509b9df0ea1e7e1ddbc57f1758aa2b5" style="width: 100.0%; height: 100.0%;"><b>Dagenham</b><br>Rainham Road North, Dagenham, Greater London RM10, UK<br>Barking and Dagenham</div>`)[0];
+                popup_630a82cf4b743d775749c5faf748f746.setContent(html_9509b9df0ea1e7e1ddbc57f1758aa2b5);
+            
+        
+
+        circle_marker_4255c1da30c6f7a6bbe5d941c805df1d.bindPopup(popup_630a82cf4b743d775749c5faf748f746)
+        ;
+
+        
+    
+    
+            var circle_marker_ffb2bbbc216d76ef58f29e06d40dc406 = L.circleMarker(
+                [51.4850133, -0.0337326],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_02a840bf232f6d9cf92def468432aebe = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a044928d754b2abe1d6571e83a320c5a = $(`<div id="html_a044928d754b2abe1d6571e83a320c5a" style="width: 100.0%; height: 100.0%;"><b>Deptford</b><br>186 Evelyn Street, London, Greater London SE8, UK<br>Lewisham</div>`)[0];
+                popup_02a840bf232f6d9cf92def468432aebe.setContent(html_a044928d754b2abe1d6571e83a320c5a);
+            
+        
+
+        circle_marker_ffb2bbbc216d76ef58f29e06d40dc406.bindPopup(popup_02a840bf232f6d9cf92def468432aebe)
+        ;
+
+        
+    
+    
+            var circle_marker_d99b6fe0a1b70c4cbf3227980dca370f = L.circleMarker(
+                [51.5006476, -0.0712207],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_7cf386f92de76d20f1e69f11cb2c3fbb = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_618595f723232606933ad3882cd56e0d = $(`<div id="html_618595f723232606933ad3882cd56e0d" style="width: 100.0%; height: 100.0%;"><b>Dockhead</b><br>8 Wolseley Street, London, Greater London SE1, UK<br>Southwark&nbsp;</div>`)[0];
+                popup_7cf386f92de76d20f1e69f11cb2c3fbb.setContent(html_618595f723232606933ad3882cd56e0d);
+            
+        
+
+        circle_marker_d99b6fe0a1b70c4cbf3227980dca370f.bindPopup(popup_7cf386f92de76d20f1e69f11cb2c3fbb)
+        ;
+
+        
+    
+    
+            var circle_marker_23232714aafdd1c0c6bf3ff706afd2ee = L.circleMarker(
+                [51.50966709999999, -0.0875861],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_24fb5856930634c691cba5f992e87ed1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0d83798f3042f8e46e9cd056d33ee654 = $(`<div id="html_0d83798f3042f8e46e9cd056d33ee654" style="width: 100.0%; height: 100.0%;"><b>Dowgate</b><br>94 Upper Thames Street, London, Greater London EC4R, UK<br>City of London</div>`)[0];
+                popup_24fb5856930634c691cba5f992e87ed1.setContent(html_0d83798f3042f8e46e9cd056d33ee654);
+            
+        
+
+        circle_marker_23232714aafdd1c0c6bf3ff706afd2ee.bindPopup(popup_24fb5856930634c691cba5f992e87ed1)
+        ;
+
+        
+    
+    
+            var circle_marker_ace3f2ac63e5d7d21a860523ecc7a9ff = L.circleMarker(
+                [51.5112876, -0.3169384],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_62a1867f11e582e3d8c55049ef24dd66 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_32096e87b6c80e87e7d3be5adb634aa4 = $(`<div id="html_32096e87b6c80e87e7d3be5adb634aa4" style="width: 100.0%; height: 100.0%;"><b>Ealing</b><br>Uxbridge Road, London Borough of Ealing, London, UK<br>Ealing&nbsp;</div>`)[0];
+                popup_62a1867f11e582e3d8c55049ef24dd66.setContent(html_32096e87b6c80e87e7d3be5adb634aa4);
+            
+        
+
+        circle_marker_ace3f2ac63e5d7d21a860523ecc7a9ff.bindPopup(popup_62a1867f11e582e3d8c55049ef24dd66)
+        ;
+
+        
+    
+    
+            var circle_marker_6ab490796e1233c6ba53eec9178f888f = L.circleMarker(
+                [51.48735019999999, 0.0266793],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_cdcfb7f5e15c34e64f87775ff1dc67fa = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c5cdadd46a99d13e4cd1c533d70c1eb1 = $(`<div id="html_c5cdadd46a99d13e4cd1c533d70c1eb1" style="width: 100.0%; height: 100.0%;"><b>East Greenwich</b><br>325 Woolwich Road, London, Greater London SE7, UK<br>Greenwich</div>`)[0];
+                popup_cdcfb7f5e15c34e64f87775ff1dc67fa.setContent(html_c5cdadd46a99d13e4cd1c533d70c1eb1);
+            
+        
+
+        circle_marker_6ab490796e1233c6ba53eec9178f888f.bindPopup(popup_cdcfb7f5e15c34e64f87775ff1dc67fa)
+        ;
+
+        
+    
+    
+            var circle_marker_c0dcd3df7a107e0a6e4970eb2abd981e = L.circleMarker(
+                [51.5242269, 0.057323],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_9459327854ebdbcedec8fbd457f217e6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bd5efa01cc73b0780c6102af86f439fa = $(`<div id="html_bd5efa01cc73b0780c6102af86f439fa" style="width: 100.0%; height: 100.0%;"><b>East Ham</b><br>210 High Street South, London, Greater London E6, UK<br>Newham&nbsp;</div>`)[0];
+                popup_9459327854ebdbcedec8fbd457f217e6.setContent(html_bd5efa01cc73b0780c6102af86f439fa);
+            
+        
+
+        circle_marker_c0dcd3df7a107e0a6e4970eb2abd981e.bindPopup(popup_9459327854ebdbcedec8fbd457f217e6)
+        ;
+
+        
+    
+    
+            var circle_marker_4b97deb8bfc8b3fdf9789b503f2acbbe = L.circleMarker(
+                [51.627017, -0.0689132],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_0944581c17ffa199c7eca8d0016d12b8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_14b695548c6d23c49ba77bfef041dc27 = $(`<div id="html_14b695548c6d23c49ba77bfef041dc27" style="width: 100.0%; height: 100.0%;"><b>Edmonton</b><br>99 Church Street, London Borough of Enfield, London N9 9AA, UK<br>Enfield&nbsp;</div>`)[0];
+                popup_0944581c17ffa199c7eca8d0016d12b8.setContent(html_14b695548c6d23c49ba77bfef041dc27);
+            
+        
+
+        circle_marker_4b97deb8bfc8b3fdf9789b503f2acbbe.bindPopup(popup_0944581c17ffa199c7eca8d0016d12b8)
+        ;
+
+        
+    
+    
+            var circle_marker_a26f91115aa575129432082640934f98 = L.circleMarker(
+                [51.4508205, 0.0633516],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_e71e9b90a6b1b9934c9daf626e1290fe = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5b377e0e9cb43954e076c4b73eb1ab1d = $(`<div id="html_5b377e0e9cb43954e076c4b73eb1ab1d" style="width: 100.0%; height: 100.0%;"><b>Eltham</b><br>266 Eltham High Street, London, Greater London SE9 1TY, UK<br>Greenwich&nbsp;</div>`)[0];
+                popup_e71e9b90a6b1b9934c9daf626e1290fe.setContent(html_5b377e0e9cb43954e076c4b73eb1ab1d);
+            
+        
+
+        circle_marker_a26f91115aa575129432082640934f98.bindPopup(popup_e71e9b90a6b1b9934c9daf626e1290fe)
+        ;
+
+        
+    
+    
+            var circle_marker_04258b4952cbd7d1e4b8d8ce9ccd0ef9 = L.circleMarker(
+                [51.6601155, -0.0513034],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_3b343a241e7a554bf234acdf0dde4ca0 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a36650ae58fe27ec5fc4da458eefbeb8 = $(`<div id="html_a36650ae58fe27ec5fc4da458eefbeb8" style="width: 100.0%; height: 100.0%;"><b>Enfield</b><br>93 Carterhatch Lane, Enfield, Greater London EN1 4LA, UK<br>Enfield&nbsp;</div>`)[0];
+                popup_3b343a241e7a554bf234acdf0dde4ca0.setContent(html_a36650ae58fe27ec5fc4da458eefbeb8);
+            
+        
+
+        circle_marker_04258b4952cbd7d1e4b8d8ce9ccd0ef9.bindPopup(popup_3b343a241e7a554bf234acdf0dde4ca0)
+        ;
+
+        
+    
+    
+            var circle_marker_0138f1013ee6fae2348a017d911f0300 = L.circleMarker(
+                [51.4848359, 0.1549291],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_4d66801b11e5a157f67fe2c904dd6028 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_16c76770a604e8215184c30e44b5479c = $(`<div id="html_16c76770a604e8215184c30e44b5479c" style="width: 100.0%; height: 100.0%;"><b>Erith</b><br>52 Erith Road, Belvedere, Greater London DA17, UK<br>Bexley&nbsp;</div>`)[0];
+                popup_4d66801b11e5a157f67fe2c904dd6028.setContent(html_16c76770a604e8215184c30e44b5479c);
+            
+        
+
+        circle_marker_0138f1013ee6fae2348a017d911f0300.bindPopup(popup_4d66801b11e5a157f67fe2c904dd6028)
+        ;
+
+        
+    
+    
+            var circle_marker_98de3375ca1f9a8e0a5b3d9f53415131 = L.circleMarker(
+                [51.5265322, -0.1366103],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_452f13a1446754aee1d6374d1e7e4491 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_45b0724001e9552fa56b1bed2516aa2d = $(`<div id="html_45b0724001e9552fa56b1bed2516aa2d" style="width: 100.0%; height: 100.0%;"><b>Euston</b><br>172 Euston Street, London, Greater London NW1, UK<br>Camden</div>`)[0];
+                popup_452f13a1446754aee1d6374d1e7e4491.setContent(html_45b0724001e9552fa56b1bed2516aa2d);
+            
+        
+
+        circle_marker_98de3375ca1f9a8e0a5b3d9f53415131.bindPopup(popup_452f13a1446754aee1d6374d1e7e4491)
+        ;
+
+        
+    
+    
+            var circle_marker_e14290dc5c1aa58321c138b3a73a11c9 = L.circleMarker(
+                [51.4610267, -0.4136452],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_78fde4957c06557bed65813126459ecc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4fd14b995e054d45f2340639b9e06437 = $(`<div id="html_4fd14b995e054d45f2340639b9e06437" style="width: 100.0%; height: 100.0%;"><b>Feltham</b><br>101 Fagg's Road, Feltham, Greater London TW14 0LH, UK<br>Hounslow&nbsp;</div>`)[0];
+                popup_78fde4957c06557bed65813126459ecc.setContent(html_4fd14b995e054d45f2340639b9e06437);
+            
+        
+
+        circle_marker_e14290dc5c1aa58321c138b3a73a11c9.bindPopup(popup_78fde4957c06557bed65813126459ecc)
+        ;
+
+        
+    
+    
+            var circle_marker_d620050388f58bcd328747f83cc21beb = L.circleMarker(
+                [51.5978364, -0.1793771],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ae4c8ee8702bc3c19595d08ff1b31981 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e880df5d4fc72f975857514de4b514d5 = $(`<div id="html_e880df5d4fc72f975857514de4b514d5" style="width: 100.0%; height: 100.0%;"><b>Finchley</b><br>227 Long Lane, London Borough of Barnet, London N3 2RP, UK<br>Barnet&nbsp;</div>`)[0];
+                popup_ae4c8ee8702bc3c19595d08ff1b31981.setContent(html_e880df5d4fc72f975857514de4b514d5);
+            
+        
+
+        circle_marker_d620050388f58bcd328747f83cc21beb.bindPopup(popup_ae4c8ee8702bc3c19595d08ff1b31981)
+        ;
+
+        
+    
+    
+            var circle_marker_bf0c705ef7cd253b50a08ee060107622 = L.circleMarker(
+                [51.44229139999999, -0.0446548],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_00cf402b0f9818695cfd35b737a08097 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bfe1ab074b67ecdc7c7bddd4df4e48ff = $(`<div id="html_bfe1ab074b67ecdc7c7bddd4df4e48ff" style="width: 100.0%; height: 100.0%;"><b>Forest Hill</b><br>155 Stanstead Road, London, Greater London SE23, UK<br>Lewisham&nbsp;</div>`)[0];
+                popup_00cf402b0f9818695cfd35b737a08097.setContent(html_bfe1ab074b67ecdc7c7bddd4df4e48ff);
+            
+        
+
+        circle_marker_bf0c705ef7cd253b50a08ee060107622.bindPopup(popup_00cf402b0f9818695cfd35b737a08097)
+        ;
+
+        
+    
+    
+            var circle_marker_635b42bdba2e904023d01e66c0df5f3c = L.circleMarker(
+                [51.47484919999999, -0.2064386],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_a96a9ebab4b935eda830c0d389e2cba3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_943bd109bc5536de011444c0d59adca5 = $(`<div id="html_943bd109bc5536de011444c0d59adca5" style="width: 100.0%; height: 100.0%;"><b>Fulham</b><br>685 Fulham Road, London, Greater London SW6, UK<br>Hammersmith and Fulham</div>`)[0];
+                popup_a96a9ebab4b935eda830c0d389e2cba3.setContent(html_943bd109bc5536de011444c0d59adca5);
+            
+        
+
+        circle_marker_635b42bdba2e904023d01e66c0df5f3c.bindPopup(popup_a96a9ebab4b935eda830c0d389e2cba3)
+        ;
+
+        
+    
+    
+            var circle_marker_dd5f93e69c207755a0494c2cc9852fd8 = L.circleMarker(
+                [51.4742085, -0.0135332],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_73ba379db314d07f07ade14d03080742 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_06e04d51930055e2ed57ce68bd95dcbc = $(`<div id="html_06e04d51930055e2ed57ce68bd95dcbc" style="width: 100.0%; height: 100.0%;"><b>Greenwich</b><br>4 Blissett Street, London, Greater London SE10, UK<br>Greenwich</div>`)[0];
+                popup_73ba379db314d07f07ade14d03080742.setContent(html_06e04d51930055e2ed57ce68bd95dcbc);
+            
+        
+
+        circle_marker_dd5f93e69c207755a0494c2cc9852fd8.bindPopup(popup_73ba379db314d07f07ade14d03080742)
+        ;
+
+        
+    
+    
+            var circle_marker_0d4150fce06af24742b13fa856bf805c = L.circleMarker(
+                [51.6061491, 0.1027589],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_4957aaaf1e262488f0414d086eb6b136 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_938d2d1d9fceded9030ee2ce6d5ca47e = $(`<div id="html_938d2d1d9fceded9030ee2ce6d5ca47e" style="width: 100.0%; height: 100.0%;"><b>Hainault</b><br>368 New North Road, Ilford, Greater London IG6 3DY, UK<br>Redbridge</div>`)[0];
+                popup_4957aaaf1e262488f0414d086eb6b136.setContent(html_938d2d1d9fceded9030ee2ce6d5ca47e);
+            
+        
+
+        circle_marker_0d4150fce06af24742b13fa856bf805c.bindPopup(popup_4957aaaf1e262488f0414d086eb6b136)
+        ;
+
+        
+    
+    
+            var circle_marker_a723e073e3c645975c41ea86623d1964 = L.circleMarker(
+                [51.49561740000001, -0.2242547],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_27bc023ba8f634d89d50e025f00aca77 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8f27f2bc344405b1f81847ac63e5a5aa = $(`<div id="html_8f27f2bc344405b1f81847ac63e5a5aa" style="width: 100.0%; height: 100.0%;"><b>Hammersmith</b><br>190-192 Shepherd's Bush Road, London, Greater London W6 7NL, UK<br>Hammersmith and Fulham&nbsp;</div>`)[0];
+                popup_27bc023ba8f634d89d50e025f00aca77.setContent(html_8f27f2bc344405b1f81847ac63e5a5aa);
+            
+        
+
+        circle_marker_a723e073e3c645975c41ea86623d1964.bindPopup(popup_27bc023ba8f634d89d50e025f00aca77)
+        ;
+
+        
+    
+    
+            var circle_marker_334f1b1ac6cc09e7576d14238fb967dc = L.circleMarker(
+                [51.5982135, 0.224169],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_c03c6d45ee35c682c5dc841ce692c6ca = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8bd1953441fcbaec9545707af395b4e2 = $(`<div id="html_8bd1953441fcbaec9545707af395b4e2" style="width: 100.0%; height: 100.0%;"><b>Harold Hill</b><br>Falcon Business Centre, Ashton Road, Romford, Greater London RM3 8UR, UK<br>Havering</div>`)[0];
+                popup_c03c6d45ee35c682c5dc841ce692c6ca.setContent(html_8bd1953441fcbaec9545707af395b4e2);
+            
+        
+
+        circle_marker_334f1b1ac6cc09e7576d14238fb967dc.bindPopup(popup_c03c6d45ee35c682c5dc841ce692c6ca)
+        ;
+
+        
+    
+    
+            var circle_marker_4bf91995ecffb467ccb1522f3b0167b3 = L.circleMarker(
+                [51.5844749, -0.3585939],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_33ddd21c86a862ed354f5e5ec01b9d1d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b882aaf0daa3a7da90e02f8295eda85a = $(`<div id="html_b882aaf0daa3a7da90e02f8295eda85a" style="width: 100.0%; height: 100.0%;"><b>Harrow</b><br>Pinner Road, Greater London, UK<br>Harrow&nbsp;</div>`)[0];
+                popup_33ddd21c86a862ed354f5e5ec01b9d1d.setContent(html_b882aaf0daa3a7da90e02f8295eda85a);
+            
+        
+
+        circle_marker_4bf91995ecffb467ccb1522f3b0167b3.bindPopup(popup_33ddd21c86a862ed354f5e5ec01b9d1d)
+        ;
+
+        
+    
+    
+            var circle_marker_e10aa8beeaa8e54ba5949a4d69c4fa94 = L.circleMarker(
+                [51.4958235, -0.4311965],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_878e2c7762e7c5f9d220c85ab32eae3d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_af6a6dcfa3c6bce05dec29258d974464 = $(`<div id="html_af6a6dcfa3c6bce05dec29258d974464" style="width: 100.0%; height: 100.0%;"><b>Hayes</b><br>65 Shepiston Lane, Hayes, Greater London UB3 1LW, UK<br>Hillingdon&nbsp;</div>`)[0];
+                popup_878e2c7762e7c5f9d220c85ab32eae3d.setContent(html_af6a6dcfa3c6bce05dec29258d974464);
+            
+        
+
+        circle_marker_e10aa8beeaa8e54ba5949a4d69c4fa94.bindPopup(popup_878e2c7762e7c5f9d220c85ab32eae3d)
+        ;
+
+        
+    
+    
+            var circle_marker_833a442a54b20eedbcc3fc07833c205c = L.circleMarker(
+                [51.4793526, -0.4329609],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_9006d3c62710930c843197bc0babd671 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c0bc85f7bceb7318dfcfd2664a37d360 = $(`<div id="html_c0bc85f7bceb7318dfcfd2664a37d360" style="width: 100.0%; height: 100.0%;"><b>Heathrow</b><br>Northern Perimeter Road, Heathrow Airport (LHR), Hounslow, Greater London TW6, UK<br>Hillingdon&nbsp;</div>`)[0];
+                popup_9006d3c62710930c843197bc0babd671.setContent(html_c0bc85f7bceb7318dfcfd2664a37d360);
+            
+        
+
+        circle_marker_833a442a54b20eedbcc3fc07833c205c.bindPopup(popup_9006d3c62710930c843197bc0babd671)
+        ;
+
+        
+    
+    
+            var circle_marker_b17044d369ccaadb68da667cad06db32 = L.circleMarker(
+                [51.5887194, -0.2283786],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_c41e86e66bc8917333a91f980d712d81 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_563693cee2fdfc4c0305d999868f6230 = $(`<div id="html_563693cee2fdfc4c0305d999868f6230" style="width: 100.0%; height: 100.0%;"><b>Hendon</b><br>91 The Burroughs, London, Greater London NW4, UK<br>Barnet&nbsp;</div>`)[0];
+                popup_c41e86e66bc8917333a91f980d712d81.setContent(html_563693cee2fdfc4c0305d999868f6230);
+            
+        
+
+        circle_marker_b17044d369ccaadb68da667cad06db32.bindPopup(popup_c41e86e66bc8917333a91f980d712d81)
+        ;
+
+        
+    
+    
+            var circle_marker_c36c927b166bf3f7104986245cdc5a6d = L.circleMarker(
+                [51.45769319999999, -0.3306864],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ee7c427bc4bd7d26ce5e0204b3e62c42 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_afd26a62da0623b3c752ffbc876bb282 = $(`<div id="html_afd26a62da0623b3c752ffbc876bb282" style="width: 100.0%; height: 100.0%;"><b>Heston</b><br>London Road, Greater London TW7 4EP, UK<br>Hounslow&nbsp;</div>`)[0];
+                popup_ee7c427bc4bd7d26ce5e0204b3e62c42.setContent(html_afd26a62da0623b3c752ffbc876bb282);
+            
+        
+
+        circle_marker_c36c927b166bf3f7104986245cdc5a6d.bindPopup(popup_ee7c427bc4bd7d26ce5e0204b3e62c42)
+        ;
+
+        
+    
+    
+            var circle_marker_b7544edc9e7f3b08cac231b5d2053236 = L.circleMarker(
+                [51.5268488, -0.4387171],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_3a6cc295525582b346bea97bc63ba38f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_255d63af9a3d3f5a52da1241618f87c2 = $(`<div id="html_255d63af9a3d3f5a52da1241618f87c2" style="width: 100.0%; height: 100.0%;"><b>Hillingdon</b><br>Uxbridge Road, Greater London, UK<br>Hillingdon</div>`)[0];
+                popup_3a6cc295525582b346bea97bc63ba38f.setContent(html_255d63af9a3d3f5a52da1241618f87c2);
+            
+        
+
+        circle_marker_b7544edc9e7f3b08cac231b5d2053236.bindPopup(popup_3a6cc295525582b346bea97bc63ba38f)
+        ;
+
+        
+    
+    
+            var circle_marker_e50975d2d73401b205ef26eafbf4a4b9 = L.circleMarker(
+                [51.5624368, -0.1174031],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_c5d04951c51ef6c74a7a0ab67da42b55 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_01fef2c865957dea790539d370d0812e = $(`<div id="html_01fef2c865957dea790539d370d0812e" style="width: 100.0%; height: 100.0%;"><b>Holloway</b><br>268 Hornsey Road, London, Greater London N7, UK<br>Islington&nbsp;</div>`)[0];
+                popup_c5d04951c51ef6c74a7a0ab67da42b55.setContent(html_01fef2c865957dea790539d370d0812e);
+            
+        
+
+        circle_marker_e50975d2d73401b205ef26eafbf4a4b9.bindPopup(popup_c5d04951c51ef6c74a7a0ab67da42b55)
+        ;
+
+        
+    
+    
+            var circle_marker_e606e11ca40d05a2e0be939df96900f7 = L.circleMarker(
+                [51.548137, -0.0482279],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_50afcafb20c661476c37a03c143257e7 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1bddc20adf604fececdee55d051b4f9d = $(`<div id="html_1bddc20adf604fececdee55d051b4f9d" style="width: 100.0%; height: 100.0%;"><b>Homerton</b><br>97 Homerton High Street, London, Greater London E9, UK<br>Hackney&nbsp;</div>`)[0];
+                popup_50afcafb20c661476c37a03c143257e7.setContent(html_1bddc20adf604fececdee55d051b4f9d);
+            
+        
+
+        circle_marker_e606e11ca40d05a2e0be939df96900f7.bindPopup(popup_50afcafb20c661476c37a03c143257e7)
+        ;
+
+        
+    
+    
+            var circle_marker_3c3199ffd05b2bc6dd0f3a2f8c50e637 = L.circleMarker(
+                [51.5645473, 0.2201696],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_0d728405c5c63f65af662b168fd7b021 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e9c621f28190b2012466e5d53ab07611 = $(`<div id="html_e9c621f28190b2012466e5d53ab07611" style="width: 100.0%; height: 100.0%;"><b>Hornchurch</b><br>42 North Street, Hornchurch, Greater London RM11, UK<br>Havering</div>`)[0];
+                popup_0d728405c5c63f65af662b168fd7b021.setContent(html_e9c621f28190b2012466e5d53ab07611);
+            
+        
+
+        circle_marker_3c3199ffd05b2bc6dd0f3a2f8c50e637.bindPopup(popup_0d728405c5c63f65af662b168fd7b021)
+        ;
+
+        
+    
+    
+            var circle_marker_ea15174e5cf9782d6dffaf06322719f2 = L.circleMarker(
+                [51.58668520000001, -0.1276433],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_3e9b9c2abd30edfdd60a6a4783b6c629 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_317f0733d05f176c3fa97d0f1f8a8215 = $(`<div id="html_317f0733d05f176c3fa97d0f1f8a8215" style="width: 100.0%; height: 100.0%;"><b>Hornsey</b><br>108 Park Avenue South, London, Greater London N8, UK<br>Haringey</div>`)[0];
+                popup_3e9b9c2abd30edfdd60a6a4783b6c629.setContent(html_317f0733d05f176c3fa97d0f1f8a8215);
+            
+        
+
+        circle_marker_ea15174e5cf9782d6dffaf06322719f2.bindPopup(popup_3e9b9c2abd30edfdd60a6a4783b6c629)
+        ;
+
+        
+    
+    
+            var circle_marker_e921b42d15438339f35b9149d56f7e87 = L.circleMarker(
+                [51.562347, 0.0899382],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_0a0153391f4649f3adfddb5a451fffaf = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_635dbff431e6669783f3af8d39783e30 = $(`<div id="html_635dbff431e6669783f3af8d39783e30" style="width: 100.0%; height: 100.0%;"><b>Ilford</b><br>460 High Road, Ilford, Greater London IG1 1UE, UK<br>Redbridge</div>`)[0];
+                popup_0a0153391f4649f3adfddb5a451fffaf.setContent(html_635dbff431e6669783f3af8d39783e30);
+            
+        
+
+        circle_marker_e921b42d15438339f35b9149d56f7e87.bindPopup(popup_0a0153391f4649f3adfddb5a451fffaf)
+        ;
+
+        
+    
+    
+            var circle_marker_d51972a3942f8848a12ba1110078b246 = L.circleMarker(
+                [51.5340292, -0.1052483],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_e88e2cb347c5a22631a8f18f05dcd7d2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2fa91811e428c9e35ec722e86aca2eda = $(`<div id="html_2fa91811e428c9e35ec722e86aca2eda" style="width: 100.0%; height: 100.0%;"><b>Islington</b><br>278 Upper Street, London, Greater London N1, UK<br>Islington&nbsp;</div>`)[0];
+                popup_e88e2cb347c5a22631a8f18f05dcd7d2.setContent(html_2fa91811e428c9e35ec722e86aca2eda);
+            
+        
+
+        circle_marker_d51972a3942f8848a12ba1110078b246.bindPopup(popup_e88e2cb347c5a22631a8f18f05dcd7d2)
+        ;
+
+        
+    
+    
+            var circle_marker_66fb3a096a779c577dfcf533c79ea7d8 = L.circleMarker(
+                [51.4999151, -0.1960271],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_5be1a3ba9256c20c3df3644345fbd389 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_18a143df4c4cc8abb2502091da7b0b5d = $(`<div id="html_18a143df4c4cc8abb2502091da7b0b5d" style="width: 100.0%; height: 100.0%;"><b>Kensington</b><br>Kensington High Street, London, UK<br>Kensington and Chelsea</div>`)[0];
+                popup_5be1a3ba9256c20c3df3644345fbd389.setContent(html_18a143df4c4cc8abb2502091da7b0b5d);
+            
+        
+
+        circle_marker_66fb3a096a779c577dfcf533c79ea7d8.bindPopup(popup_5be1a3ba9256c20c3df3644345fbd389)
+        ;
+
+        
+    
+    
+            var circle_marker_3c6abb3521518a7f1f390a45cba23253 = L.circleMarker(
+                [51.5569946, -0.1457171],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_0a0202963230925dd439e3f20afbff06 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0e37bc54cd72bc3a193926c771301549 = $(`<div id="html_0e37bc54cd72bc3a193926c771301549" style="width: 100.0%; height: 100.0%;"><b>Kentish Town</b><br>Highgate Road Chapel, Chetwynd Road, London, Greater London NW5 1BU, UK<br>Camden&nbsp;</div>`)[0];
+                popup_0a0202963230925dd439e3f20afbff06.setContent(html_0e37bc54cd72bc3a193926c771301549);
+            
+        
+
+        circle_marker_3c6abb3521518a7f1f390a45cba23253.bindPopup(popup_0a0202963230925dd439e3f20afbff06)
+        ;
+
+        
+    
+    
+            var circle_marker_b4bd4cc8ed9f57288dbb19ee0e8806fb = L.circleMarker(
+                [51.4138105, -0.3006544],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_0edf3efb6eecda3aeae6bec5145b5966 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_19de2c2881537cf3616ed051e0965e01 = $(`<div id="html_19de2c2881537cf3616ed051e0965e01" style="width: 100.0%; height: 100.0%;"><b>Kingston</b><br>390 Richmond Road, Kingston upon Thames, Greater London KT2, UK<br>Kingston upon Thames</div>`)[0];
+                popup_0edf3efb6eecda3aeae6bec5145b5966.setContent(html_19de2c2881537cf3616ed051e0965e01);
+            
+        
+
+        circle_marker_b4bd4cc8ed9f57288dbb19ee0e8806fb.bindPopup(popup_0edf3efb6eecda3aeae6bec5145b5966)
+        ;
+
+        
+    
+    
+            var circle_marker_8643ead1f05daaa5ebe10a250ded6851 = L.circleMarker(
+                [51.4925355, -0.1215369],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_d9118c0d0875ca26f901f927cbbca1f9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5cce4ca6649a80b331eba0b8e111fadc = $(`<div id="html_5cce4ca6649a80b331eba0b8e111fadc" style="width: 100.0%; height: 100.0%;"><b>Lambeth</b><br>8 Albert Embankment, London Borough of Lambeth, SE1, UK<br>Lambeth</div>`)[0];
+                popup_d9118c0d0875ca26f901f927cbbca1f9.setContent(html_5cce4ca6649a80b331eba0b8e111fadc);
+            
+        
+
+        circle_marker_8643ead1f05daaa5ebe10a250ded6851.bindPopup(popup_d9118c0d0875ca26f901f927cbbca1f9)
+        ;
+
+        
+    
+    
+            var circle_marker_e63d7fd1da7b27ae4155aa1999a4c746 = L.circleMarker(
+                [51.4925355, -0.1215369],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_43c3763786f8e38826665cef2a658e1b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0596c32338c6e129a46f60da03feba6b = $(`<div id="html_0596c32338c6e129a46f60da03feba6b" style="width: 100.0%; height: 100.0%;"><b>Lambeth River</b><br>8 Albert Embankment, London Borough of Lambeth, SE1, UK<br>Lambeth</div>`)[0];
+                popup_43c3763786f8e38826665cef2a658e1b.setContent(html_0596c32338c6e129a46f60da03feba6b);
+            
+        
+
+        circle_marker_e63d7fd1da7b27ae4155aa1999a4c746.bindPopup(popup_43c3763786f8e38826665cef2a658e1b)
+        ;
+
+        
+    
+    
+            var circle_marker_d9b5e7a9dbe548442df77e4af0bee5d8 = L.circleMarker(
+                [51.45612550000001, 0.012794],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_e4be5fd7d7b99d2a9350838d7f77821e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e73a79dd58e45a08d5cd91451e139652 = $(`<div id="html_e73a79dd58e45a08d5cd91451e139652" style="width: 100.0%; height: 100.0%;"><b>Lee Green</b><br>9 Eltham Road, London, Greater London SE12 8ES, UK<br>Greenwich</div>`)[0];
+                popup_e4be5fd7d7b99d2a9350838d7f77821e.setContent(html_e73a79dd58e45a08d5cd91451e139652);
+            
+        
+
+        circle_marker_d9b5e7a9dbe548442df77e4af0bee5d8.bindPopup(popup_e4be5fd7d7b99d2a9350838d7f77821e)
+        ;
+
+        
+    
+    
+            var circle_marker_2debf3e11144acf65c3a07d70f8e6777 = L.circleMarker(
+                [51.451638, -0.0168358],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_b8d24045fad236e5ef07b29a5e86c296 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ee0f5f883441970daecce339937dc8ed = $(`<div id="html_ee0f5f883441970daecce339937dc8ed" style="width: 100.0%; height: 100.0%;"><b>Lewisham</b><br>259 Lewisham High Street, London, Greater London SE13, UK<br>Lewisham</div>`)[0];
+                popup_b8d24045fad236e5ef07b29a5e86c296.setContent(html_ee0f5f883441970daecce339937dc8ed);
+            
+        
+
+        circle_marker_2debf3e11144acf65c3a07d70f8e6777.bindPopup(popup_b8d24045fad236e5ef07b29a5e86c296)
+        ;
+
+        
+    
+    
+            var circle_marker_787134672835a9d09417fe2815b50000 = L.circleMarker(
+                [51.5630084, -0.0158874],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_158204279ff910781e4e82df2cf19ac0 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b9b7da9e2bbffa67139de0c1cdc33509 = $(`<div id="html_b9b7da9e2bbffa67139de0c1cdc33509" style="width: 100.0%; height: 100.0%;"><b>Leyton</b><br>90 Church Road, London Borough of Waltham Forest, London E10 5JP, UK<br>Waltham Forest</div>`)[0];
+                popup_158204279ff910781e4e82df2cf19ac0.setContent(html_b9b7da9e2bbffa67139de0c1cdc33509);
+            
+        
+
+        circle_marker_787134672835a9d09417fe2815b50000.bindPopup(popup_158204279ff910781e4e82df2cf19ac0)
+        ;
+
+        
+    
+    
+            var circle_marker_c25a168dd6885cdda687361b84cbd7d5 = L.circleMarker(
+                [51.560731, 0.008567],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_c59c863a136130af58b7f6062a405a1d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b6e0e2ddd1cfc9f92c31edb6367febb5 = $(`<div id="html_b6e0e2ddd1cfc9f92c31edb6367febb5" style="width: 100.0%; height: 100.0%;"><b>Leytonstone</b><br>466 High Road, London, Greater London E11 3HN, UK<br>Waltham Forest</div>`)[0];
+                popup_c59c863a136130af58b7f6062a405a1d.setContent(html_b6e0e2ddd1cfc9f92c31edb6367febb5);
+            
+        
+
+        circle_marker_c25a168dd6885cdda687361b84cbd7d5.bindPopup(popup_c59c863a136130af58b7f6062a405a1d)
+        ;
+
+        
+    
+    
+            var circle_marker_3f1c285c77cfea62aac00ee22efe6238 = L.circleMarker(
+                [51.61509119999999, -0.2434717],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_4cc8dc4fe4670707499b65af0bbc20bc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b3d498d6faea13e01a014ff9fd545f8d = $(`<div id="html_b3d498d6faea13e01a014ff9fd545f8d" style="width: 100.0%; height: 100.0%;"><b>Mill Hill</b><br>10 Hartley Avenue, Edgware, London, Greater London NW7 2HX, UK<br>Barnet</div>`)[0];
+                popup_4cc8dc4fe4670707499b65af0bbc20bc.setContent(html_b3d498d6faea13e01a014ff9fd545f8d);
+            
+        
+
+        circle_marker_3f1c285c77cfea62aac00ee22efe6238.bindPopup(popup_4cc8dc4fe4670707499b65af0bbc20bc)
+        ;
+
+        
+    
+    
+            var circle_marker_2e1b2b765d75782bb0315dae99cf3bb1 = L.circleMarker(
+                [51.4980577, -0.0259217],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_7e6f7f7694ed933be03db5d2be482e32 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f7aac6f06f75ac753b7b465780964ece = $(`<div id="html_f7aac6f06f75ac753b7b465780964ece" style="width: 100.0%; height: 100.0%;"><b>Millwall</b><br>43 Westferry Road, London, Greater London E14, UK<br>Tower Hamlets</div>`)[0];
+                popup_7e6f7f7694ed933be03db5d2be482e32.setContent(html_f7aac6f06f75ac753b7b465780964ece);
+            
+        
+
+        circle_marker_2e1b2b765d75782bb0315dae99cf3bb1.bindPopup(popup_7e6f7f7694ed933be03db5d2be482e32)
+        ;
+
+        
+    
+    
+            var circle_marker_4880dc2784225f226a34389291957cf8 = L.circleMarker(
+                [51.4024687, -0.1704997],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_6db8952addaca078109f468299f08b27 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7d5dbe8c4501797885bae698b8512c98 = $(`<div id="html_7d5dbe8c4501797885bae698b8512c98" style="width: 100.0%; height: 100.0%;"><b>Mitcham</b><br>30 Lower Green West, Mitcham, Greater London CR4 3FZ, UK<br>Merton</div>`)[0];
+                popup_6db8952addaca078109f468299f08b27.setContent(html_7d5dbe8c4501797885bae698b8512c98);
+            
+        
+
+        circle_marker_4880dc2784225f226a34389291957cf8.bindPopup(popup_6db8952addaca078109f468299f08b27)
+        ;
+
+        
+    
+    
+            var circle_marker_72a82411dc9ddd5089758bd6042b7427 = L.circleMarker(
+                [51.4740452, -0.0474287],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_f2d52fbf500af10e5588450ba08e204d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f03d5acbe8f378e5b6d672f25bd5b0a2 = $(`<div id="html_f03d5acbe8f378e5b6d672f25bd5b0a2" style="width: 100.0%; height: 100.0%;"><b>New Cross</b><br>266 Queen's Road, London, Greater London SE14, UK<br>Lewisham</div>`)[0];
+                popup_f2d52fbf500af10e5588450ba08e204d.setContent(html_f03d5acbe8f378e5b6d672f25bd5b0a2);
+            
+        
+
+        circle_marker_72a82411dc9ddd5089758bd6042b7427.bindPopup(popup_f2d52fbf500af10e5588450ba08e204d)
+        ;
+
+        
+    
+    
+            var circle_marker_2b17bebdb1587ecebf78209d860fb556 = L.circleMarker(
+                [51.399452, -0.2443295],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_fcda09f11cbced67315fc2de654c5515 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_efa964f181523c4f8d207685807b0558 = $(`<div id="html_efa964f181523c4f8d207685807b0558" style="width: 100.0%; height: 100.0%;"><b>New Malden</b><br>180 Burlington Road, New Malden, Greater London KT3 4LU, UK<br>Merton</div>`)[0];
+                popup_fcda09f11cbced67315fc2de654c5515.setContent(html_efa964f181523c4f8d207685807b0558);
+            
+        
+
+        circle_marker_2b17bebdb1587ecebf78209d860fb556.bindPopup(popup_fcda09f11cbced67315fc2de654c5515)
+        ;
+
+        
+    
+    
+            var circle_marker_7a45d69ff8e8c48ca9e4869b8a545fb2 = L.circleMarker(
+                [51.40715609999999, -0.1212236],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_9f47a6f080b45ff6eb3babd0756c108b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6fbe92fbb0c76c2b81f9b5d19a7c1435 = $(`<div id="html_6fbe92fbb0c76c2b81f9b5d19a7c1435" style="width: 100.0%; height: 100.0%;"><b>Norbury</b><br>1325 London Road, London, Greater London SW16, UK<br>Croydon</div>`)[0];
+                popup_9f47a6f080b45ff6eb3babd0756c108b.setContent(html_6fbe92fbb0c76c2b81f9b5d19a7c1435);
+            
+        
+
+        circle_marker_7a45d69ff8e8c48ca9e4869b8a545fb2.bindPopup(popup_9f47a6f080b45ff6eb3babd0756c108b)
+        ;
+
+        
+    
+    
+            var circle_marker_b68f15aa777b3ee14599580c20a9bf9a = L.circleMarker(
+                [51.5226354, -0.2130468],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_273feafc6ec53b7cf73a9b79cb8dbceb = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_35f58482274e5ab08941ee6d8f67dea6 = $(`<div id="html_35f58482274e5ab08941ee6d8f67dea6" style="width: 100.0%; height: 100.0%;"><b>North Kensington</b><br>Ladbroke Grove, London W10 5LP, UK<br>Kensington and Chelsea</div>`)[0];
+                popup_273feafc6ec53b7cf73a9b79cb8dbceb.setContent(html_35f58482274e5ab08941ee6d8f67dea6);
+            
+        
+
+        circle_marker_b68f15aa777b3ee14599580c20a9bf9a.bindPopup(popup_273feafc6ec53b7cf73a9b79cb8dbceb)
+        ;
+
+        
+    
+    
+            var circle_marker_666a4b2dfe276b94ff65a8fe162c6cac = L.circleMarker(
+                [51.5540601, -0.3601201],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_28e314ce17724ef0fc8442e1f1ba5312 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_637af857d4b5d270668f5dd5cc43b633 = $(`<div id="html_637af857d4b5d270668f5dd5cc43b633" style="width: 100.0%; height: 100.0%;"><b>Northolt</b><br>74 Pett's Hill, Northolt, Greater London UB5, UK<br>Ealing</div>`)[0];
+                popup_28e314ce17724ef0fc8442e1f1ba5312.setContent(html_637af857d4b5d270668f5dd5cc43b633);
+            
+        
+
+        circle_marker_666a4b2dfe276b94ff65a8fe162c6cac.bindPopup(popup_28e314ce17724ef0fc8442e1f1ba5312)
+        ;
+
+        
+    
+    
+            var circle_marker_70cb2623a0ccd793399929cefc259796 = L.circleMarker(
+                [51.4856881, -0.0707807999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_c0a2451159d011ce391cc24478a76a9b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d23249f572f93808b64c5d5b60acedc3 = $(`<div id="html_d23249f572f93808b64c5d5b60acedc3" style="width: 100.0%; height: 100.0%;"><b>Old Kent Road</b><br>405 Old Kent Road, London, Greater London SE1 5PF, UK<br>Southwark</div>`)[0];
+                popup_c0a2451159d011ce391cc24478a76a9b.setContent(html_d23249f572f93808b64c5d5b60acedc3);
+            
+        
+
+        circle_marker_70cb2623a0ccd793399929cefc259796.bindPopup(popup_c0a2451159d011ce391cc24478a76a9b)
+        ;
+
+        
+    
+    
+            var circle_marker_7b7b0e7ef2944e8ea64c5c54f58623fb = L.circleMarker(
+                [51.37004210000001, 0.115663],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_82fe246d4764c3dc4c55bcb35f07132c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c6e3ea76f721aaa13a65bb6e6d52ad1e = $(`<div id="html_c6e3ea76f721aaa13a65bb6e6d52ad1e" style="width: 100.0%; height: 100.0%;"><b>Orpington</b><br>Avalon Road, Orpington, Greater London BR6, UK<br>Bromley</div>`)[0];
+                popup_82fe246d4764c3dc4c55bcb35f07132c.setContent(html_c6e3ea76f721aaa13a65bb6e6d52ad1e);
+            
+        
+
+        circle_marker_7b7b0e7ef2944e8ea64c5c54f58623fb.bindPopup(popup_82fe246d4764c3dc4c55bcb35f07132c)
+        ;
+
+        
+    
+    
+            var circle_marker_e5cbb1696cc0acd87efb7ada4115a18a = L.circleMarker(
+                [51.52070080000001, -0.181137],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_f60151ea78cd3942cf60808ae5b14f0c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_76577ace05ecf806c2d512f21103d9a3 = $(`<div id="html_76577ace05ecf806c2d512f21103d9a3" style="width: 100.0%; height: 100.0%;"><b>Paddington</b><br>Harrow Road, London, UK<br>Westminster</div>`)[0];
+                popup_f60151ea78cd3942cf60808ae5b14f0c.setContent(html_76577ace05ecf806c2d512f21103d9a3);
+            
+        
+
+        circle_marker_e5cbb1696cc0acd87efb7ada4115a18a.bindPopup(popup_f60151ea78cd3942cf60808ae5b14f0c)
+        ;
+
+        
+    
+    
+            var circle_marker_767835223eb679464a93bb86af6b46d9 = L.circleMarker(
+                [51.5364888, -0.2667526],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ae97e222f59388d856943b0fad4d8ace = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8482c21b860bb6d04711f8ac72db50c3 = $(`<div id="html_8482c21b860bb6d04711f8ac72db50c3" style="width: 100.0%; height: 100.0%;"><b>Park Royal</b><br>Waxlow Road, London, Greater London NW10 7NU, UK<br>Brent</div>`)[0];
+                popup_ae97e222f59388d856943b0fad4d8ace.setContent(html_8482c21b860bb6d04711f8ac72db50c3);
+            
+        
+
+        circle_marker_767835223eb679464a93bb86af6b46d9.bindPopup(popup_ae97e222f59388d856943b0fad4d8ace)
+        ;
+
+        
+    
+    
+            var circle_marker_1b628cf28c3a0ebc88fc174b30011c1a = L.circleMarker(
+                [51.4738692, -0.0779786],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ac51719e00aaf4b92bd41d09d96f4be2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b76f9d95ba22a5405f97e965cbf0bac9 = $(`<div id="html_b76f9d95ba22a5405f97e965cbf0bac9" style="width: 100.0%; height: 100.0%;"><b>Peckham</b><br>78-80 Peckham Road, London, Greater London SE5 8PR, UK<br>Southwark</div>`)[0];
+                popup_ac51719e00aaf4b92bd41d09d96f4be2.setContent(html_b76f9d95ba22a5405f97e965cbf0bac9);
+            
+        
+
+        circle_marker_1b628cf28c3a0ebc88fc174b30011c1a.bindPopup(popup_ac51719e00aaf4b92bd41d09d96f4be2)
+        ;
+
+        
+    
+    
+            var circle_marker_b88cf582aca232082c22ba97104db1b3 = L.circleMarker(
+                [51.5206827, 0.0318764],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_e23b9375d92862c8fc9ae9bc49faa037 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f2082738dd95e03a5f007cfefb5370bf = $(`<div id="html_f2082738dd95e03a5f007cfefb5370bf" style="width: 100.0%; height: 100.0%;"><b>Plaistow</b><br>145 Prince Regent Lane, London, Greater London E13 8RY, UK<br>Newham</div>`)[0];
+                popup_e23b9375d92862c8fc9ae9bc49faa037.setContent(html_f2082738dd95e03a5f007cfefb5370bf);
+            
+        
+
+        circle_marker_b88cf582aca232082c22ba97104db1b3.bindPopup(popup_e23b9375d92862c8fc9ae9bc49faa037)
+        ;
+
+        
+    
+    
+            var circle_marker_bff5ad6de2b4a9ff33fbbbbabd9bf862 = L.circleMarker(
+                [51.4871665, 0.0908779],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_d2f4a71fb24252ed8a3f357ae6a72fe9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_895f6b46db615d3479cae55395fa0ceb = $(`<div id="html_895f6b46db615d3479cae55395fa0ceb" style="width: 100.0%; height: 100.0%;"><b>Plumstead</b><br>1 Lakedale Road, London, Greater London SE18 1PP, UK<br>Greenwich</div>`)[0];
+                popup_d2f4a71fb24252ed8a3f357ae6a72fe9.setContent(html_895f6b46db615d3479cae55395fa0ceb);
+            
+        
+
+        circle_marker_bff5ad6de2b4a9ff33fbbbbabd9bf862.bindPopup(popup_d2f4a71fb24252ed8a3f357ae6a72fe9)
+        ;
+
+        
+    
+    
+            var circle_marker_192a5d40dc5f7c8879eba8dfaafbe623 = L.circleMarker(
+                [51.5108798, -0.0157058],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_bb18bc00c2fbce894c69f85bab7b5c9a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_69d2da40bbc54843fa3c81a3c8813908 = $(`<div id="html_69d2da40bbc54843fa3c81a3c8813908" style="width: 100.0%; height: 100.0%;"><b>Poplar</b><br>168 East India Dock Road, London, Greater London E14 0BP, UK<br>Tower Hamlets</div>`)[0];
+                popup_bb18bc00c2fbce894c69f85bab7b5c9a.setContent(html_69d2da40bbc54843fa3c81a3c8813908);
+            
+        
+
+        circle_marker_192a5d40dc5f7c8879eba8dfaafbe623.bindPopup(popup_bb18bc00c2fbce894c69f85bab7b5c9a)
+        ;
+
+        
+    
+    
+            var circle_marker_d6ebcf2624450cab7000abd35823095c = L.circleMarker(
+                [51.3322052, -0.1244768],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_b0c4ed70deb8fd248775bea9301b0b6a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_559f0e431a3d0824b61737791418b61e = $(`<div id="html_559f0e431a3d0824b61737791418b61e" style="width: 100.0%; height: 100.0%;"><b>Purley</b><br>128 Brighton Road, Purley, Greater London CR8 4DB, UK<br>Croydon</div>`)[0];
+                popup_b0c4ed70deb8fd248775bea9301b0b6a.setContent(html_559f0e431a3d0824b61737791418b61e);
+            
+        
+
+        circle_marker_d6ebcf2624450cab7000abd35823095c.bindPopup(popup_b0c4ed70deb8fd248775bea9301b0b6a)
+        ;
+
+        
+    
+    
+            var circle_marker_4a85d623f8a0b1e1cde134a02325fdbd = L.circleMarker(
+                [51.4686848, -0.2786973],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_cc539f013017db881650506187a5fd71 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_86b745549644dde0f881792289f2592e = $(`<div id="html_86b745549644dde0f881792289f2592e" style="width: 100.0%; height: 100.0%;"><b>Richmond</b><br>Lower Richmond Road, Greater London, UK<br>Richmond upon Thames</div>`)[0];
+                popup_cc539f013017db881650506187a5fd71.setContent(html_86b745549644dde0f881792289f2592e);
+            
+        
+
+        circle_marker_4a85d623f8a0b1e1cde134a02325fdbd.bindPopup(popup_cc539f013017db881650506187a5fd71)
+        ;
+
+        
+    
+    
+            var circle_marker_4be702722feba2b17d346c04c2f02362 = L.circleMarker(
+                [51.5919262, 0.1820161],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_113058aec47ba865d4ba83d42f8035e4 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_98171007fcba5dc21efe6b8fb0337980 = $(`<div id="html_98171007fcba5dc21efe6b8fb0337980" style="width: 100.0%; height: 100.0%;"><b>Romford</b><br>198 Pettits Lane, Romford, Greater London RM1, UK<br>Havering</div>`)[0];
+                popup_113058aec47ba865d4ba83d42f8035e4.setContent(html_98171007fcba5dc21efe6b8fb0337980);
+            
+        
+
+        circle_marker_4be702722feba2b17d346c04c2f02362.bindPopup(popup_113058aec47ba865d4ba83d42f8035e4)
+        ;
+
+        
+    
+    
+            var circle_marker_6768ac6b3d589962a46c31655f40d9c5 = L.circleMarker(
+                [51.5823113, -0.4318809],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_22448e0723a73b9055ad6bd08f50f34f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_103d11d7a458325fd4749c4dec8aa44c = $(`<div id="html_103d11d7a458325fd4749c4dec8aa44c" style="width: 100.0%; height: 100.0%;"><b>Ruislip</b><br>Bury Street, Ruislip, Greater London HA4, UK<br>Hillingdon</div>`)[0];
+                popup_22448e0723a73b9055ad6bd08f50f34f.setContent(html_103d11d7a458325fd4749c4dec8aa44c);
+            
+        
+
+        circle_marker_6768ac6b3d589962a46c31655f40d9c5.bindPopup(popup_22448e0723a73b9055ad6bd08f50f34f)
+        ;
+
+        
+    
+    
+            var circle_marker_c1bf92dc4fb7c0d40b669481a36a19ba = L.circleMarker(
+                [51.5108113, -0.052626],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_d9acca8261bcdf0e9c88ad3936cef9b6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_50c972d0b8bd65236ff1624645ca394f = $(`<div id="html_50c972d0b8bd65236ff1624645ca394f" style="width: 100.0%; height: 100.0%;"><b>Shadwell</b><br>290 Cable Street, London, Greater London E1, UK<br>Tower Hamlets</div>`)[0];
+                popup_d9acca8261bcdf0e9c88ad3936cef9b6.setContent(html_50c972d0b8bd65236ff1624645ca394f);
+            
+        
+
+        circle_marker_c1bf92dc4fb7c0d40b669481a36a19ba.bindPopup(popup_d9acca8261bcdf0e9c88ad3936cef9b6)
+        ;
+
+        
+    
+    
+            var circle_marker_33bd70124bbc4f3ebe5723cb7f60bb24 = L.circleMarker(
+                [51.5260219, -0.0886877],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_bf793fb8f8b425c2d1596ed8587fe42e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c139d8763deda355fe52b3f712989482 = $(`<div id="html_c139d8763deda355fe52b3f712989482" style="width: 100.0%; height: 100.0%;"><b>Shoreditch</b><br>207 Old Street, London, Greater London EC1V, UK<br>Hackney</div>`)[0];
+                popup_bf793fb8f8b425c2d1596ed8587fe42e.setContent(html_c139d8763deda355fe52b3f712989482);
+            
+        
+
+        circle_marker_33bd70124bbc4f3ebe5723cb7f60bb24.bindPopup(popup_bf793fb8f8b425c2d1596ed8587fe42e)
+        ;
+
+        
+    
+    
+            var circle_marker_a55825291d62482052e179c4b457dc35 = L.circleMarker(
+                [51.427203, 0.0938502],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_cc7f31c80090b699c43f5c4ffce91429 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5becdc2a0d0a5b142b1e0c59b3718dd2 = $(`<div id="html_5becdc2a0d0a5b142b1e0c59b3718dd2" style="width: 100.0%; height: 100.0%;"><b>Sidcup</b><br>162 Main Road, Sidcup, Greater London DA14 6NZ, UK<br>Bexley</div>`)[0];
+                popup_cc7f31c80090b699c43f5c4ffce91429.setContent(html_5becdc2a0d0a5b142b1e0c59b3718dd2);
+            
+        
+
+        circle_marker_a55825291d62482052e179c4b457dc35.bindPopup(popup_cc7f31c80090b699c43f5c4ffce91429)
+        ;
+
+        
+    
+    
+            var circle_marker_35e04c92be50afc86a0617048aa249cb = L.circleMarker(
+                [51.51298800000001, -0.1296011],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_66eaf4691d4967369c5abb78b302a33e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b69e5eb0ae43d0c44c12ad7f35ae8341 = $(`<div id="html_b69e5eb0ae43d0c44c12ad7f35ae8341" style="width: 100.0%; height: 100.0%;"><b>Soho</b><br>126 Shaftesbury Avenue, London, Greater London W1D, UK<br>Westminster</div>`)[0];
+                popup_66eaf4691d4967369c5abb78b302a33e.setContent(html_b69e5eb0ae43d0c44c12ad7f35ae8341);
+            
+        
+
+        circle_marker_35e04c92be50afc86a0617048aa249cb.bindPopup(popup_66eaf4691d4967369c5abb78b302a33e)
+        ;
+
+        
+    
+    
+            var circle_marker_8a06fc7bc235625e07d021ec167472fb = L.circleMarker(
+                [51.5110509, -0.374716],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_108c3ae7a3076933dc15f87707f7b2a2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7e9b31fdc6c7e675556e0ffe44626270 = $(`<div id="html_7e9b31fdc6c7e675556e0ffe44626270" style="width: 100.0%; height: 100.0%;"><b>Southall</b><br>19 High Street, Southall, Greater London UB1, UK<br>Ealing&nbsp;</div>`)[0];
+                popup_108c3ae7a3076933dc15f87707f7b2a2.setContent(html_7e9b31fdc6c7e675556e0ffe44626270);
+            
+        
+
+        circle_marker_8a06fc7bc235625e07d021ec167472fb.bindPopup(popup_108c3ae7a3076933dc15f87707f7b2a2)
+        ;
+
+        
+    
+    
+            var circle_marker_e738b293e99acf03de5153682a430525 = L.circleMarker(
+                [51.6287664, -0.1276211],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_d713925eb5854f0f106727bb4d40a3d2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_88fbf78add440d941fed59434a04aee6 = $(`<div id="html_88fbf78add440d941fed59434a04aee6" style="width: 100.0%; height: 100.0%;"><b>Southgate</b><br>96 High Street, London, Greater London N14 6DL, UK<br>Enfield</div>`)[0];
+                popup_d713925eb5854f0f106727bb4d40a3d2.setContent(html_88fbf78add440d941fed59434a04aee6);
+            
+        
+
+        circle_marker_e738b293e99acf03de5153682a430525.bindPopup(popup_d713925eb5854f0f106727bb4d40a3d2)
+        ;
+
+        
+    
+    
+            var circle_marker_4a806129c7a6ded11ab7f8cc36f7b86c = L.circleMarker(
+                [51.60363419999999, -0.2976485],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_0c828c1cdb67053b0ce8d3b4d29c9511 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_90bcc6dbbdbb4d89997dbd812e3aba54 = $(`<div id="html_90bcc6dbbdbb4d89997dbd812e3aba54" style="width: 100.0%; height: 100.0%;"><b>Stanmore</b><br>650 Honeypot Lane, Stanmore, Greater London HA7 1JS, UK<br>Harrow&nbsp;</div>`)[0];
+                popup_0c828c1cdb67053b0ce8d3b4d29c9511.setContent(html_90bcc6dbbdbb4d89997dbd812e3aba54);
+            
+        
+
+        circle_marker_4a806129c7a6ded11ab7f8cc36f7b86c.bindPopup(popup_0c828c1cdb67053b0ce8d3b4d29c9511)
+        ;
+
+        
+    
+    
+            var circle_marker_76a52dfc3623290f5a03bb087b1fb6f7 = L.circleMarker(
+                [51.5621716, -0.0765411999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_1fdfac7d39bb0988482969faf54e3576 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0fba6368fd26c3b357eaed1c7cb0fba5 = $(`<div id="html_0fba6368fd26c3b357eaed1c7cb0fba5" style="width: 100.0%; height: 100.0%;"><b>Stoke Newington</b><br>64 Stoke Newington Church Street, London, Greater London N16, UK<br>Hackney</div>`)[0];
+                popup_1fdfac7d39bb0988482969faf54e3576.setContent(html_0fba6368fd26c3b357eaed1c7cb0fba5);
+            
+        
+
+        circle_marker_76a52dfc3623290f5a03bb087b1fb6f7.bindPopup(popup_1fdfac7d39bb0988482969faf54e3576)
+        ;
+
+        
+    
+    
+            var circle_marker_5e398f055e0c8b60f77344fa4659d7d1 = L.circleMarker(
+                [51.5433581, 0.011352],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_93f3db4c18b164ddeaa4d4484750d720 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_fe60c41354624b9957f474b9a7bc4341 = $(`<div id="html_fe60c41354624b9957f474b9a7bc4341" style="width: 100.0%; height: 100.0%;"><b>Stratford</b><br>117 Romford Road, London, Greater London E15 4EH, UK<br>Newham</div>`)[0];
+                popup_93f3db4c18b164ddeaa4d4484750d720.setContent(html_fe60c41354624b9957f474b9a7bc4341);
+            
+        
+
+        circle_marker_5e398f055e0c8b60f77344fa4659d7d1.bindPopup(popup_93f3db4c18b164ddeaa4d4484750d720)
+        ;
+
+        
+    
+    
+            var circle_marker_51e63b325f3821086c0e179ecd2561ed = L.circleMarker(
+                [51.39224600000001, -0.2980157],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_796c6a6f015dc46f44112750355745c1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_045bc1d2d44b21c351670cf61085d1e9 = $(`<div id="html_045bc1d2d44b21c351670cf61085d1e9" style="width: 100.0%; height: 100.0%;"><b>Surbiton</b><br>33 Ewell Road, Surbiton, Greater London KT6 6AF, UK<br>Kingston upon Thames</div>`)[0];
+                popup_796c6a6f015dc46f44112750355745c1.setContent(html_045bc1d2d44b21c351670cf61085d1e9);
+            
+        
+
+        circle_marker_51e63b325f3821086c0e179ecd2561ed.bindPopup(popup_796c6a6f015dc46f44112750355745c1)
+        ;
+
+        
+    
+    
+            var circle_marker_a985ca107c57d9aea8d08643178d5bc9 = L.circleMarker(
+                [51.3698298, -0.2107315],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_5dd3e094486cac24896d430b84acac8c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5391e63e344f72c7ceca50355b252a35 = $(`<div id="html_5391e63e344f72c7ceca50355b252a35" style="width: 100.0%; height: 100.0%;"><b>Sutton</b><br>43 Saint Dunstan's Hill, Sutton, Greater London SM1, UK<br>Sutton</div>`)[0];
+                popup_5dd3e094486cac24896d430b84acac8c.setContent(html_5391e63e344f72c7ceca50355b252a35);
+            
+        
+
+        circle_marker_a985ca107c57d9aea8d08643178d5bc9.bindPopup(popup_5dd3e094486cac24896d430b84acac8c)
+        ;
+
+        
+    
+    
+            var circle_marker_afe5906dcf66cd88d80dc4c64e08c361 = L.circleMarker(
+                [51.4381207, -0.1626161],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_df1f9ffac4c12ebe7789167249f4b3f5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ac57e52d370289589151c7ee0a159cd5 = $(`<div id="html_ac57e52d370289589151c7ee0a159cd5" style="width: 100.0%; height: 100.0%;"><b>Tooting</b><br>91 Trinity Road, London, Greater London SW17, UK<br>Wandsworth</div>`)[0];
+                popup_df1f9ffac4c12ebe7789167249f4b3f5.setContent(html_ac57e52d370289589151c7ee0a159cd5);
+            
+        
+
+        circle_marker_afe5906dcf66cd88d80dc4c64e08c361.bindPopup(popup_df1f9ffac4c12ebe7789167249f4b3f5)
+        ;
+
+        
+    
+    
+            var circle_marker_8b1f637c26351679190edaca98a97df0 = L.circleMarker(
+                [51.5930371, -0.0741508],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_aa3b94ccbbfe444c86582c2f6bd54879 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_35371121b72990dd25d00d4a1209fc53 = $(`<div id="html_35371121b72990dd25d00d4a1209fc53" style="width: 100.0%; height: 100.0%;"><b>Tottenham</b><br>49 Saint Loy's Road, London, Greater London N17, UK<br>Haringey</div>`)[0];
+                popup_aa3b94ccbbfe444c86582c2f6bd54879.setContent(html_35371121b72990dd25d00d4a1209fc53);
+            
+        
+
+        circle_marker_8b1f637c26351679190edaca98a97df0.bindPopup(popup_aa3b94ccbbfe444c86582c2f6bd54879)
+        ;
+
+        
+    
+    
+            var circle_marker_9689561800886585a3a34c2cbb509005 = L.circleMarker(
+                [51.4356845, -0.3489168],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_76c1813c72dded58f98f0a48f358e498 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f985c74bfa42b5364bc1c3787c1fb7fa = $(`<div id="html_f985c74bfa42b5364bc1c3787c1fb7fa" style="width: 100.0%; height: 100.0%;"><b>Twickenham</b><br>30 South Road, Twickenham, Greater London TW2, UK<br>Richmond upon Thames</div>`)[0];
+                popup_76c1813c72dded58f98f0a48f358e498.setContent(html_f985c74bfa42b5364bc1c3787c1fb7fa);
+            
+        
+
+        circle_marker_9689561800886585a3a34c2cbb509005.bindPopup(popup_76c1813c72dded58f98f0a48f358e498)
+        ;
+
+        
+    
+    
+            var circle_marker_60cd40d8913296e783a5199ca990b3fd = L.circleMarker(
+                [51.3622521, -0.1476364],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_eab900df3c7bc331adfb9e5bbe0505cf = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d86efd53c5b6cc640aaf0c5b9820a76f = $(`<div id="html_d86efd53c5b6cc640aaf0c5b9820a76f" style="width: 100.0%; height: 100.0%;"><b>Wallington</b><br>19 Belmont Road, Wallington, Greater London SM6, UK<br>Sutton</div>`)[0];
+                popup_eab900df3c7bc331adfb9e5bbe0505cf.setContent(html_d86efd53c5b6cc640aaf0c5b9820a76f);
+            
+        
+
+        circle_marker_60cd40d8913296e783a5199ca990b3fd.bindPopup(popup_eab900df3c7bc331adfb9e5bbe0505cf)
+        ;
+
+        
+    
+    
+            var circle_marker_41a06767c27074401be6a01527f6c7b8 = L.circleMarker(
+                [51.5896055, -0.0282657],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ea29135f071c2688465dcacbf48afb0b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_266672f3fd0f690ebd508a7cc4a0540c = $(`<div id="html_266672f3fd0f690ebd508a7cc4a0540c" style="width: 100.0%; height: 100.0%;"><b>Walthamstow</b><br>343 Forest Road, London, Greater London E17, UK<br>Waltham Forest</div>`)[0];
+                popup_ea29135f071c2688465dcacbf48afb0b.setContent(html_266672f3fd0f690ebd508a7cc4a0540c);
+            
+        
+
+        circle_marker_41a06767c27074401be6a01527f6c7b8.bindPopup(popup_ea29135f071c2688465dcacbf48afb0b)
+        ;
+
+        
+    
+    
+            var circle_marker_aaa0537d0adb1d5f9fb4d24591c7460c = L.circleMarker(
+                [51.4563104, -0.2037278],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_67e70ef8f1d0b89c8a2b459ceabf0daf = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4849a61b8c0e6d2e422a9f128836ea07 = $(`<div id="html_4849a61b8c0e6d2e422a9f128836ea07" style="width: 100.0%; height: 100.0%;"><b>Wandsworth</b><br>45 West Hill, London, Greater London SW18, UK<br>Wandsworth</div>`)[0];
+                popup_67e70ef8f1d0b89c8a2b459ceabf0daf.setContent(html_4849a61b8c0e6d2e422a9f128836ea07);
+            
+        
+
+        circle_marker_aaa0537d0adb1d5f9fb4d24591c7460c.bindPopup(popup_67e70ef8f1d0b89c8a2b459ceabf0daf)
+        ;
+
+        
+    
+    
+            var circle_marker_a850d154757e2790a528e47935a3b944 = L.circleMarker(
+                [51.5517119, -0.3044898],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_6aba40ddb9cc037dbb32049f84cf6071 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_35e227f1a183a445635a9ea4ace8ffed = $(`<div id="html_35e227f1a183a445635a9ea4ace8ffed" style="width: 100.0%; height: 100.0%;"><b>Wembley</b><br>591 Harrow Road, Wembley, Greater London HA0 2EF, UK<br>Brent</div>`)[0];
+                popup_6aba40ddb9cc037dbb32049f84cf6071.setContent(html_35e227f1a183a445635a9ea4ace8ffed);
+            
+        
+
+        circle_marker_a850d154757e2790a528e47935a3b944.bindPopup(popup_6aba40ddb9cc037dbb32049f84cf6071)
+        ;
+
+        
+    
+    
+            var circle_marker_8d679886c73fabc17669e0e1e8e7499a = L.circleMarker(
+                [51.51112620000001, 0.2063758],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_c5425d7117b54f5512f8364aad922e5b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_aea1ad81b2670a186450f6ba8ab55fce = $(`<div id="html_aea1ad81b2670a186450f6ba8ab55fce" style="width: 100.0%; height: 100.0%;"><b>Wennington</b><br>Wennington Road, Rainham, Greater London RM13 9UU, UK<br>Havering</div>`)[0];
+                popup_c5425d7117b54f5512f8364aad922e5b.setContent(html_aea1ad81b2670a186450f6ba8ab55fce);
+            
+        
+
+        circle_marker_8d679886c73fabc17669e0e1e8e7499a.bindPopup(popup_c5425d7117b54f5512f8364aad922e5b)
+        ;
+
+        
+    
+    
+            var circle_marker_28f31d691a659688092a89dda8fb4855 = L.circleMarker(
+                [51.5526101, -0.190027],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_cb9ad5469d2ea5ea3def885c60d3eb73 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e9ba8dfd54d00053fdd102fe62ffdad6 = $(`<div id="html_e9ba8dfd54d00053fdd102fe62ffdad6" style="width: 100.0%; height: 100.0%;"><b>West Hampstead</b><br>325 West End Lane, London, Greater London NW6, UK<br>Camden</div>`)[0];
+                popup_cb9ad5469d2ea5ea3def885c60d3eb73.setContent(html_e9ba8dfd54d00053fdd102fe62ffdad6);
+            
+        
+
+        circle_marker_28f31d691a659688092a89dda8fb4855.bindPopup(popup_cb9ad5469d2ea5ea3def885c60d3eb73)
+        ;
+
+        
+    
+    
+            var circle_marker_c14fa4e3ad937846a9cd4f92988c71bf = L.circleMarker(
+                [51.43691140000001, -0.1050727],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_24e96b21ffcee5a31f154aacda96acf2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c6fe0499b515f2b6699d1030990e0cce = $(`<div id="html_c6fe0499b515f2b6699d1030990e0cce" style="width: 100.0%; height: 100.0%;"><b>West Norwood</b><br>445 Norwood Road, London, Greater London SE27 9DQ, UK<br>Lambeth</div>`)[0];
+                popup_24e96b21ffcee5a31f154aacda96acf2.setContent(html_c6fe0499b515f2b6699d1030990e0cce);
+            
+        
+
+        circle_marker_c14fa4e3ad937846a9cd4f92988c71bf.bindPopup(popup_24e96b21ffcee5a31f154aacda96acf2)
+        ;
+
+        
+    
+    
+            var circle_marker_c7d7256a044573ae9a8296f65ec94767 = L.circleMarker(
+                [51.5151377, -0.0690679],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_8bdc716390b086b75764b8b7f2b06789 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_27c0b8d40b01305c56a84bf057131470 = $(`<div id="html_27c0b8d40b01305c56a84bf057131470" style="width: 100.0%; height: 100.0%;"><b>Whitechapel</b><br>27 Commercial Road, London Borough of Tower Hamlets, E1, UK<br>Tower Hamlets</div>`)[0];
+                popup_8bdc716390b086b75764b8b7f2b06789.setContent(html_27c0b8d40b01305c56a84bf057131470);
+            
+        
+
+        circle_marker_c7d7256a044573ae9a8296f65ec94767.bindPopup(popup_8bdc716390b086b75764b8b7f2b06789)
+        ;
+
+        
+    
+    
+            var circle_marker_49bf8b6060f3b47230b6768a8f76ab73 = L.circleMarker(
+                [51.5444316, -0.2365411],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_ba7eb6dc1f7a18739ef5cadd642a0fa3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1c945a0d237b9cf2bfe638b6724268b5 = $(`<div id="html_1c945a0d237b9cf2bfe638b6724268b5" style="width: 100.0%; height: 100.0%;"><b>Willesden</b><br>59 Pound Lane, London Borough of Brent, London NW10 2HH, UK<br>Brent</div>`)[0];
+                popup_ba7eb6dc1f7a18739ef5cadd642a0fa3.setContent(html_1c945a0d237b9cf2bfe638b6724268b5);
+            
+        
+
+        circle_marker_49bf8b6060f3b47230b6768a8f76ab73.bindPopup(popup_ba7eb6dc1f7a18739ef5cadd642a0fa3)
+        ;
+
+        
+    
+    
+            var circle_marker_2c4f1a1a27d81bcb217df8c2debdd0a2 = L.circleMarker(
+                [51.4153003, -0.1970306],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_010ba8ef83958dd7f33fafe412795c10 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_41a960e3a2ac1b36cc6e44ea4357feab = $(`<div id="html_41a960e3a2ac1b36cc6e44ea4357feab" style="width: 100.0%; height: 100.0%;"><b>Wimbledon</b><br>87 Kingston Road, London, Greater London SW19 1LA, UK<br>Merton</div>`)[0];
+                popup_010ba8ef83958dd7f33fafe412795c10.setContent(html_41a960e3a2ac1b36cc6e44ea4357feab);
+            
+        
+
+        circle_marker_2c4f1a1a27d81bcb217df8c2debdd0a2.bindPopup(popup_010ba8ef83958dd7f33fafe412795c10)
+        ;
+
+        
+    
+    
+            var circle_marker_c66b199b1a6f1c7380082a1d5ec71702 = L.circleMarker(
+                [51.6079511, 0.0370549],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_061f18d6d734b10f85b72a11736160b5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_fd70bbfb4ed70d0c4b76e0a84134e38e = $(`<div id="html_fd70bbfb4ed70d0c4b76e0a84134e38e" style="width: 100.0%; height: 100.0%;"><b>Woodford</b><br>2 Snakes Lane East, Woodford Green, Essex IG8 7HU, UK<br>Redbridge</div>`)[0];
+                popup_061f18d6d734b10f85b72a11736160b5.setContent(html_fd70bbfb4ed70d0c4b76e0a84134e38e);
+            
+        
+
+        circle_marker_c66b199b1a6f1c7380082a1d5ec71702.bindPopup(popup_061f18d6d734b10f85b72a11736160b5)
+        ;
+
+        
+    
+    
+            var circle_marker_d04415c23f8340f83a33b27597c16301 = L.circleMarker(
+                [51.386001, -0.0626833],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac);
+        
+    
+        var popup_51c54d1d0ea150aa0e1a6561c58ae7ac = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b47b6d8a858f755a776ae0389eb7dd6a = $(`<div id="html_b47b6d8a858f755a776ae0389eb7dd6a" style="width: 100.0%; height: 100.0%;"><b>Woodside</b><br>2 Long Lane, Croydon, Greater London CR0, UK<br>Croydon</div>`)[0];
+                popup_51c54d1d0ea150aa0e1a6561c58ae7ac.setContent(html_b47b6d8a858f755a776ae0389eb7dd6a);
+            
+        
+
+        circle_marker_d04415c23f8340f83a33b27597c16301.bindPopup(popup_51c54d1d0ea150aa0e1a6561c58ae7ac)
+        ;
+
+        
+    
+    
+            feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac.addTo(map_a06891ad6b6505893e4827a97f530e74);
+        
+    
+            var feature_group_c6d2f129c9eea366f48ac7a4cb25a822 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_d3a4627a79a7328981f9bb1c0870d735 = L.circleMarker(
+                [51.5454112, -0.1659082],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_ee9a586a713063a77999772c9ea2643c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_fe137ab3c5a8a76810e62a9e59302a00 = $(`<div id="html_fe137ab3c5a8a76810e62a9e59302a00" style="width: 100.0%; height: 100.0%;"><b>Belsize</b><br>36 Lancaster Grove, London, Greater London NW3 4PB, UK<br>Camden&nbsp;</div>`)[0];
+                popup_ee9a586a713063a77999772c9ea2643c.setContent(html_fe137ab3c5a8a76810e62a9e59302a00);
+            
+        
+
+        circle_marker_d3a4627a79a7328981f9bb1c0870d735.bindPopup(popup_ee9a586a713063a77999772c9ea2643c)
+        ;
+
+        
+    
+    
+            var circle_marker_596c1f59bb5234f98eff9a306baf5f1a = L.circleMarker(
+                [51.5338303, -0.0266022],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_3edd74842962ce156193267b5f290a76 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_58853927c7c4974a26c23b3313094781 = $(`<div id="html_58853927c7c4974a26c23b3313094781" style="width: 100.0%; height: 100.0%;"><b>Bow</b><br>64 Parnell Road, London, Greater London E3, UK<br>Tower Hamlets</div>`)[0];
+                popup_3edd74842962ce156193267b5f290a76.setContent(html_58853927c7c4974a26c23b3313094781);
+            
+        
+
+        circle_marker_596c1f59bb5234f98eff9a306baf5f1a.bindPopup(popup_3edd74842962ce156193267b5f290a76)
+        ;
+
+        
+    
+    
+            var circle_marker_96903e0c26f0bdec8d50e835714d2ab6 = L.circleMarker(
+                [51.5231364, -0.1115217],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_d08fa36698f272a9ef5c461bc366e76c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1f8b4cbb88b3cc7a804b5ebbb3ef942b = $(`<div id="html_1f8b4cbb88b3cc7a804b5ebbb3ef942b" style="width: 100.0%; height: 100.0%;"><b>Clerkenwell</b><br>44 Rosebery Avenue, London, Greater London EC1R, UK<br>Islington</div>`)[0];
+                popup_d08fa36698f272a9ef5c461bc366e76c.setContent(html_1f8b4cbb88b3cc7a804b5ebbb3ef942b);
+            
+        
+
+        circle_marker_96903e0c26f0bdec8d50e835714d2ab6.bindPopup(popup_d08fa36698f272a9ef5c461bc366e76c)
+        ;
+
+        
+    
+    
+            var circle_marker_2d78e403ed4f1928e089934f2bd30910 = L.circleMarker(
+                [51.4335022, 0.0111861],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_db9b19f989dae35681dff8a610124ea2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f773f65f8901099dbf0e8989fd008177 = $(`<div id="html_f773f65f8901099dbf0e8989fd008177" style="width: 100.0%; height: 100.0%;"><b>Downham</b><br>260 Reigate Road, Bromley, Greater London BR1 5JN, UK<br>Lewisham</div>`)[0];
+                popup_db9b19f989dae35681dff8a610124ea2.setContent(html_f773f65f8901099dbf0e8989fd008177);
+            
+        
+
+        circle_marker_2d78e403ed4f1928e089934f2bd30910.bindPopup(popup_db9b19f989dae35681dff8a610124ea2)
+        ;
+
+        
+    
+    
+            var circle_marker_c6902ade188a7c320362b5c3d6221baa = L.circleMarker(
+                [51.5401154, -0.0766153],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_a3f8cfce4656eb0139beede3bd86f08b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d6e765ccde9596254c5c765ba8c5ef37 = $(`<div id="html_d6e765ccde9596254c5c765ba8c5ef37" style="width: 100.0%; height: 100.0%;"><b>Kingsland</b><br>333 Kingsland Road, London, Greater London E8, UK<br>Hackney&nbsp;</div>`)[0];
+                popup_a3f8cfce4656eb0139beede3bd86f08b.setContent(html_d6e765ccde9596254c5c765ba8c5ef37);
+            
+        
+
+        circle_marker_c6902ade188a7c320362b5c3d6221baa.bindPopup(popup_a3f8cfce4656eb0139beede3bd86f08b)
+        ;
+
+        
+    
+    
+            var circle_marker_5c872642a3ac8a393a5b4c55c0860e48 = L.circleMarker(
+                [51.4997777, -0.1615196],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_f429dadcfbfa954ba614bc25e743afe5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d74abd716d1c04fbeea9bda1b2848d98 = $(`<div id="html_d74abd716d1c04fbeea9bda1b2848d98" style="width: 100.0%; height: 100.0%;"><b>Knightsbridge</b><br>16 Basil Street, London, Greater London SW3, UK<br>Kensington and Chelsea&nbsp;</div>`)[0];
+                popup_f429dadcfbfa954ba614bc25e743afe5.setContent(html_d74abd716d1c04fbeea9bda1b2848d98);
+            
+        
+
+        circle_marker_5c872642a3ac8a393a5b4c55c0860e48.bindPopup(popup_f429dadcfbfa954ba614bc25e743afe5)
+        ;
+
+        
+    
+    
+            var circle_marker_3b1cf73404b84296ca1dbc2539c47388 = L.circleMarker(
+                [51.5023385, 0.0261255],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_cb67cad74a9f5392a46fa9cccc8df8b7 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_1abc94bccf4688a4ddcfc9c57179aeb0 = $(`<div id="html_1abc94bccf4688a4ddcfc9c57179aeb0" style="width: 100.0%; height: 100.0%;"><b>Silvertown</b><br>303 North Woolwich Road, London, Greater London E16 2BB, UK<br>Newham</div>`)[0];
+                popup_cb67cad74a9f5392a46fa9cccc8df8b7.setContent(html_1abc94bccf4688a4ddcfc9c57179aeb0);
+            
+        
+
+        circle_marker_3b1cf73404b84296ca1dbc2539c47388.bindPopup(popup_cb67cad74a9f5392a46fa9cccc8df8b7)
+        ;
+
+        
+    
+    
+            var circle_marker_129269a43ccf77d245f083e90fecb706 = L.circleMarker(
+                [51.5028261, -0.096466],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_610d2e138bb09d1ab75152ba4c74c8fb = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ac889cec7b468bd39599b5351aaf2c36 = $(`<div id="html_ac889cec7b468bd39599b5351aaf2c36" style="width: 100.0%; height: 100.0%;"><b>Southwark</b><br>94 Southwark Bridge Road, London, Greater London SE1 0EY, UK<br>Southwark</div>`)[0];
+                popup_610d2e138bb09d1ab75152ba4c74c8fb.setContent(html_ac889cec7b468bd39599b5351aaf2c36);
+            
+        
+
+        circle_marker_129269a43ccf77d245f083e90fecb706.bindPopup(popup_610d2e138bb09d1ab75152ba4c74c8fb)
+        ;
+
+        
+    
+    
+            var circle_marker_e0d4940119920a4eaa86ce5c77cfee6a = L.circleMarker(
+                [51.4965762, -0.1348238],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_3a94a2b4c249878b71bd1ac42fb61636 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_45ccf9271c77f9c556efb4dbf510efb7 = $(`<div id="html_45ccf9271c77f9c556efb4dbf510efb7" style="width: 100.0%; height: 100.0%;"><b>Westminster</b><br>4 Greycoat Place, London, Greater London SW1P 1SB, UK<br>Westminster</div>`)[0];
+                popup_3a94a2b4c249878b71bd1ac42fb61636.setContent(html_45ccf9271c77f9c556efb4dbf510efb7);
+            
+        
+
+        circle_marker_e0d4940119920a4eaa86ce5c77cfee6a.bindPopup(popup_3a94a2b4c249878b71bd1ac42fb61636)
+        ;
+
+        
+    
+    
+            var circle_marker_b3d6a0adbdd3cef21eed471854a83797 = L.circleMarker(
+                [51.4921149, 0.0576511],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_c6d2f129c9eea366f48ac7a4cb25a822);
+        
+    
+        var popup_ac90ec9fd58451683c802e7cb71e7f55 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2b39a2166a319afe1143007c57dd65b2 = $(`<div id="html_2b39a2166a319afe1143007c57dd65b2" style="width: 100.0%; height: 100.0%;"><b>Woolwich</b><br>24 Sunbury Street, London, Greater London SE18, UK<br>Greenwich</div>`)[0];
+                popup_ac90ec9fd58451683c802e7cb71e7f55.setContent(html_2b39a2166a319afe1143007c57dd65b2);
+            
+        
+
+        circle_marker_b3d6a0adbdd3cef21eed471854a83797.bindPopup(popup_ac90ec9fd58451683c802e7cb71e7f55)
+        ;
+
+        
+    
+    
+            feature_group_c6d2f129c9eea366f48ac7a4cb25a822.addTo(map_a06891ad6b6505893e4827a97f530e74);
+        
+    
+            var layer_control_b1a68bb1154ca624d20acde6cabcb45b_layers = {
+                base_layers : {
+                    "OpenStreetMap" : tile_layer_bebdde90bbe69cf73c85ddafcd03a4fa,
+                },
+                overlays :  {
+                    "Active fire stations" : feature_group_c3f8b1ea7b07b22fa1b92b89ad061aac,
+                    "Stations closed in 2014" : feature_group_c6d2f129c9eea366f48ac7a4cb25a822,
+                },
+            };
+            let layer_control_b1a68bb1154ca624d20acde6cabcb45b = L.control.layers(
+                layer_control_b1a68bb1154ca624d20acde6cabcb45b_layers.base_layers,
+                layer_control_b1a68bb1154ca624d20acde6cabcb45b_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_a06891ad6b6505893e4827a97f530e74);
+
+        
+</script>
+</html>
