@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maps · London Fire Brigade response analysis</title>
+<meta name="description" content="Interactive maps of London's fire stations and population density, part of the London Fire Brigade response time analysis.">
+<style>
+  :root { --ink: #1c1b19; --muted: #5f5a52; --line: #e3ddd2; --accent: #b3261e; --paper: #faf7f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+  a { color: var(--accent); }
+  .back { font-size: 14px; text-decoration: none; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 18px 0 8px; }
+  .lead { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 640px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+  .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+  .card h2 { font-size: 18px; margin: 0 0 6px; color: var(--ink); }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .card span { font-size: 14px; font-weight: 600; color: var(--accent); }
+  .tag { display: inline-block; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; margin-bottom: 10px; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">&larr; Back to the analysis</a>
+  <h1>Maps</h1>
+  <p class="lead">Where London's fire stations are, where Londoners live, and which stations closed in 2014. The analysis shows that the distance between the station and the incident explains most delays: these maps make that visible.</p>
+
+  <div class="cards">
+    <a class="card" href="stations.html">
+      <div class="tag">113 stations</div>
+      <h2>Fire stations</h2>
+      <p>The 103 active London Fire Brigade stations (blue) and the 10 closed in 2014 (red). Click a dot for the name and address.</p>
+      <span>Open the map &rarr;</span>
+    </a>
+    <a class="card" href="density.html">
+      <div class="tag">33 boroughs</div>
+      <h2>Population density and stations</h2>
+      <p>Residents per km² in each borough (2021 census, with 1999 for comparison), with the fire stations on top. Hover over a borough for its figures.</p>
+      <span>Open the map &rarr;</span>
+    </a>
+    <a class="card" href="density-1999.html">
+      <div class="tag">first version</div>
+      <h2>Density in 1999</h2>
+      <p>The first version of the density map, with 1999 figures only. Kept to show how the project started.</p>
+      <span>Open the map &rarr;</span>
+    </a>
+  </div>
+
+  <footer>
+    Data: London Fire Brigade, ONS Census 2021 (via Nomis), London Datastore. Background maps &copy; OpenStreetMap contributors.
+    The station list is available as a <a href="https://github.com/Labarth3/lfb-intelligence/blob/main/data/reference/stations.csv">CSV file</a>.
+  </footer>
+</main>
+</body>
+</html>
