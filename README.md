@@ -8,7 +8,7 @@
 | --- | --- |
 | Read the findings, no technical background needed | [Interactive report](https://labarth3.github.io/lfb-intelligence/) |
 | See the costed recommendations in detail | [Extended report](https://labarth3.github.io/lfb-intelligence/enhanced-report.html) |
-| See the fire stations on a map | [Fire station map](https://labarth3.github.io/LFB-Map/) · [Population density and stations map](https://labarth3.github.io/LFB_London_Density_Heatmap/) |
+| See the fire stations on a map | [Fire station map](https://labarth3.github.io/lfb-intelligence/maps/stations.html) · [Population density and stations map](https://labarth3.github.io/lfb-intelligence/maps/density.html) |
 | See how the data is collected and stored | [The data warehouse](#the-data-warehouse) below |
 | Check the quality of the latest data | [Data quality report](docs/data-quality.md) |
 | Use the ready-made tables | [`data/gold/`](data/gold) (CSV, updated automatically) |
@@ -62,6 +62,18 @@ Every 6 hours, GitHub runs the program automatically. It:
 3. **publishes** the results on the project website and, if configured, on a Notion dashboard.
 
 If a source does not respond, the program uses a fallback value instead of stopping.
+
+## The maps
+
+Three interactive maps come with the analysis ([all maps](https://labarth3.github.io/lfb-intelligence/maps/)):
+
+| Map | What it shows |
+| --- | --- |
+| [Fire stations](https://labarth3.github.io/lfb-intelligence/maps/stations.html) | The 113 London Fire Brigade stations: 103 active (blue) and the 10 closed in 2014 (red). Click a dot for the name and address. |
+| [Population density and stations](https://labarth3.github.io/lfb-intelligence/maps/density.html) | Residents per km² in each of the 33 boroughs (2021 census, with 1999 to compare), with the stations on top. Hover over a borough for its population, density and number of stations. The panel at the top right switches views. |
+| [Density in 1999](https://labarth3.github.io/lfb-intelligence/maps/density-1999.html) | The first version of the density map, 1999 figures only. |
+
+**What they show:** central London is both very dense and well covered (Tower Hamlets, the densest borough with 15,700 residents per km², has 5 stations), while some crowded outer boroughs have few (Haringey and Harrow each have more than 260,000 residents and 2 stations). Most of the 10 stations closed in 2014 were in central London. These are indications only, since a station also covers neighbouring boroughs.
 
 ## The data warehouse
 
@@ -188,16 +200,18 @@ Or rebuild everything from the LFB files: `python -m lfb_warehouse run` (about 3
 │   ├── sql/gold.sql            5. gold tables
 │   ├── quality.py              4. quality checks and report
 │   └── snapshot.py             live traffic and weather reading
+├── maps/
+│   └── build_density_map.py    rebuilds the density map (folium)
 ├── data/
 │   ├── gold/                   ready-made tables, updated by the monthly job
-│   └── reference/              fire station list, Census 2021 population
+│   └── reference/              fire stations, Census 2021 population, 1999 borough boundaries
 ├── tests/                      automatic tests (pytest)
 ├── requirements.txt            Required Python libraries
 ├── .env.template               Template for the access keys
 ├── notebooks/
 │   └── 01_merge_incidents_mobilisations.ipynb   Joining the two sources (Google Colab)
 ├── analysis/                   analyses on the warehouse (time trends, 2014 closures, weather)
-├── docs/                       The website: interactive reports, quality report
+├── docs/                       The website: interactive reports, maps (docs/maps/), quality report
 └── .github/workflows/
     ├── lfb_pipeline.yml        live indicators, every 6 hours
     ├── warehouse.yml           warehouse update, every Monday
@@ -247,6 +261,7 @@ All of them are optional. Add them under **Settings → Secrets and variables �
 - London Fire Brigade: [incident records](https://data.london.gov.uk/dataset/london-fire-brigade-incident-records) and [mobilisation records](https://data.london.gov.uk/dataset/london-fire-brigade-mobilisation-records), London Datastore, Open Government Licence
 - Met Office DataHub (weather), TfL Unified API (traffic), ONS Census 2021 (population), English Indices of Deprivation 2019, HMICFRS 2024 inspection report
 - Historical and current weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
+- Maps: borough boundaries and 1999 density from the London Datastore (*Land Area and Population Density, Ward and Borough*); background © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 
 Raw data files (about 1 GB) are not stored in the repository. The clean Parquet files are attached to the [`warehouse-data` release](../../releases/tag/warehouse-data); only the small gold tables are committed.
 
@@ -257,12 +272,7 @@ Raw data files (about 1 GB) are not stored in the repository. The clean Parquet 
 
 ### Tools
 
-Python (pandas, NumPy, SciPy) · DuckDB · SQL · Parquet · pytest · SQLite · Power BI / DAX · Chart.js · Leaflet · GitHub Actions · Notion API
-
-## Related projects
-
-- [LFB-Map](https://github.com/Labarth3/LFB-Map): map of the 113 fire stations, including the 10 closed in 2014
-- [LFB London Density Heatmap](https://github.com/Labarth3/LFB_London_Density_Heatmap): population density by borough, overlaid with the fire stations
+Python (pandas, NumPy, SciPy) · DuckDB · SQL · Parquet · pytest · SQLite · Power BI / DAX · Chart.js · Leaflet · folium · GitHub Actions · Notion API
 
 ---
 
