@@ -28,7 +28,7 @@
   a { color: var(--amber); }
   b, strong { font-weight: 400; color: var(--text); }
 
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(8,12,24,0.92); backdrop-filter: blur(12px);
+  body > nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(8,12,24,0.92); backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border); padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
   .nav-logo { font-family: var(--mono); font-size: 0.78rem; color: var(--fire); letter-spacing: 0.12em; text-transform: uppercase; }
   .nav-links { display: flex; gap: 1.8rem; list-style: none; }
@@ -145,31 +145,66 @@
   .animate-on-scroll.visible { opacity: 1; transform: none; }
   body:not(.ready) [data-live] { opacity: .35; }
 
+  .nav-logo { text-decoration: none; }
+  .nav-links a.active { color: var(--fire); }
+  .nav-links a.active::after { content: ""; display: block; height: 2px; background: var(--fire); margin-top: 4px; }
+  .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 10px; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; transition: transform .2s, opacity .2s; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .routed .view { display: none; }
+  .routed .view.active { display: block; animation: fadeUp .45s ease both; }
+  .routed section.view { padding-top: 7.5rem; }
+  .routed .hero { min-height: 82vh; }
+  .rubriques { padding-top: 4rem; }
+  .rubrique-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .rubrique { display: flex; flex-direction: column; gap: .6rem; padding: 1.8rem; background: var(--surface); text-decoration: none; color: var(--text); transition: background .2s; position: relative; }
+  .rubrique:hover, .rubrique:focus-visible { background: var(--surface2, #141c2e); }
+  .rubrique:hover .card-link { color: var(--fire); }
+  .rubrique-num { font-family: var(--mono); font-size: .68rem; letter-spacing: .18em; color: var(--fire); }
+  .rubrique-title { font-family: var(--display); font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+  .rubrique-text { color: var(--muted); font-size: .98rem; line-height: 1.6; flex: 1; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; max-width: 1200px; margin: 0 auto; padding: 0 5vw 5rem; }
+  .pager a { flex: 1; max-width: 48%; border: 1px solid var(--border); background: var(--surface); padding: 1.2rem 1.4rem; text-decoration: none; color: var(--text); transition: border-color .2s; }
+  .pager a:hover { border-color: var(--fire); }
+  .pager a.next { text-align: right; margin-left: auto; }
+  .pager small { display: block; font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .pager span { font-family: var(--display); font-size: 1.2rem; }
+
   @media (max-width: 860px) {
     .chart-grid-2, .two-col { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: 1fr 1fr; }
-    .nav-links { display: none; } nav { padding: 0 1.2rem; }
+    body > nav { padding: 0 1.2rem; } .nav-toggle { display: block; }
+    .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 1rem 1.2rem; border-top: 1px solid var(--border); font-size: .8rem; }
+    .nav-links a.active::after { display: none; }
+    .routed section.view { padding-top: 6rem; } .pager a span { font-size: 1rem; }
     .hero-meta { gap: 1.5rem; } .mini { grid-template-columns: 1fr 1fr; }
     section { padding: 4rem 5vw; } .chart-wrap, .profile { padding: 1.2rem; }
   }
-  @media print { .animate-on-scroll { opacity: 1 !important; transform: none !important; } }
+  @media print { .routed .view { display: block !important; } nav, .pager { display: none; } .animate-on-scroll { opacity: 1 !important; transform: none !important; } }
   @media (prefers-reduced-motion: reduce) { .js-reveal .animate-on-scroll { opacity: 1; transform: none; transition: none; } * { animation: none !important; } }
 </style>
 </head>
 <body>
 
 <nav>
-  <span class="nav-logo">LFB · Response Analysis</span>
-  <ul class="nav-links">
-    <li><a href="#now">Now</a></li>
-    <li><a href="#trend">Since 2009</a></li>
-    <li><a href="#boroughs-section">Boroughs</a></li>
-    <li><a href="#findings">Insights</a></li>
-    <li><a href="#recommendations">Recommendations</a></li>
-    <li><a href="maps/">Maps</a></li>
-    <li><a href="#method">Method</a></li>
+  <a class="nav-logo" href="#home">LFB · Response Analysis</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open the menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home" data-route="home">Overview</a></li>
+    <li><a href="#trend" data-route="trend">Since 2009</a></li>
+    <li><a href="#boroughs" data-route="boroughs">Boroughs</a></li>
+    <li><a href="#insights" data-route="insights">Insights</a></li>
+    <li><a href="#recommendations" data-route="recommendations">Recommendations</a></li>
+    <li><a href="#maps" data-route="maps">Maps</a></li>
+    <li><a href="#method" data-route="method">Method</a></li>
   </ul>
 </nav>
 
+<main>
+<div class="view" data-view="home" data-title="Overview">
 <div class="hero">
   <div class="hero-bg"></div>
   <p class="hero-eyebrow">London Fire Brigade · Open data analysis · since 2009</p>
@@ -204,9 +239,21 @@
   </div>
 </section>
 
-<hr class="divider">
 
-<section id="trend">
+
+<section class="rubriques" aria-label="Sections of the study">
+  <p class="section-label">Explore the study</p>
+  <div class="rubrique-grid">
+    <a class="rubrique" href="#trend"><span class="rubrique-num">02</span><span class="rubrique-title">Since 2009</span><span class="rubrique-text" id="teaser-trend">Seventeen years of response times, and where the time goes.</span><span class="card-link">Open →</span></a>
+    <a class="rubrique" href="#boroughs"><span class="rubrique-num">03</span><span class="rubrique-title">Borough by borough</span><span class="rubrique-text" id="teaser-boroughs">Each borough's times, its slowest month and the incidents the LFB reported there.</span><span class="card-link">Open →</span></a>
+    <a class="rubrique" href="#insights"><span class="rubrique-num">04</span><span class="rubrique-title">Insights</span><span class="rubrique-text">The 2014 station closures, heat, rain and the time of day, each with its notebook.</span><span class="card-link">Open →</span></a>
+    <a class="rubrique" href="#recommendations"><span class="rubrique-num">05</span><span class="rubrique-title">Recommendations</span><span class="rubrique-text">Six places to act first, each with the evidence behind it.</span><span class="card-link">Open →</span></a>
+    <a class="rubrique" href="#maps"><span class="rubrique-num">06</span><span class="rubrique-title">Maps</span><span class="rubrique-text">The fire stations, the ten closed in 2014, and population density.</span><span class="card-link">Open →</span></a>
+    <a class="rubrique" href="#method"><span class="rubrique-num">07</span><span class="rubrique-title">Method</span><span class="rubrique-text">Where the data comes from, how it updates, and the check against the LFB's own reports.</span><span class="card-link">Open →</span></a>
+  </div>
+</section>
+</div>
+<section id="trend" class="view" data-view="trend" data-title="Since 2009">
   <p class="section-label">02 · Since 2009</p>
   <h2 class="section-title" id="trend-title">Response times since 2009</h2>
   <p class="section-lead" id="trend-text" data-live></p>
@@ -225,9 +272,8 @@
   <p class="pullquote">Driving to the scene takes about three quarters of the first engine's time. Where the engines are, and how fast they get through traffic, matter more than anything that happens inside the station.</p>
 </section>
 
-<hr class="divider">
 
-<section id="boroughs-section">
+<section id="boroughs-section" class="view" data-view="boroughs" data-title="Boroughs">
   <p class="section-label">03 · Borough by borough</p>
   <h2 class="section-title">Where London is slower, and what happened there</h2>
   <p class="section-lead">The 6-minute standard applies to London as a whole, so a borough can be above it while London is below. <span id="borough-over6" data-live></span> <span id="inner-outer" data-live></span></p>
@@ -277,9 +323,8 @@
   </div>
 </section>
 
-<hr class="divider">
 
-<section id="findings">
+<section id="findings" class="view" data-view="insights" data-title="Insights">
   <p class="section-label">04 · Insights</p>
   <h2 class="section-title">What 17 years of data show</h2>
   <p class="section-lead">Results of the detailed analyses, each with its code and data in a notebook.</p>
@@ -303,9 +348,8 @@
   </div>
 </section>
 
-<hr class="divider">
 
-<section id="recommendations">
+<section id="recommendations" class="view" data-view="recommendations" data-title="Recommendations">
   <p class="section-label">05 · Recommendations</p>
   <h2 class="section-title">Where to act first</h2>
   <p class="section-lead">Six recommendations that follow from the data, each with the evidence behind it. They show where action would matter most. They come without cost estimates, because the open data does not contain what is needed to cost them reliably.</p>
@@ -343,9 +387,8 @@
   </div>
 </section>
 
-<hr class="divider">
 
-<section id="maps">
+<section id="maps" class="view" data-view="maps" data-title="Maps">
   <p class="section-label">06 · Maps</p>
   <h2 class="section-title">Stations and population</h2>
   <div class="maps">
@@ -354,8 +397,8 @@
   </div>
 </section>
 
-<hr class="divider">
 
+<div class="view" data-view="method" data-title="Method">
 <section id="method">
   <p class="section-label">07 · Method</p>
   <h2 class="section-title">How the figures are made, and checked</h2>
@@ -376,12 +419,13 @@
   </div>
 </section>
 
-<hr class="divider">
 
 <section id="about">
   <p class="section-label">08 · About</p>
   <p class="section-lead" style="margin-bottom:0">This project started as a team project during a Data Analyst course at DataScientest (2026) and was then extended and automated by Rayan Belharat. It is independent and not endorsed by the London Fire Brigade. The code, the data tables and the notebooks are public on <a href="https://github.com/Labarth3/lfb-intelligence">GitHub</a>; corrections are welcome.</p>
 </section>
+</div>
+</main>
 
 <footer>
   <div class="footer-inner">
