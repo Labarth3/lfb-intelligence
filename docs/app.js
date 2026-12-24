@@ -279,6 +279,7 @@ function renderValidation(years) {
 let boroughChart = null;
 
 function renderBoroughs(boroughRows, reports, latest) {
+  const haveReports = reports.length > 0;   // false if the reports file could not be loaded
   const from12 = shiftMonth(latest, 12), from24 = shiftMonth(latest, 24), from36 = shiftMonth(latest, 36);
   const names = [...new Set(boroughRows.map(r => r.borough_name))].sort();
   const rowsOf = name => boroughRows.filter(r => r.borough_name === name);
@@ -293,7 +294,7 @@ function renderBoroughs(boroughRows, reports, latest) {
     const per1000 = sum(rs.filter(r => r.year_month > from12), "incidents_per_1000_residents");
     return { name, ...now, change: now.first_s - before.first_s,
              per1000: per1000 || null,
-             reports: reportsOf(name).filter(inLast12).length };
+             reports: haveReports ? reportsOf(name).filter(inLast12).length : null };
   });
   const ranked = [...table].sort((a, b) => a.first_s - b.first_s);
   ranked.forEach((r, i) => { r.rank = i + 1; });
@@ -320,7 +321,7 @@ function renderBoroughs(boroughRows, reports, latest) {
         el("td", { class: "num", text: pct(r.pct10) }),
         el("td", { class: "num", text: r.per1000 ? r.per1000.toFixed(0) : "–" }),
         el("td", { class: "num", text: pct(r.false_alarm_pct, 0) }),
-        el("td", { class: "num", text: String(r.reports) }));
+        el("td", { class: "num", text: r.reports == null ? "–" : String(r.reports) }));
       tr.addEventListener("click", () => showBorough(r.name));
       tr.addEventListener("keydown", e => { if (e.key === "Enter") showBorough(r.name); });
       tbody.append(tr);
@@ -380,7 +381,8 @@ function renderBoroughs(boroughRows, reports, latest) {
       const biggest = [...that].sort((a, b) => (b.fire_engines || 0) - (a.fire_engines || 0))[0];
       facts.append(el("li", { text:
         `Slowest month of the last 12: ${monthName(slowestMonth.year_month)} (${mmss(slowestMonth.first_pump_mean_s)} on average, ${slowestMonth.incidents} incidents). ` +
-        (that.length === 0 ? `The LFB published no incident report for ${name} that month.`
+        (!haveReports ? ""
+          : that.length === 0 ? `The LFB published no incident report for ${name} that month.`
           : that.length === 1 ? `The LFB published one incident report for ${name} that month: “${that[0].title}”` +
               (that[0].fire_engines ? ` (${that[0].fire_engines} fire engines).` : ".")
           : `The LFB published ${that.length} incident reports for ${name} that month` +
@@ -398,7 +400,8 @@ function renderBoroughs(boroughRows, reports, latest) {
     const list = $("#b-reports");
     list.textContent = "";
     const shown = [...recent].sort((a, b) => (b.fire_engines || 0) - (a.fire_engines || 0) || (b.published_date > a.published_date ? 1 : -1)).slice(0, 6);
-    if (!shown.length) list.append(el("li", { class: "muted", text: "No incident report published for this borough in the last 12 months." }));
+    if (!haveReports) list.append(el("li", { class: "muted", text: "The incident reports could not be loaded. Please reload the page." }));
+    else if (!shown.length) list.append(el("li", { class: "muted", text: "No incident report published for this borough in the last 12 months." }));
     shown.forEach(x => {
       const a = el("a", { href: x.url, target: "_blank", rel: "noopener", text: x.title });
       list.append(el("li", {}, a, el("span", { class: "muted", text:
