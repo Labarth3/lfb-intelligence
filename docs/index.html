@@ -133,8 +133,14 @@
   .tag { display: inline-block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.5rem; border: 1px solid var(--border); color: var(--muted); border-radius: 2px; margin: 0.9rem 0.4rem 0 0; }
   .card-link { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
 
-  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-  .map-card { display: block; background: var(--surface); border: 1px solid var(--border); padding: 1.75rem; text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s; }
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .map-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s; overflow: hidden; }
+  .map-text { padding: 1.5rem 1.75rem 1.75rem; }
+  .map-thumb { position: relative; height: 340px; overflow: hidden; background: #dfe3e8; border-bottom: 1px solid var(--border); }
+  .map-thumb iframe { position: absolute; top: 0; left: 0; width: 200%; height: 200%; border: 0; transform: scale(.5); transform-origin: 0 0; pointer-events: none; }
+  .map-open { position: absolute; right: .8rem; bottom: .8rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(8,12,24,.88); color: var(--text); padding: .45rem .7rem; border: 1px solid var(--border); opacity: 0; transition: opacity .2s; }
+  .map-card:hover .map-open, .map-card:focus-visible .map-open { opacity: 1; }
+  .maps-more { margin-top: 1.5rem; font-size: .95rem; color: var(--muted); }
   .map-card:hover { border-color: var(--fire); transform: translateY(-2px); }
   #validation td { background: var(--surface); font-family: var(--mono); font-size: 0.82rem; }
 
@@ -173,6 +179,7 @@
   .pager span { font-family: var(--display); font-size: 1.2rem; }
 
   @media (max-width: 860px) {
+    .map-thumb { height: 240px; } .map-open { opacity: 1; }
     .chart-grid-2, .two-col { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: 1fr 1fr; }
     body > nav { padding: 0 1.2rem; } .nav-toggle { display: block; }
     .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -392,9 +399,14 @@
   <p class="section-label">06 · Maps</p>
   <h2 class="section-title">Stations and population</h2>
   <div class="maps">
-    <a class="map-card" href="maps/stations.html"><div class="insight-title">Fire stations</div><p class="insight-body">The active stations and the 10 closed in 2014.</p><span class="card-link">Open the map →</span></a>
-    <a class="map-card" href="maps/density.html"><div class="insight-title">Population density and stations</div><p class="insight-body">Residents per km² by borough (2021 census), with the stations on top.</p><span class="card-link">Open the map →</span></a>
+    <a class="map-card" href="maps/stations.html">
+      <div class="map-thumb"><iframe data-src="maps/stations.html" title="Preview of the fire stations map" tabindex="-1" aria-hidden="true" loading="lazy"></iframe><span class="map-open">Open the full map →</span></div>
+      <div class="map-text"><div class="insight-title">Fire stations</div><p class="insight-body">The 102 active stations and the Lambeth river station (blue), and the 10 closed in 2014 (red). Click a dot for its name and address.</p><span class="card-link">Open the map →</span></div></a>
+    <a class="map-card" href="maps/density.html">
+      <div class="map-thumb"><iframe data-src="maps/density.html" title="Preview of the population density map" tabindex="-1" aria-hidden="true" loading="lazy"></iframe><span class="map-open">Open the full map →</span></div>
+      <div class="map-text"><div class="insight-title">Population density and stations</div><p class="insight-body">Residents per km² by borough (2021 census, with 1999 for comparison), with the stations on top. Hover over a borough for its figures.</p><span class="card-link">Open the map →</span></div></a>
   </div>
+  <p class="maps-more">Also: the <a href="maps/density-1999.html">first density map (1999 figures)</a>, and the <a href="https://github.com/Labarth3/lfb-intelligence/blob/main/data/reference/stations.csv">station list as a CSV file</a>.</p>
 </section>
 
 
