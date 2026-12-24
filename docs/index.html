@@ -3,243 +3,391 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do London's firefighters arrive in time? · London Fire Brigade response times</title>
+<title>When Every Second Counts · London Fire Brigade response times</title>
 <meta name="description" content="An independent, automatically updated analysis of London Fire Brigade response times since 2009, borough by borough, built from the LFB's open data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23b3261e%22/%3E%3C/svg%3E">
-<meta property="og:title" content="Do London's firefighters arrive in time?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23e85d04%22/%3E%3C/svg%3E">
+<meta property="og:title" content="When Every Second Counts: London Fire Brigade response times">
 <meta property="og:description" content="London Fire Brigade response times since 2009, borough by borough, updated automatically from the LFB's open data.">
 <meta property="og:image" content="https://labarth3.github.io/lfb-intelligence/img/banner.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #1c1b19; --muted: #6b655c; --line: #e3ddd2; --accent: #b3261e; --paper: #faf7f2; --card: #fff; --ok: #2e6b3a; --bad: #b3261e; }
-  * { box-sizing: border-box; }
+  :root {
+    --bg: #080c18; --surface: #0f1624; --surface2: #161e30; --border: #1e2d45;
+    --fire: #e85d04; --amber: #f48c06; --gold: #fbbf24;
+    --text: #edf2f7; --muted: #8ea2b8; --dim: #5a7189;
+    --green: #10b981; --red: #ef4444; --blue: #3b82f6;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --display: 'Playfair Display', Georgia, serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 16px; }
-  a { color: var(--accent); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  header.top { border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 5; }
-  header.top .wrap { display: flex; gap: 18px; align-items: center; height: 52px; overflow-x: auto; white-space: nowrap; }
-  header.top strong { margin-right: auto; font-size: 15px; }
-  header.top a { text-decoration: none; color: var(--muted); font-size: 14px; }
-  header.top a:hover { color: var(--accent); }
-  .hero { padding: 56px 0 28px; }
-  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--accent); font-weight: 700; }
-  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; margin: 10px 0 14px; letter-spacing: -.01em; }
-  .lead { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0; }
-  .updated { margin-top: 14px; font-size: 14px; color: var(--muted); }
-  .updated b { color: var(--ink); }
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
-  h3 { font-size: 18px; margin: 0 0 6px; }
-  .intro { color: var(--muted); max-width: 760px; margin: 0 0 22px; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  .kpi .label { font-size: 14px; color: var(--muted); }
-  .kpi .value { font-size: 34px; font-weight: 700; line-height: 1.15; margin: 4px 0; font-variant-numeric: tabular-nums; }
-  .kpi .note { font-size: 13px; color: var(--muted); }
-  .kpi .target { font-size: 13px; }
-  .status { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
-  .status.ok { background: #e3f0e5; color: var(--ok); }
-  .status.bad { background: #f7e1df; color: var(--bad); }
-  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  body { background: var(--bg); color: var(--text); font-family: 'Source Serif 4', Georgia, serif; font-weight: 300;
+         line-height: 1.75; font-size: 17px; overflow-x: hidden; }
+  a { color: var(--amber); }
+  b, strong { font-weight: 400; color: var(--text); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(8,12,24,0.92); backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border); padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav-logo { font-family: var(--mono); font-size: 0.78rem; color: var(--fire); letter-spacing: 0.12em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--amber); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 7rem 5vw 5rem; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background:
+      radial-gradient(ellipse 80% 60% at 70% 30%, rgba(232,93,4,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(59,130,246,0.05) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(30,45,69,0.3) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(30,45,69,0.3) 80px); }
+  .hero > *:not(.hero-bg) { position: relative; z-index: 1; }
+  .hero-eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.18em; color: var(--fire); text-transform: uppercase; margin-bottom: 1.5rem; animation: fadeUp 0.8s ease both; }
+  .hero-title { font-family: var(--display); font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 900; line-height: 1.0; max-width: 14ch; animation: fadeUp 0.8s 0.1s ease both; }
+  .hero-title span { color: var(--fire); }
+  .hero-subtitle { font-size: 1.1rem; color: var(--muted); max-width: 62ch; margin-top: 1.5rem; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 3rem; margin-top: 3.5rem; animation: fadeUp 0.8s 0.3s ease both; }
+  .hero-meta-item { border-left: 2px solid var(--fire); padding-left: 1rem; }
+  .hero-meta-label { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .hero-meta-value { font-family: var(--mono); font-size: 0.95rem; color: var(--text); margin-top: 0.2rem; }
+  #load-error { font-family: var(--mono); color: var(--red); margin-top: 1rem; font-size: 0.8rem; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  section { padding: 6rem 5vw; max-width: 1200px; margin: 0 auto; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+  .section-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; color: var(--fire); text-transform: uppercase; margin-bottom: 1rem; }
+  .section-title { font-family: var(--display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.15; margin-bottom: 1.5rem; }
+  .section-lead { font-size: 1.15rem; color: var(--muted); max-width: 72ch; margin-bottom: 3rem; }
+  p { margin-bottom: 1.2rem; max-width: 72ch; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 2rem 0 3rem; }
+  .kpi-card { background: var(--surface); padding: 2rem 1.75rem; position: relative; overflow: hidden; }
+  .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--fire), var(--amber)); }
+  .kpi-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.6rem; }
+  .kpi-value { font-family: var(--display); font-size: 2.6rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi-value.amber { color: var(--amber); } .kpi-value.fire { color: var(--fire); }
+  .kpi-target { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 0.7rem; }
+  .kpi-sub { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); margin-top: 0.4rem; line-height: 1.5; }
+  .status { display: inline-block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.1rem 0.45rem; margin-left: 0.4rem; border-radius: 2px; }
+  .status.ok { background: rgba(16,185,129,0.14); color: var(--green); }
+  .status.bad { background: rgba(239,68,68,0.14); color: var(--red); }
+
+  .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+  .chart-wrap { background: var(--surface); border: 1px solid var(--border); padding: 2rem; position: relative; }
+  .chart-title { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
   .chart { position: relative; height: 300px; }
-  .small { font-size: 13px; color: var(--muted); }
+  .chart-note { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); margin: 1rem 0 0; line-height: 1.6; }
+  .chart-note.text { font-family: inherit; font-size: 0.95rem; color: var(--muted); }
+
+  .callout { border-left: 3px solid var(--fire); padding: 1.5rem 2rem; background: rgba(232,93,4,0.05); margin: 0 0 2rem; font-size: 1.05rem; max-width: 80ch; }
+  .callout.blue { border-color: var(--blue); background: rgba(59,130,246,0.05); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fire); margin-bottom: 0.6rem; display: block; }
+  .callout.blue .callout-label { color: var(--blue); }
+  .pullquote { font-family: var(--display); font-size: clamp(1.4rem, 3vw, 2rem); font-style: italic; line-height: 1.4; color: var(--amber);
+               border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem 0; margin: 3rem 0 0; max-width: 65ch; }
+
+  .profile { background: var(--surface); border: 1px solid var(--border); padding: 2rem; margin-bottom: 3rem; }
+  .profile-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1.5rem; }
+  .profile-name { font-family: var(--display); font-size: 2rem; font-weight: 700; line-height: 1.1; }
+  .profile-area { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fire); }
+  label.pick { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  select { font-family: var(--mono); font-size: 0.85rem; margin-left: 0.5rem; padding: 0.45rem 0.7rem; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 2px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 1.5rem; }
+  .mini div { background: var(--surface2); padding: 0.8rem 0.9rem; }
+  .mini b { display: block; font-family: var(--display); font-size: 1.5rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .mini span { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .sub-title { font-family: var(--display); font-size: 1.15rem; font-weight: 700; margin: 0 0 0.6rem; }
+  ul.facts { padding-left: 1.1rem; margin: 0 0 1.8rem; color: var(--muted); font-size: 0.95rem; }
+  ul.facts li { margin-bottom: 0.6rem; }
+  ul.reports { list-style: none; margin: 0 0 1rem; font-size: 0.92rem; }
+  ul.reports li { padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+  ul.reports a { color: var(--text); text-decoration-color: var(--fire); }
   .muted { color: var(--muted); }
-  .callout { background: #fff6e8; border-left: 4px solid #d98f1b; padding: 12px 16px; border-radius: 6px; margin: 18px 0; max-width: 820px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--card); }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
-  th[data-sort] { cursor: pointer; user-select: none; }
-  th[data-sort]:hover { color: var(--accent); }
+  .small { font-family: var(--mono); font-size: 0.7rem; color: var(--dim); line-height: 1.6; }
+  .table-scroll { max-height: 560px; overflow: auto; border: 1px solid var(--border); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border); }
+  th { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--surface); }
+  .table-scroll thead th { position: sticky; top: 0; }
+  th[data-sort] { cursor: pointer; user-select: none; } th[data-sort]:hover { color: var(--amber); }
   th[data-dir="desc"]::after { content: " ▼"; } th[data-dir="asc"]::after { content: " ▲"; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  td.over { color: var(--bad); font-weight: 700; }
-  td.worse { color: var(--bad); } td.better { color: var(--ok); }
+  td { background: var(--surface2); }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-size: 0.82rem; }
+  td.over { color: var(--red); } td.worse { color: var(--amber); } td.better { color: var(--green); }
   #boroughs tbody tr { cursor: pointer; }
-  #boroughs tbody tr:hover, #boroughs tbody tr:focus { background: #fbf1ef; outline: none; }
-  .table-scroll { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
-  .table-scroll thead th { position: sticky; top: 0; background: var(--card); }
-  .profile-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-  select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-  .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
-  .mini div { background: var(--paper); border-radius: 8px; padding: 8px 10px; }
-  .mini b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
-  .mini span { font-size: 12px; color: var(--muted); }
-  ul.facts { padding-left: 18px; margin: 8px 0 14px; } ul.facts li { margin-bottom: 6px; }
-  ul.reports { list-style: none; padding: 0; margin: 0; font-size: 14px; }
-  ul.reports li { padding: 7px 0; border-bottom: 1px solid var(--line); }
-  .findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .finding { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  .finding .big { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; text-decoration: none; color: inherit; }
-  .card:hover { border-color: var(--accent); }
-  .card span { color: var(--accent); font-weight: 600; font-size: 14px; }
-  footer { padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-  #load-error { color: var(--bad); font-weight: 600; }
+  #boroughs tbody tr:hover td, #boroughs tbody tr:focus td { background: #1c2740; outline: none; }
+
+  .insight-row, .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+  .insight-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .insight-card { background: var(--surface2); border: 1px solid var(--border); padding: 1.75rem; }
+  .insight-number { font-family: var(--mono); font-size: 0.65rem; color: var(--dim); letter-spacing: 0.1em; margin-bottom: 0.8rem; text-transform: uppercase; }
+  .insight-big { font-family: var(--display); font-size: 2.4rem; font-weight: 900; color: var(--fire); line-height: 1; margin-bottom: 0.6rem; }
+  .insight-title, .rec-title { font-family: var(--display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; padding-right: 2.5rem; }
+  .insight-body, .rec-body { font-size: 0.92rem; color: var(--muted); line-height: 1.6; margin: 0 0 0.8rem; }
+  .rec-card { background: var(--surface); border: 1px solid var(--border); padding: 2rem; position: relative; }
+  .rec-number { font-family: var(--display); font-size: 3.5rem; font-weight: 900; color: rgba(232,93,4,0.16); position: absolute; top: 0.5rem; right: 1.5rem; line-height: 1; user-select: none; }
+  .rec-evidence { font-size: 0.88rem; color: var(--text); border-top: 1px solid var(--border); padding-top: 0.8rem; margin: 0.8rem 0 0; line-height: 1.6; }
+  .rec-evidence::before { content: "Evidence · "; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fire); }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.5rem; border: 1px solid var(--border); color: var(--muted); border-radius: 2px; margin: 0.9rem 0.4rem 0 0; }
+  .card-link { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .map-card { display: block; background: var(--surface); border: 1px solid var(--border); padding: 1.75rem; text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s; }
+  .map-card:hover { border-color: var(--fire); transform: translateY(-2px); }
+  #validation td { background: var(--surface); font-family: var(--mono); font-size: 0.82rem; }
+
+  footer { background: var(--surface); border-top: 1px solid var(--border); padding: 3rem 5vw; font-family: var(--mono); font-size: 0.72rem; color: var(--dim); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+  .js-reveal .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .animate-on-scroll.visible { opacity: 1; transform: none; }
   body:not(.ready) [data-live] { opacity: .35; }
-  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } .mini { grid-template-columns: 1fr 1fr; } .kpi .value { font-size: 28px; } }
+
+  @media (max-width: 860px) {
+    .chart-grid-2, .two-col { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; } nav { padding: 0 1.2rem; }
+    .hero-meta { gap: 1.5rem; } .mini { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 5vw; } .chart-wrap, .profile { padding: 1.2rem; }
+  }
+  @media print { .animate-on-scroll { opacity: 1 !important; transform: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .js-reveal .animate-on-scroll { opacity: 1; transform: none; transition: none; } * { animation: none !important; } }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <strong>LFB response times</strong>
-    <a href="#now">Now</a>
-    <a href="#trend">Since 2009</a>
-    <a href="#boroughs-section">Boroughs</a>
-    <a href="#findings">Findings</a>
-    <a href="maps/">Maps</a>
-    <a href="#method">Method</a>
+
+<nav>
+  <span class="nav-logo">LFB · Response Analysis</span>
+  <ul class="nav-links">
+    <li><a href="#now">Now</a></li>
+    <li><a href="#trend">Since 2009</a></li>
+    <li><a href="#boroughs-section">Boroughs</a></li>
+    <li><a href="#findings">Insights</a></li>
+    <li><a href="#recommendations">Recommendations</a></li>
+    <li><a href="maps/">Maps</a></li>
+    <li><a href="#method">Method</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">London Fire Brigade · Open data analysis · since 2009</p>
+  <h1 class="hero-title">When Every<br><span>Second</span><br>Counts</h1>
+  <p class="hero-subtitle">An independent analysis of every incident attended by the London Fire Brigade since January 2009, borough by borough. Every figure on this page is recalculated automatically each time the LFB publishes new data.</p>
+  <div class="hero-meta" data-live>
+    <div class="hero-meta-item"><div class="hero-meta-label">Incidents analysed</div><div class="hero-meta-value" id="meta-incidents">…</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">Period</div><div class="hero-meta-value"><span id="first-from">January 2009</span> – <span data-latest>…</span></div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">Boroughs</div><div class="hero-meta-value">33</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">Updated</div><div class="hero-meta-value">automatically, every week</div></div>
   </div>
-</header>
+  <p id="load-error"></p>
+</div>
 
-<main class="wrap">
-  <div class="hero">
-    <div class="eyebrow">London Fire Brigade · open data analysis</div>
-    <h1>Do London's firefighters arrive in time?</h1>
-    <p class="lead">An independent analysis of every incident attended by the London Fire Brigade since 2009, borough by borough. The figures on this page are recalculated automatically each time the LFB publishes new data.</p>
-    <p class="updated">Latest data: <b data-latest data-live>…</b> · Last 12 months: <span data-period data-live>…</span></p>
-    <p id="load-error"></p>
+<section id="now">
+  <p class="section-label">01 · The last 12 months</p>
+  <h2 class="section-title">Against the LFB's own standards</h2>
+  <p class="section-lead">The LFB aims for the first fire engine to arrive within an <b>average</b> of 6 minutes across London, the second within an average of 8 minutes, and the first within 10 minutes on at least 90% of occasions. Period: <span data-period>…</span>.</p>
+  <div class="kpi-grid" data-live>
+    <div class="kpi-card"><div class="kpi-label">First engine · average</div><div class="kpi-value amber" id="kpi-first">…</div>
+      <div class="kpi-target">Standard 6:00 <span id="kpi-first-status" class="status"></span></div><div class="kpi-sub" id="kpi-first-note"></div></div>
+    <div class="kpi-card"><div class="kpi-label">Second engine · average</div><div class="kpi-value" id="kpi-second">…</div>
+      <div class="kpi-target">Standard 8:00 <span id="kpi-second-status" class="status"></span></div><div class="kpi-sub" id="kpi-second-note"></div></div>
+    <div class="kpi-card"><div class="kpi-label">First engine ≤ 10 min</div><div class="kpi-value" id="kpi-10">…</div>
+      <div class="kpi-target">Standard 90% <span id="kpi-10-status" class="status"></span></div><div class="kpi-sub" id="kpi-10-note"></div></div>
+    <div class="kpi-card"><div class="kpi-label">First engine ≤ 6 min</div><div class="kpi-value fire" id="kpi-6">…</div>
+      <div class="kpi-target">Indicator, not a standard</div><div class="kpi-sub" id="kpi-6-note"></div></div>
+    <div class="kpi-card"><div class="kpi-label">Incidents attended</div><div class="kpi-value" id="kpi-incidents">…</div>
+      <div class="kpi-sub" id="kpi-incidents-note"></div></div>
+    <div class="kpi-card"><div class="kpi-label">False alarms</div><div class="kpi-value" id="kpi-fa">…</div>
+      <div class="kpi-sub" id="kpi-fa-note"></div><div class="kpi-sub">LFB's own “notional cost” field</div></div>
   </div>
+</section>
 
-  <section id="now">
-    <h2>The last 12 months against the LFB's standards</h2>
-    <p class="intro">The LFB aims for the first fire engine to arrive within an <b>average</b> of 6 minutes across London, the second within an average of 8 minutes, and the first within 10 minutes on at least 90% of occasions. Times run from the moment an engine is sent to its arrival.</p>
-    <div class="kpis" data-live>
-      <div class="kpi"><div class="label">First engine, average</div><div class="value" id="kpi-first">…</div>
-        <div class="target">Standard: 6:00 <span id="kpi-first-status" class="status"></span></div><div class="note" id="kpi-first-note"></div></div>
-      <div class="kpi"><div class="label">Second engine, average</div><div class="value" id="kpi-second">…</div>
-        <div class="target">Standard: 8:00 <span id="kpi-second-status" class="status"></span></div><div class="note" id="kpi-second-note"></div></div>
-      <div class="kpi"><div class="label">First engine within 10 minutes</div><div class="value" id="kpi-10">…</div>
-        <div class="target">Standard: 90% <span id="kpi-10-status" class="status"></span></div><div class="note" id="kpi-10-note"></div></div>
-      <div class="kpi"><div class="label">First engine within 6 minutes</div><div class="value" id="kpi-6">…</div>
-        <div class="target">Indicator, not a standard</div><div class="note" id="kpi-6-note"></div></div>
-      <div class="kpi"><div class="label">Incidents attended</div><div class="value" id="kpi-incidents">…</div>
-        <div class="note" id="kpi-incidents-note"></div></div>
-      <div class="kpi"><div class="label">False alarms</div><div class="value" id="kpi-fa">…</div>
-        <div class="note" id="kpi-fa-note"></div><div class="note">Cost as recorded by the LFB (“notional cost”).</div></div>
+<hr class="divider">
+
+<section id="trend">
+  <p class="section-label">02 · Since 2009</p>
+  <h2 class="section-title" id="trend-title">Response times since 2009</h2>
+  <p class="section-lead" id="trend-text" data-live></p>
+  <div class="chart-grid-2">
+    <div class="chart-wrap">
+      <div class="chart-title">First engine · yearly average</div>
+      <div class="chart"><canvas id="chart-trend" aria-label="Yearly average time of the first fire engine since 2009"></canvas></div>
+      <p class="chart-note" id="trend-partial"></p>
     </div>
-  </section>
-
-  <section id="trend">
-    <h2 id="trend-title">Response times since 2009</h2>
-    <p class="intro" id="trend-text" data-live></p>
-    <div class="grid2">
-      <div class="panel">
-        <h3>First engine: yearly average</h3>
-        <div class="chart"><canvas id="chart-trend" aria-label="Yearly average time of the first fire engine since 2009"></canvas></div>
-        <p class="small" id="trend-partial"></p>
-      </div>
-      <div class="panel">
-        <h3>Where the time goes</h3>
-        <div class="chart"><canvas id="chart-split" aria-label="Average time to leave the station and to drive to the scene, by year"></canvas></div>
-        <p class="small" id="split-text" data-live></p>
-      </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Where the time goes · seconds</div>
+      <div class="chart"><canvas id="chart-split" aria-label="Average time to leave the station and to drive to the scene, by year"></canvas></div>
+      <p class="chart-note text" id="split-text" data-live></p>
     </div>
-  </section>
+  </div>
+  <p class="pullquote">Driving to the scene takes about three quarters of the first engine's time. Where the engines are, and how fast they get through traffic, matter more than anything that happens inside the station.</p>
+</section>
 
-  <section id="boroughs-section">
-    <h2>Borough by borough</h2>
-    <p class="intro">The 6-minute standard applies to London as a whole, so some boroughs can be above it while London is below. <span id="borough-over6" data-live></span> <span id="inner-outer" data-live></span></p>
+<hr class="divider">
 
-    <div class="panel" id="borough-profile" hidden>
-      <div class="profile-head">
-        <div><h3 id="b-name" style="font-size:24px;margin:0"></h3><span class="muted" id="b-area"></span></div>
-        <label class="small">Choose a borough <select id="borough-select" aria-label="Choose a borough"></select></label>
-      </div>
-      <div class="grid2">
-        <div>
-          <div class="mini">
-            <div><b id="b-first"></b><span>first engine, last 12 months</span></div>
-            <div><b id="b-rank" style="font-size:16px"></b><span>ranking</span></div>
-            <div><b id="b-change"></b><span>vs previous 12 months</span></div>
-            <div><b id="b-10"></b><span>within 10 minutes</span></div>
-            <div><b id="b-incidents"></b><span>incidents</span></div>
-            <div><b id="b-fa"></b><span>false alarms</span></div>
-          </div>
-          <div class="chart" style="height:240px"><canvas id="chart-borough" aria-label="Monthly average time of the first fire engine in the borough, last 3 years"></canvas></div>
-          <p class="small">Monthly average of the first engine over the last 3 years, against London and the 6-minute line.</p>
-        </div>
-        <div>
-          <h3>What happened there</h3>
-          <ul class="facts" id="b-facts"></ul>
-          <h3>Largest incidents reported by the LFB (last 12 months)</h3>
-          <ul class="reports" id="b-reports"></ul>
-          <p class="small">From the <span id="reports-count">…</span> incident reports published on <a href="https://www.london-fire.gov.uk/incidents/">london-fire.gov.uk</a> since <span id="reports-first">2021</span>, collected every week. The LFB writes a report for notable incidents only, so these are examples, not a full list.</p>
-        </div>
-      </div>
+<section id="boroughs-section">
+  <p class="section-label">03 · Borough by borough</p>
+  <h2 class="section-title">Where London is slower, and what happened there</h2>
+  <p class="section-lead">The 6-minute standard applies to London as a whole, so a borough can be above it while London is below. <span id="borough-over6" data-live></span> <span id="inner-outer" data-live></span></p>
+
+  <div class="profile" id="borough-profile" hidden>
+    <div class="profile-head">
+      <div><div class="profile-area" id="b-area"></div><div class="profile-name" id="b-name"></div></div>
+      <label class="pick">Borough <select id="borough-select" aria-label="Choose a borough"></select></label>
     </div>
-
-    <h3 style="margin-top:28px">All boroughs, last 12 months <span class="small">(click a column to sort, a row to open the borough)</span></h3>
-    <div class="table-scroll">
-      <table id="boroughs">
-        <thead><tr>
-          <th data-sort="name">Borough</th>
-          <th class="num" data-sort="first_s" data-dir="desc">First engine</th>
-          <th class="num" data-sort="change">Change</th>
-          <th class="num" data-sort="pct10">≤ 10 min</th>
-          <th class="num" data-sort="per1000">Incidents per 1,000 residents</th>
-          <th class="num" data-sort="false_alarm_pct">False alarms</th>
-          <th class="num" data-sort="reports">LFB reports</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="findings">
-    <h2>What the history shows</h2>
-    <p class="intro">Results of the detailed analyses, each with its code and data in a notebook. They cover 2009 to 2026.</p>
-    <div class="findings">
-      <div class="finding"><div class="big">+95 s</div><h3>Around the 10 stations closed in 2014</h3>
-        <p>Within 1 km of a station closed in January 2014, the first engine took 95 seconds longer on average in 2015-16 than in 2012-13, against 8 seconds around the stations that stayed open.</p>
-        <a class="small" href="https://github.com/Labarth3/lfb-intelligence/blob/main/analysis/03_2014_station_closures.ipynb">Notebook 03</a></div>
-      <div class="finding"><div class="big">×2.2</div><h3>Heat brings fires</h3>
-        <p>About 47 fires a day when the average temperature is 0 to 5 °C, 86 a day at 20 to 25 °C and 104 a day on the 31 days above 25 °C since 2009.</p>
-        <a class="small" href="https://github.com/Labarth3/lfb-intelligence/blob/main/analysis/04_weather_and_traffic.ipynb">Notebook 04</a></div>
-      <div class="finding"><div class="big">×1.9</div><h3>Heavy rain brings flooding calls</h3>
-        <p>36 flooding calls a day on days with more than 10 mm of rain, against 18 on dry days, with almost no effect on response times (+3 s).</p>
-        <a class="small" href="https://github.com/Labarth3/lfb-intelligence/blob/main/analysis/04_weather_and_traffic.ipynb">Notebook 04</a></div>
-      <div class="finding"><div class="big">3-5 pm</div><h3>The slowest hours</h3>
-        <p>On weekdays, engines take longest for calls made between 3 and 5 pm and around 6 am (about 5:40), and are fastest late in the evening (about 5:00).</p>
-        <a class="small" href="https://github.com/Labarth3/lfb-intelligence/blob/main/analysis/02_response_times_over_time.ipynb">Notebook 02</a></div>
-    </div>
-  </section>
-
-  <section id="maps">
-    <h2>Maps</h2>
-    <div class="cards">
-      <a class="card" href="maps/stations.html"><h3>Fire stations</h3><p class="muted">Active stations and the 10 closed in 2014.</p><span>Open →</span></a>
-      <a class="card" href="maps/density.html"><h3>Population density and stations</h3><p class="muted">Residents per km² by borough (2021 census) with the stations.</p><span>Open →</span></a>
-    </div>
-  </section>
-
-  <section id="method">
-    <h2>Method, checks and limits</h2>
-    <div class="grid2">
+    <div class="two-col">
       <div>
-        <p><b>Data.</b> The incident and mobilisation records published by the London Fire Brigade on the <a href="https://data.london.gov.uk/dataset/london-fire-brigade-incident-records">London Datastore</a> (Open Government Licence), every incident since January 2009. Population: 2021 Census (ONS). Weather: Open-Meteo. Incident reports: <a href="https://www.london-fire.gov.uk/incidents/">london-fire.gov.uk</a>.</p>
-        <p><b>Always up to date.</b> A scheduled job checks the London Datastore every week. When the LFB publishes a new month, it downloads the files, runs <a href="https://github.com/Labarth3/lfb-intelligence/blob/main/docs/data-quality.md">13 quality checks</a>, rebuilds the database and publishes the tables this page reads. Nobody edits the figures by hand.</p>
-        <p><b>Measure.</b> “First engine” is the LFB's own field <i>FirstPumpArriving_AttendanceTime</i>, one value per incident. Averages over several months are weighted by the number of incidents.</p>
-        <p><b>Limits.</b> The analysis describes what happened; it cannot on its own prove why. The LFB applies its own exclusions in official reports, so small differences are possible. Incident reports are written by the LFB for notable incidents only.</p>
+        <div class="mini">
+          <div><b id="b-first"></b><span>first engine</span></div>
+          <div><b id="b-rank" style="font-size:1.1rem"></b><span>ranking</span></div>
+          <div><b id="b-change"></b><span>vs previous year</span></div>
+          <div><b id="b-10"></b><span>≤ 10 minutes</span></div>
+          <div><b id="b-incidents"></b><span>incidents</span></div>
+          <div><b id="b-fa"></b><span>false alarms</span></div>
+        </div>
+        <div class="chart" style="height:250px"><canvas id="chart-borough" aria-label="Monthly average time of the first fire engine in the borough, last 3 years"></canvas></div>
+        <p class="chart-note">Monthly average of the first engine over the last 3 years, against London and the 6-minute line. Figures above: last 12 months.</p>
       </div>
       <div>
-        <h3>Checked against the LFB's published figures</h3>
-        <p class="small">Yearly average time of the first engine, as published by the LFB in its <i>Fire Facts: incident response times</i> reports, and as computed here. The two agree to within one second; the LFB applies a few exclusions of its own.</p>
-        <table id="validation"><thead><tr><th>Year</th><th>LFB report</th><th>This analysis</th></tr></thead><tbody></tbody></table>
+        <h3 class="sub-title">What happened there</h3>
+        <ul class="facts" id="b-facts"></ul>
+        <h3 class="sub-title">Largest incidents reported by the LFB · last 12 months</h3>
+        <ul class="reports" id="b-reports"></ul>
+        <p class="small">From the <span id="reports-count">…</span> incident reports published on <a href="https://www.london-fire.gov.uk/incidents/">london-fire.gov.uk</a> since <span id="reports-first">2021</span>, collected every week. The LFB writes a report for notable incidents only, so these are examples, not a full list.</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="about">
-    <h2>About</h2>
-    <p class="intro">This project started as a team project during a Data Analyst course at DataScientest (2026) and was then extended and automated by Rayan Belharat. It is independent and not endorsed by the London Fire Brigade. The code, the data tables and the notebooks are public on <a href="https://github.com/Labarth3/lfb-intelligence">GitHub</a>; corrections are welcome.</p>
-  </section>
-</main>
+  <div class="chart-title">All boroughs · last 12 months · click a column to sort, a row to open the borough</div>
+  <div class="table-scroll">
+    <table id="boroughs">
+      <thead><tr>
+        <th data-sort="name">Borough</th>
+        <th class="num" data-sort="first_s" data-dir="desc">First engine</th>
+        <th class="num" data-sort="change">Change</th>
+        <th class="num" data-sort="pct10">≤ 10 min</th>
+        <th class="num" data-sort="per1000">Incidents / 1,000 residents</th>
+        <th class="num" data-sort="false_alarm_pct">False alarms</th>
+        <th class="num" data-sort="reports">LFB reports</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="findings">
+  <p class="section-label">04 · Insights</p>
+  <h2 class="section-title">What 17 years of data show</h2>
+  <p class="section-lead">Results of the detailed analyses, each with its code and data in a notebook.</p>
+  <div class="insight-row animate-on-scroll">
+    <div class="insight-card"><div class="insight-number">Insight 01 · 2014 closures</div><div class="insight-big">+95 s</div>
+      <div class="insight-title">Around the 10 stations closed in 2014</div>
+      <p class="insight-body">Within 1 km of a station closed in January 2014, the first engine took 95 seconds longer on average in 2015-16 than in 2012-13, against 8 seconds around the stations that stayed open. Near Downham, almost 3 minutes.</p>
+      <a class="card-link" href="https://github.com/Labarth3/lfb-intelligence/blob/main/analysis/03_2014_station_closures.ipynb">Notebook 03 →</a></div>
+    <div class="insight-card"><div class="insight-number">Insight 02 · Heat</div><div class="insight-big">×2.2</div>
+      <div class="insight-title">Hot days bring fires</div>
+      <p class="insight-body">About 47 fires a day when the average temperature is 0 to 5 °C, 86 a day at 20 to 25 °C and 104 a day on the 31 days above 25 °C since 2009.</p>
+      <a class="card-link" href="https://github.com/Labarth3/lfb-intelligence/blob/main/analysis/04_weather_and_traffic.ipynb">Notebook 04 →</a></div>
+    <div class="insight-card"><div class="insight-number">Insight 03 · Rain</div><div class="insight-big">×1.9</div>
+      <div class="insight-title">Heavy rain brings flooding calls</div>
+      <p class="insight-body">36 flooding calls a day when more than 10 mm of rain falls, against 18 on dry days, with almost no effect on response times (+3 s).</p>
+      <a class="card-link" href="https://github.com/Labarth3/lfb-intelligence/blob/main/analysis/04_weather_and_traffic.ipynb">Notebook 04 →</a></div>
+    <div class="insight-card"><div class="insight-number">Insight 04 · Time of day</div><div class="insight-big">3-5 pm</div>
+      <div class="insight-title">The slowest hours</div>
+      <p class="insight-body">On weekdays, engines take longest for calls made between 3 and 5 pm and around 6 am (about 5:40), and are fastest late in the evening (about 5:00).</p>
+      <a class="card-link" href="https://github.com/Labarth3/lfb-intelligence/blob/main/analysis/02_response_times_over_time.ipynb">Notebook 02 →</a></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="recommendations">
+  <p class="section-label">05 · Recommendations</p>
+  <h2 class="section-title">Where to act first</h2>
+  <p class="section-lead">Six recommendations that follow from the data, each with the evidence behind it. They show where action would matter most. They come without cost estimates, because the open data does not contain what is needed to cost them reliably.</p>
+  <div class="rec-grid animate-on-scroll">
+    <div class="rec-card"><div class="rec-number">1</div>
+      <div class="rec-title">Strengthen cover in the slowest Outer London boroughs</div>
+      <p class="rec-body">Review where engines wait in the boroughs whose own average is above 6 minutes, for example by moving an available engine closer when the local stations are busy.</p>
+      <p class="rec-evidence" id="rec-outer" data-live>Driving is about three quarters of the first engine's time, and the slowest boroughs are all in Outer London.</p>
+      <span class="tag">Location</span><span class="tag">Outer London</span></div>
+    <div class="rec-card"><div class="rec-number">2</div>
+      <div class="rec-title">Prepare for hot, dry spells in the green-belt boroughs</div>
+      <p class="rec-body">Use heat and drought forecasts to pre-position engines and crews in the boroughs with large open land before grass-fire peaks.</p>
+      <p class="rec-evidence">Fires per day are 2.2 times higher on days above 25 °C than at 0-5 °C. Havering's slowest month of the last year, July 2026 (7:28 on average), is the month the LFB reported several large grass fires in Rainham.</p>
+      <span class="tag">Weather</span><span class="tag">Summer</span></div>
+    <div class="rec-card"><div class="rec-number">3</div>
+      <div class="rec-title">Target the sources of false alarms</div>
+      <p class="rec-body">Work with the owners of the buildings that call most often, starting with the boroughs where false alarms are the largest share of calls.</p>
+      <p class="rec-evidence" id="rec-fa" data-live>False alarms are close to half of all incidents.</p>
+      <span class="tag">Demand</span><span class="tag">Prevention</span></div>
+    <div class="rec-card"><div class="rec-number">4</div>
+      <div class="rec-title">Test traffic-aware routing for the afternoon peak</div>
+      <p class="rec-body">Compare the routes taken at 3-5 pm on weekdays with live traffic, and test routing or pre-alerting on the slowest corridors.</p>
+      <p class="rec-evidence">Weekday calls between 3 and 5 pm get the slowest first engine (about 5:40, against 5:00 late in the evening), and the slowdown since 2020 is almost entirely driving time (+26 s, against +2 s to leave the station).</p>
+      <span class="tag">Traffic</span><span class="tag">Routing</span></div>
+    <div class="rec-card"><div class="rec-number">5</div>
+      <div class="rec-title">Check cover around the former 2014 stations</div>
+      <p class="rec-body">When planning the estate, look first at the areas around the closed stations where response times rose the most: Downham, Silvertown and Bow.</p>
+      <p class="rec-evidence">Within 1 km of the closed stations, +95 s on average after the closures (almost 3 minutes near Downham, +124 s near Silvertown, +110 s near Bow), against +8 s around the stations that stayed open.</p>
+      <span class="tag">Estate</span><span class="tag">Planning</span></div>
+    <div class="rec-card"><div class="rec-number">6</div>
+      <div class="rec-title">Watch every borough, every month</div>
+      <p class="rec-body">Set an automatic alert when a borough's 12-month average crosses 6 minutes or worsens several months in a row. This page already recalculates it each time the LFB publishes data.</p>
+      <p class="rec-evidence" id="rec-trend" data-live>London's average has been rising since 2020.</p>
+      <span class="tag">Monitoring</span><span class="tag">Automated</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="maps">
+  <p class="section-label">06 · Maps</p>
+  <h2 class="section-title">Stations and population</h2>
+  <div class="maps">
+    <a class="map-card" href="maps/stations.html"><div class="insight-title">Fire stations</div><p class="insight-body">The active stations and the 10 closed in 2014.</p><span class="card-link">Open the map →</span></a>
+    <a class="map-card" href="maps/density.html"><div class="insight-title">Population density and stations</div><p class="insight-body">Residents per km² by borough (2021 census), with the stations on top.</p><span class="card-link">Open the map →</span></a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="method">
+  <p class="section-label">07 · Method</p>
+  <h2 class="section-title">How the figures are made, and checked</h2>
+  <div class="two-col">
+    <div>
+      <p><b>Data.</b> The incident and mobilisation records published by the London Fire Brigade on the <a href="https://data.london.gov.uk/dataset/london-fire-brigade-incident-records">London Datastore</a> (Open Government Licence), every incident since January 2009. Population: 2021 Census (ONS). Weather: Open-Meteo. Incident reports: <a href="https://www.london-fire.gov.uk/incidents/">london-fire.gov.uk</a>.</p>
+      <p><b>Always up to date.</b> A scheduled job checks the London Datastore every week. When the LFB publishes a new month, it downloads the files, runs <a href="https://github.com/Labarth3/lfb-intelligence/blob/main/docs/data-quality.md">13 quality checks</a>, rebuilds the database and publishes the tables this page reads. Nobody edits the figures by hand.</p>
+      <p><b>Measure.</b> “First engine” is the LFB's own field <i>FirstPumpArriving_AttendanceTime</i>, one value per incident. Averages over several months are weighted by the number of incidents.</p>
+      <p><b>Limits.</b> The analysis describes what happened; on its own it cannot prove why. Incident reports are written by the LFB for notable incidents only.</p>
+    </div>
+    <div>
+      <div class="callout blue"><span class="callout-label">Checked against the LFB's published figures</span>
+        <p>Yearly average time of the first engine, as published in the LFB's <i>Fire Facts: incident response times</i> reports and as computed here. They agree to within one second; the LFB applies a few exclusions of its own.</p></div>
+      <div class="table-scroll" style="max-height:none">
+        <table id="validation"><thead><tr><th>Year</th><th class="num">LFB report</th><th class="num">This analysis</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="about">
+  <p class="section-label">08 · About</p>
+  <p class="section-lead" style="margin-bottom:0">This project started as a team project during a Data Analyst course at DataScientest (2026) and was then extended and automated by Rayan Belharat. It is independent and not endorsed by the London Fire Brigade. The code, the data tables and the notebooks are public on <a href="https://github.com/Labarth3/lfb-intelligence">GitHub</a>; corrections are welcome.</p>
+</section>
 
 <footer>
-  <div class="wrap">Contains public sector information from the London Fire Brigade licensed under the Open Government Licence. Census data © Crown copyright (ONS). Weather data: Open-Meteo (CC BY 4.0). Charts: Chart.js (MIT).</div>
+  <div class="footer-inner">
+    <span>Contains public sector information from the London Fire Brigade licensed under the Open Government Licence.</span>
+    <span>Census © Crown copyright (ONS) · Weather: Open-Meteo (CC BY 4.0) · Charts: Chart.js</span>
+  </div>
 </footer>
 
 <script src="vendor/chart.umd.js"></script>
