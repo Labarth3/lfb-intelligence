@@ -162,9 +162,13 @@ function setText(id, text) { const n = document.getElementById(id); if (n) n.tex
 const fmt = new Intl.NumberFormat("en-GB");
 const pct = (v, d = 1) => (v == null ? "–" : `${v.toFixed(d)}%`);
 
-const COLORS = { accent: "#b3261e", ink: "#1c1b19", muted: "#8a8378", grid: "#ece6db", blue: "#2f5d8a", sand: "#d9c9a8" };
+const COLORS = { accent: "#e85d04", ink: "#edf2f7", muted: "#8ea2b8", grid: "rgba(30,45,69,0.9)", blue: "#3b82f6", sand: "#5a7189", amber: "#f48c06" };
 
 function lineChart(canvas, labels, datasets, opts = {}) {
+  // eslint-disable-next-line no-undef
+  Chart.defaults.font.family = "'IBM Plex Mono', ui-monospace, monospace";
+  // eslint-disable-next-line no-undef
+  Chart.defaults.font.size = 11;
   // eslint-disable-next-line no-undef
   return new Chart(canvas, {
     type: opts.type || "line",
@@ -196,6 +200,7 @@ function renderHeadline(london) {
   document.querySelectorAll("[data-latest]").forEach(n => { n.textContent = monthName(latest); });
   document.querySelectorAll("[data-period]").forEach(n => { n.textContent = period; });
   setText("first-from", monthName(months[0]));
+  setText("meta-incidents", fmt.format(sum(london, "incidents")));
 
   setText("kpi-first", mmss(now.first_s));
   setText("kpi-first-note", `${signedSeconds(now.first_s - before.first_s)} on the previous 12 months`);
@@ -256,6 +261,10 @@ function renderTrend(london, latest) {
       `The first engine took ${mmss(y2020.first_s)} on average in 2020, ${mmss(lastFull.first_s)} in ${lastFull.year}` +
       (partial ? ` and ${mmss(current.first_s)} so far in ${current.year}` : "") +
       `. The slowest year in the data is ${slowest.year}${partial && slowest.year === current.year ? " (so far)" : ""}.`);
+    setText("rec-trend", rising
+      ? `London's average has risen every year since 2020: ${mmss(y2020.first_s)} in 2020, ${mmss(lastFull.first_s)} in ${lastFull.year}` +
+        (partial ? `, ${mmss(current.first_s)} so far in ${current.year}.` : ".")
+      : `London's average was ${mmss(y2020.first_s)} in 2020 and ${mmss(lastFull.first_s)} in ${lastFull.year}.`);
     setText("split-text",
       `Between 2020 and ${lastFull.year}, driving time grew by ${Math.round(lastFull.travel_s - y2020.travel_s)} seconds ` +
       `and the time to leave the station by ${Math.round(lastFull.turnout_s - y2020.turnout_s)} seconds. ` +
@@ -305,6 +314,15 @@ function renderBoroughs(boroughRows, reports, latest) {
     : `${over6.length} of the 33 boroughs have their own average above 6 minutes over the last 12 months: ` +
       `${over6.map(r => `${r.name} (${mmss(r.first_s)})`).join(", ")}.` +
       (over6.every(r => !INNER_LONDON.has(r.name)) ? " All of them are in Outer London." : ""));
+  if (over6.length) {
+    setText("rec-outer", `Driving is about three quarters of the first engine's time. Over the last 12 months, ${over6.length} boroughs have an average above 6 minutes, all ` +
+      `${over6.every(r => !INNER_LONDON.has(r.name)) ? "in Outer London" : "listed above"}: the slowest are ` +
+      `${[...over6].reverse().slice(0, 3).map(r => `${r.name} (${mmss(r.first_s)})`).join(", ")}.`);
+  }
+  const faTop = [...ranked].sort((a, b) => b.false_alarm_pct - a.false_alarm_pct).slice(0, 3);
+  const faAll = boroughSummary(boroughRows.filter(r => r.year_month > from12));
+  setText("rec-fa", `False alarms were ${pct(faAll.false_alarm_pct)} of all incidents over the last 12 months. ` +
+    `The highest shares are in ${faTop.map(r => `${r.name} (${pct(r.false_alarm_pct, 0)})`).join(", ")}.`);
   const inner = boroughSummary(boroughRows.filter(r => r.year_month > from12 && INNER_LONDON.has(r.borough_name)));
   const outer = boroughSummary(boroughRows.filter(r => r.year_month > from12 && !INNER_LONDON.has(r.borough_name)));
   setText("inner-outer", `Inner London ${mmss(inner.first_s)}, Outer London ${mmss(outer.first_s)}: a gap of ${Math.round(outer.first_s - inner.first_s)} seconds.`);
@@ -424,7 +442,18 @@ function renderReportsSummary(reports) {
   setText("reports-first", firstYear < 2021 ? "2021" : String(firstYear));
 }
 
+function revealOnScroll() {
+  const items = document.querySelectorAll(".animate-on-scroll");
+  if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js-reveal");
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  items.forEach(n => io.observe(n));
+}
+
 async function main() {
+  revealOnScroll();
   try {
     const [london, boroughs, reports] = await Promise.all([
       loadTable("monthly_london"), loadTable("monthly_borough"),
