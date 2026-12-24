@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T13:00:31.017255",
-  "generated_at_display": "24 Dec 2026, 13:00 UTC",
+  "generated_at": "2026-12-24T15:57:08.724832",
+  "generated_at_display": "24 Dec 2026, 15:57 UTC",
   "kpis": {
     "period_start": "2026-09-30",
     "period_end": "2026-10-30",
@@ -15,7 +15,7 @@
     "avg_turnout_seconds": 75.5,
     "total_mobilisations": 18866,
     "total_incidents": 11778,
-    "computed_at": "2026-12-24T13:00:28.745159",
+    "computed_at": "2026-12-24T15:57:06.950892",
     "data_freshness": "live",
     "worst_boroughs": {
       "Hillingdon": 6.62,
@@ -103,7 +103,7 @@
     "fire_risk_index": "LOW",
     "traffic_delay_risk": "LOW",
     "source": "seasonal_estimate",
-    "timestamp": "2026-12-24T13:00:28.794413",
+    "timestamp": "2026-12-24T15:57:06.995973",
     "note": "Live weather unavailable \u2014 using monthly average estimate"
   },
   "traffic": {
@@ -125,7 +125,7 @@
       "Good",
       "Good",
       "Good",
-      "Good",
+      "Serious",
       "Good",
       "Good",
       "Good",
@@ -133,11 +133,11 @@
       "Good",
       "Good"
     ],
-    "roads_with_disruption": 3,
+    "roads_with_disruption": 4,
     "congestion_level": "LOW",
     "estimated_travel_impact_seconds": 5,
     "source": "tfl_live",
-    "computed_at": "2026-12-24T13:00:29.106567"
+    "computed_at": "2026-12-24T15:57:07.227433"
   },
   "demographics": {
     "source": "ons_census_2021_nomis",
