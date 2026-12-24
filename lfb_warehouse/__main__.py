@@ -7,6 +7,7 @@ Command line for the warehouse.
     python -m lfb_warehouse build      # 3. rebuild the DuckDB star schema
     python -m lfb_warehouse check      # 4. data quality checks + docs/data-quality.md
     python -m lfb_warehouse gold       # 5. export data/gold/*.csv
+    python -m lfb_warehouse reports    # incident reports published on the LFB website
     python -m lfb_warehouse snapshot   # live traffic + weather reading (every 30 min job)
     python -m lfb_warehouse pull       # download the latest silver files from GitHub
     python -m lfb_warehouse sql "SELECT ..."   # query the warehouse
@@ -42,9 +43,11 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m lfb_warehouse",
                                      description="LFB data warehouse (ingest, build, check).")
     parser.add_argument("command", choices=["run", "ingest", "weather", "build", "check",
-                                            "gold", "snapshot", "pull", "sql"])
+                                            "gold", "reports", "snapshot", "pull", "sql"])
     parser.add_argument("query", nargs="?", help="SQL query for the `sql` command")
     parser.add_argument("--force", action="store_true", help="reprocess every file")
+    parser.add_argument("--full", action="store_true",
+                        help="reports: read the whole archive again")
     parser.add_argument("--keep-raw", action="store_true", help="keep downloaded raw files")
     args = parser.parse_args(argv)
 
@@ -55,6 +58,10 @@ def main(argv=None) -> int:
     if args.command == "snapshot":
         from .snapshot import take_snapshot
         take_snapshot()
+        return 0
+    if args.command == "reports":
+        from .reports import update_reports
+        update_reports(full=args.full)
         return 0
     if args.command == "pull":
         _pull()

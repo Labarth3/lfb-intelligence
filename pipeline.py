@@ -904,12 +904,12 @@ class NotionPublisher:
 
 | Metric | Current Value | vs. Baseline | Status |
 |--------|---------------|--------------|--------|
-| Avg Response Time | **{kpis.get('avg_attendance_minutes', 'N/A')} min** | {'+' if base_time > 5.90 else ''}{round(base_time - 5.90, 2)} min | {'🔴' if base_time > 6.2 else '🟡' if base_time > 5.9 else '🟢'} |
+| Avg Response Time (first engine) | **{kpis.get('avg_attendance_minutes', 'N/A')} min** | LFB standard: 6.00 min average ({'+' if base_time > 6.0 else ''}{round(base_time - 6.0, 2)} min) | {'🔴' if base_time > 6.0 else '🟡' if base_time > 5.75 else '🟢'} |
 | Traffic-Adjusted ETA | **{adjusted_time} min** | +{round(traffic_impact/60, 2)} min (traffic) | {'🔴' if adjusted_time > 6.5 else '🟡' if adjusted_time > 6.0 else '🟢'} |
-| SLA Compliance (6-min) | **{kpis.get('within_6min_pct', 'N/A')}%** | vs 63% national avg | {'🔴' if kpis.get('within_6min_pct', 60) < 58 else '🟡' if kpis.get('within_6min_pct', 60) < 62 else '🟢'} |
+| Arrivals within 6 min | **{kpis.get('within_6min_pct', 'N/A')}%** | indicator only (the LFB standard is an average) | ℹ️ |
 | Total Mobilisations | {kpis.get('total_mobilisations', 'N/A'):,} | — | ℹ️ |
-| Avg Travel Time | {round(kpis.get('avg_travel_seconds', 275) / 60, 2) if kpis.get('avg_travel_seconds') else 'N/A'} min | 78% of response | ℹ️ |
-| Avg Turnout Time | {round(kpis.get('avg_turnout_seconds', 77) / 60, 2) if kpis.get('avg_turnout_seconds') else 'N/A'} min | 22% of response | ℹ️ |
+| Avg Travel Time | {round(kpis.get('avg_travel_seconds', 275) / 60, 2) if kpis.get('avg_travel_seconds') else 'N/A'} min | driving to the scene | ℹ️ |
+| Avg Turnout Time | {round(kpis.get('avg_turnout_seconds', 77) / 60, 2) if kpis.get('avg_turnout_seconds') else 'N/A'} min | leaving the station | ℹ️ |
 
 ---
 
@@ -951,7 +951,7 @@ class NotionPublisher:
 ## 📈 Incident Type Breakdown
 
 """
-        for inc_type, pct in kpis.get("incident_type_pct", {"False Alarm": 51.9, "Special Service": 29.2, "Fire": 18.9}).items():
+        for inc_type, pct in kpis.get("incident_type_pct", {}).items():
             bar = "█" * int(pct / 5)
             content += f"- **{inc_type}**: {pct}% {bar}\n"
         

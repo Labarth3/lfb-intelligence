@@ -1,48 +1,52 @@
 # Do London's firefighters arrive in time?
 
-![Project banner](docs/img/banner.png)
+![Average time for the first fire engine to arrive in London, every year since 2009](docs/img/banner.png)
 
-**In short:** I analysed 15 years of London Fire Brigade (LFB) call-outs to understand why fire engines sometimes take more than 6 minutes to arrive, and what could be done about it. I then automated the follow-up: a program fetches the latest public data several times a day and recalculates the indicators, and a small **data warehouse** reloads the full history since 2009 every month, checks its quality and records live traffic and weather every 30 minutes.
+**In short:** an independent analysis of every incident attended by the London Fire Brigade (LFB) since January 2009, borough by borough. A scheduled job downloads each new month of LFB open data, checks it and recalculates everything, so the report is always up to date with no manual work.
 
 | I want to… | Go to |
 | --- | --- |
-| Read the findings, no technical background needed | [Interactive report](https://labarth3.github.io/lfb-intelligence/) |
-| See the costed recommendations in detail | [Extended report](https://labarth3.github.io/lfb-intelligence/enhanced-report.html) |
-| See the fire stations on a map | [Fire station map](https://labarth3.github.io/lfb-intelligence/maps/stations.html) · [Population density and stations map](https://labarth3.github.io/lfb-intelligence/maps/density.html) |
-| See how the data is collected and stored | [The data warehouse](#the-data-warehouse) below |
-| Check the quality of the latest data | [Data quality report](docs/data-quality.md) |
-| Use the ready-made tables | [`data/gold/`](data/gold) (CSV, updated automatically) |
+| See the latest figures, borough by borough | [Live report](https://labarth3.github.io/lfb-intelligence/) |
+| See the detailed analyses (code, charts, conclusions) | [Notebooks](analysis/) |
+| See the fire stations on a map | [Maps](https://labarth3.github.io/lfb-intelligence/maps/) |
+| Check the data quality | [Quality report](docs/data-quality.md) |
 | Understand the code | [Technical section](#technical-section) below |
 
 ---
 
 ## Background
 
-The London Fire Brigade is one of the largest fire and rescue services in the world: around a hundred fire stations serving almost 9 million people. Its target is for **the first fire engine to arrive within 6 minutes** of the emergency call.
+The London Fire Brigade is one of the largest fire and rescue services in the world, with 102 fire stations and a river station serving almost 9 million people. Its attendance standards are for **the first fire engine to arrive within an average of 6 minutes** across London, the second within an average of 8 minutes, and the first within 10 minutes on at least 90% of occasions.
 
-The LFB publishes the details of every call-out since 2009 as open data. This project uses that data: **2.67 million fire engine dispatches**, each with the time of the call, the area, the station the engine came from and how long it took.
+The LFB publishes the details of every incident and every fire engine sent since 2009 as open data. This project uses all of it: **2.06 million incidents and 2.9 million fire engines sent** from January 2009 to October 2026, each with the time of the call, the place, the station the engine came from and how long it took.
 
-The project started during my **Data Analyst training at DataScientest** (February 2026, team of 4). I then extended it on my own with the automated part.
+The project started as a team project during my **Data Analyst training at DataScientest** (February 2026, team of 4). I then rebuilt and extended it on my own: the data warehouse, the automation, the analyses and the live report.
 
 ## What I found
 
-| What is measured | Result |
-| --- | --- |
-| Average time to arrive at the scene | **5 min 54 s** |
-| Call-outs meeting the 6-minute target | **60%** (4 in 10 arrive late) |
-| Share of calls that are false alarms | **52%**, costing around £39 million a year |
-| Gap between central London and the outskirts | **48 seconds** slower on the outskirts |
+The averages computed here match the figures the LFB publishes in its *Fire Facts* reports to within one second, year after year (5 min 17 s in 2022, 5 min 01 s in 2020, 5 min 33 s in 2015…), which confirms that the data is read correctly.
 
-**Four main lessons:**
+| In 2025 | Result | LFB standard |
+| --- | --- | --- |
+| First engine, London average | **5 min 29 s** | 6 min average: met |
+| Second engine, London average | **6 min 52 s** | 8 min average: met |
+| First engine within 10 minutes | **95.8%** | 90%: met |
+| First engine within 6 minutes | **66.8%** | (indicator only) |
+| Boroughs whose own average is above 6 minutes | **7 of 33**, all in Outer London | |
+| Gap between Inner and Outer London | **43 seconds** (5 min 06 s against 5 min 50 s) | |
+| False alarms | **44.8%** of incidents, notional cost £29.8 million (LFB figure) | |
 
-1. **Most of the delay is on the road.** Driving accounts for about 78% of the total time. What matters most is the distance between the station and the incident, not how fast crews leave the station.
-2. **False alarms tie up a lot of resources.** More than one call in two. They are more common in deprived areas, probably because alarm systems there are older.
-3. **The outskirts are at a structural disadvantage.** Stations are further apart, and no internal reorganisation can make up for that distance.
-4. **Traffic matters.** At rush hour, response times grow by 25 to 45 seconds.
+The [live report](https://labarth3.github.io/lfb-intelligence/) shows the same figures for the latest 12 months, updated automatically.
 
-**A surprising finding:** in 2014, London closed 10 fire stations to save money. Yet these were among the fastest stations (5.2 minutes on average, against 5.9 for those that stayed open).
+**Main lessons:**
 
-Based on these findings, I propose **six costed actions** (mobile units on the outskirts, a second check before responding to automatic alarms, traffic-aware routing…) that could raise the share of call-outs on target from **60% to 72%** by 2030. Everything is detailed in the [extended report](https://labarth3.github.io/lfb-intelligence/enhanced-report.html).
+1. **The standard is met, but London is getting slower.** The first engine took 5 min 01 s on average in 2020, 5 min 29 s in 2025 and 5 min 38 s from January to October 2026, the slowest year since the data starts. Demand grew by 40% over the same period (98,600 incidents in 2020, 138,000 in 2025).
+2. **The extra time is spent on the road.** Driving is about three quarters of the first engine's time. Between 2020 and 2025, driving time grew by 26 seconds, the time to leave the station by 2 seconds.
+3. **The outskirts are structurally slower.** All the boroughs above 6 minutes are in Outer London, where stations are further apart.
+4. **The 2014 closures left a mark where they happened.** Within 1 km of the 10 stations closed in January 2014, the first engine took 95 seconds longer in 2015-16 than in 2012-13, against 8 seconds around the stations that stayed open ([notebook 03](analysis/03_2014_station_closures.ipynb)).
+5. **Weather drives demand more than delays.** Days above 25 °C bring about twice as many fires as cold days, and heavy rain about twice as many flooding calls, while response times barely change, except on the snowiest days ([notebook 04](analysis/04_weather_and_traffic.ipynb)).
+
+**Borough by borough, with what happened there.** For each borough, the report shows its average, its trend, its slowest month, and the incident reports that the LFB published on its website for that borough (for example the large grass fires in Havering in July and August 2026). These reports are collected every week.
 
 ## How the automated monitoring works
 
@@ -69,7 +73,7 @@ Three interactive maps come with the analysis ([all maps](https://labarth3.githu
 
 | Map | What it shows |
 | --- | --- |
-| [Fire stations](https://labarth3.github.io/lfb-intelligence/maps/stations.html) | The 113 London Fire Brigade stations: 103 active (blue) and the 10 closed in 2014 (red). Click a dot for the name and address. |
+| [Fire stations](https://labarth3.github.io/lfb-intelligence/maps/stations.html) | The 102 active London Fire Brigade stations and the Lambeth river station (blue), and the 10 stations closed in 2014 (red). Click a dot for the name and address. |
 | [Population density and stations](https://labarth3.github.io/lfb-intelligence/maps/density.html) | Residents per km² in each of the 33 boroughs (2021 census, with 1999 to compare), with the stations on top. Hover over a borough for its population, density and number of stations. The panel at the top right switches views. |
 | [Density in 1999](https://labarth3.github.io/lfb-intelligence/maps/density-1999.html) | The first version of the density map, 1999 figures only. |
 
@@ -140,8 +144,9 @@ erDiagram
 
 | File | Content |
 | --- | --- |
-| `monthly_london.csv` | incidents by type, response times (mean, median, 90th percentile), share within 6 min, turnout and travel times |
-| `monthly_borough.csv` | the same per borough, plus incidents per 1,000 residents |
+| `monthly_london.csv` | incidents by type, first and second engine times (mean, median, 90th percentile), share within 6 and 10 minutes, turnout and travel times, notional cost of false alarms, and the counts needed to combine months exactly |
+| `monthly_borough.csv` | the same per borough, plus fires, false alarms and incidents per 1,000 residents |
+| `incident_reports.csv` | the incident reports published on [london-fire.gov.uk/incidents](https://www.london-fire.gov.uk/incidents/) since 2021: date, borough, type, title, summary, number of fire engines and firefighters, link (collected every week) |
 | `station_monthly.csv` | per station: engines sent, first to arrive, sent outside their area, times |
 | `daily_london_weather.csv` | incidents and response times per day, with the weather of the day |
 | `incidents_by_hour_and_weekday.csv` | when calls happen and how fast engines arrive |
@@ -201,6 +206,7 @@ Or rebuild everything from the LFB files: `python -m lfb_warehouse run` (about 3
 │   ├── sql/warehouse.sql       3. star schema (DuckDB)
 │   ├── sql/gold.sql            5. gold tables
 │   ├── quality.py              4. quality checks and report
+│   ├── reports.py              incident reports published on the LFB website
 │   └── snapshot.py             live traffic and weather reading
 ├── maps/
 │   └── build_density_map.py    rebuilds the density map (folium)
@@ -213,7 +219,8 @@ Or rebuild everything from the LFB files: `python -m lfb_warehouse run` (about 3
 ├── notebooks/
 │   └── 01_merge_incidents_mobilisations.ipynb   Joining the two sources (Google Colab)
 ├── analysis/                   analyses on the warehouse (time trends, 2014 closures, weather)
-├── docs/                       The website: interactive reports, maps (docs/maps/), quality report
+│   └── exercises/              the same notebooks without the answers
+├── docs/                       The website: live report (index.html + app.js), maps (docs/maps/), quality report
 └── .github/workflows/
     ├── lfb_pipeline.yml        live indicators, every 6 hours
     ├── warehouse.yml           warehouse update, every Monday
@@ -242,7 +249,7 @@ Results are written to `output/dashboard_data.json`, the history to `data/lfb_li
 ### How the indicators are computed
 
 - **LFB data**: the program reads the [London Datastore](https://data.london.gov.uk/dataset/london-fire-brigade-mobilisation-records) catalogue, picks the most recent file (CSV or Excel), downloads it only if it has changed, then works on the last 30 days published.
-- **6-minute target**: measured on the first engine to arrive (`PumpOrder = 1`), as in the LFB's official performance reports.
+- **6-minute standard**: the LFB's standard is an *average* of 6 minutes for the first engine across London; the share of engines arriving within 6 minutes is shown as an extra indicator. Measured on the first engine to arrive (`PumpOrder = 1`).
 - **Indicators**: mean, median and 90th percentile response time, share within 6 minutes, travel and turnout times, slowest boroughs, monthly trend, breakdown by incident type.
 - **Population**: ONS Census 2021 (tables TS001 and TS006) via the [Nomis](https://www.nomisweb.co.uk/sources/census_2021_ts) API.
 - **Fallback values**: seasonal averages for weather, time of day for traffic, a copy of the official census figures.
@@ -261,7 +268,8 @@ All of them are optional. Add them under **Settings → Secrets and variables �
 ### Sources
 
 - London Fire Brigade: [incident records](https://data.london.gov.uk/dataset/london-fire-brigade-incident-records) and [mobilisation records](https://data.london.gov.uk/dataset/london-fire-brigade-mobilisation-records), London Datastore, Open Government Licence
-- Met Office DataHub (weather), TfL Unified API (traffic), ONS Census 2021 (population), English Indices of Deprivation 2019, HMICFRS 2024 inspection report
+- London Fire Brigade: [incident reports](https://www.london-fire.gov.uk/incidents/) and *Fire Facts: incident response times* reports (used to check the figures)
+- Met Office DataHub (weather), TfL Unified API (traffic), ONS Census 2021 (population)
 - Historical and current weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
 - Maps: borough boundaries and 1999 density from the London Datastore (*Land Area and Population Density, Ward and Borough*); background © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 
