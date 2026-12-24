@@ -175,8 +175,8 @@ class NotionDashboard:
         traffic_level  = traffic.get("congestion_level", "N/A")
         travel_impact  = traffic.get("estimated_travel_impact_seconds", 0)
         
-        sla_status     = "red" if sla_pct < 57 else "yellow" if sla_pct < 63 else "green"
-        resp_status    = "red" if avg_min > 6.2 else "yellow" if avg_min > 5.9 else "green"
+        sla_status     = "gray"   # indicator only: the LFB standard is an average, not a share
+        resp_status    = "red" if avg_min > 6.0 else "yellow" if avg_min > 5.75 else "green"
         risk_status    = "red" if fire_risk == "HIGH" else "yellow" if fire_risk == "MEDIUM" else "green"
         traffic_status = "red" if traffic_level == "HIGH" else "yellow" if traffic_level == "MEDIUM" else "green"
         
@@ -204,12 +204,12 @@ class NotionDashboard:
         # ── KPI Grid ──
         blocks.append(heading2("📊 Live Performance KPIs"))
         blocks += [
-            kpi_callout("Average Response Time",         f"{avg_min} min", "Baseline: 5.90 min",   resp_status),
+            kpi_callout("Average Response Time (first engine)", f"{avg_min} min", "LFB standard: 6.00 min on average", resp_status),
             kpi_callout("Traffic-Adjusted ETA",          f"{adj_min} min", f"+{round(travel_impact/60,2)} min from traffic",   traffic_status),
-            kpi_callout("SLA Compliance (6-min target)", f"{sla_pct}%",   f"National avg: 63%",    sla_status),
+            kpi_callout("Arrivals within 6 minutes", f"{sla_pct}%", "Indicator only", sla_status),
             kpi_callout("Total Mobilisations (sample)",  f"{kpis.get('total_mobilisations', 'N/A'):,}", "Latest data pull", "gray"),
-            kpi_callout("Avg. Travel Time",              f"{round(kpis.get('avg_travel_seconds',275)/60,2) if kpis.get('avg_travel_seconds') else 'N/A'} min", "78% of total response", "gray"),
-            kpi_callout("Avg. Turnout Time",             f"{round(kpis.get('avg_turnout_seconds',77)/60,2) if kpis.get('avg_turnout_seconds') else 'N/A'} min", "22% of total response", "gray"),
+            kpi_callout("Avg. Travel Time",              f"{round(kpis.get('avg_travel_seconds',275)/60,2) if kpis.get('avg_travel_seconds') else 'N/A'} min", "Driving to the scene", "gray"),
+            kpi_callout("Avg. Turnout Time",             f"{round(kpis.get('avg_turnout_seconds',77)/60,2) if kpis.get('avg_turnout_seconds') else 'N/A'} min", "Leaving the station", "gray"),
         ]
         
         blocks.append(divider())
@@ -251,7 +251,7 @@ class NotionDashboard:
         
         # ── Incident Types ──
         blocks.append(heading2("📋 Incident Type Breakdown"))
-        for inc_type, pct in kpis.get("incident_type_pct", {"False Alarm": 51.9, "Special Service": 29.2, "Fire": 18.9}).items():
+        for inc_type, pct in kpis.get("incident_type_pct", {}).items():
             bar = "█" * int(pct / 5) + "░" * (20 - int(pct / 5))
             blocks.append(bullet_item(f"{pct}%  {bar}", inc_type))
         

@@ -3,7 +3,7 @@ name: Tests
 on:
   push:
     branches: [ main ]
-    paths: [ 'lfb_warehouse/**', 'tests/**', 'requirements*.txt', '.github/workflows/tests.yml' ]
+    paths: [ 'lfb_warehouse/**', 'tests/**', 'docs/app.js', 'requirements*.txt', '.github/workflows/tests.yml' ]
   pull_request:
 
 permissions:
@@ -21,3 +21,5 @@ jobs:
           cache: 'pip'
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q tests
+      - name: Test the live report calculations (docs/app.js)
+        run: node --test tests/site.test.mjs

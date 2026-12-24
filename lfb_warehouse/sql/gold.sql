@@ -1,8 +1,11 @@
 -- ============================================================================
 -- Gold tables: small, ready-to-analyse summaries exported to data/gold/*.csv.
 -- Each block starts with "-- name: <table>" and is one SELECT.
--- Times are in seconds; "first pump" = first fire engine to arrive (the
--- measure the LFB uses for its 6-minute target).
+-- Times are in seconds; "first pump" = first fire engine to arrive, timed
+-- by the LFB from the moment the engine is sent to its arrival. This is the
+-- measure behind the LFB's attendance standards: first engine within an
+-- average of 6 minutes, second within an average of 8 minutes, and first
+-- engine within 10 minutes on at least 90% of occasions.
 -- ============================================================================
 
 -- name: monthly_london
@@ -15,7 +18,13 @@ WITH inc AS (
            round(avg(f.first_pump_s), 1)                               AS first_pump_mean_s,
            quantile_cont(f.first_pump_s, 0.5)                          AS first_pump_median_s,
            quantile_cont(f.first_pump_s, 0.9)                          AS first_pump_p90_s,
-           round(100 * avg(CAST(f.within_target AS INTEGER)), 2)       AS pct_within_6min
+           round(100 * avg(CAST(f.within_target AS INTEGER)), 2)       AS pct_within_6min,
+           round(100 * avg(CAST(f.first_pump_s <= 600 AS INTEGER)), 2)  AS pct_within_10min,
+           round(avg(f.second_pump_s), 1)                              AS second_pump_mean_s,
+           round(sum(f.notional_cost_gbp) FILTER (WHERE t.incident_group = 'False Alarm'))
+                                                                       AS false_alarm_notional_cost_gbp,
+           count(f.first_pump_s)                                       AS incidents_with_first_pump,
+           count(f.second_pump_s)                                      AS incidents_with_second_pump
     FROM fact_incident f
     JOIN dim_date d USING (date_key)
     LEFT JOIN dim_incident_type t USING (incident_type_key)
@@ -23,15 +32,24 @@ WITH inc AS (
 ), mob AS (
     SELECT d.year_month,
            count(*)                                         AS mobilisations,
-           round(avg(m.turnout_s) FILTER (WHERE m.pump_order = 1), 1) AS first_pump_turnout_mean_s,
-           round(avg(m.travel_s)  FILTER (WHERE m.pump_order = 1), 1) AS first_pump_travel_mean_s
+           -- turnout and travel of the first engine, on the same engines (both known)
+           round(avg(m.turnout_s) FILTER (WHERE m.pump_order = 1 AND m.turnout_s IS NOT NULL
+                                                AND m.travel_s IS NOT NULL), 1) AS first_pump_turnout_mean_s,
+           round(avg(m.travel_s)  FILTER (WHERE m.pump_order = 1 AND m.turnout_s IS NOT NULL
+                                                AND m.travel_s IS NOT NULL), 1) AS first_pump_travel_mean_s,
+           count(*)               FILTER (WHERE m.pump_order = 1 AND m.turnout_s IS NOT NULL
+                                                AND m.travel_s IS NOT NULL)     AS first_pump_mobilisations
     FROM fact_mobilisation m
     JOIN dim_date d USING (date_key)
     GROUP BY d.year_month
 )
-SELECT inc.*, mob.mobilisations, mob.first_pump_turnout_mean_s, mob.first_pump_travel_mean_s,
+SELECT inc.* EXCLUDE (pct_within_10min, second_pump_mean_s, false_alarm_notional_cost_gbp,
+                      incidents_with_first_pump, incidents_with_second_pump),
+       mob.mobilisations, mob.first_pump_turnout_mean_s, mob.first_pump_travel_mean_s,
        CASE WHEN inc.year_month < strftime(DATE '{reform_date}', '%Y-%m')
-            THEN 'Before 2014 closures' ELSE 'After 2014 closures' END AS reform_period
+            THEN 'Before 2014 closures' ELSE 'After 2014 closures' END AS reform_period,
+       inc.pct_within_10min, inc.second_pump_mean_s, inc.false_alarm_notional_cost_gbp,
+       inc.incidents_with_first_pump, inc.incidents_with_second_pump, mob.first_pump_mobilisations
 FROM inc LEFT JOIN mob USING (year_month)
 ORDER BY year_month;
 
@@ -43,10 +61,16 @@ SELECT d.year_month,
        round(1000.0 * count(*) / any_value(b.population_2021), 3) AS incidents_per_1000_residents,
        round(avg(f.first_pump_s), 1)                         AS first_pump_mean_s,
        quantile_cont(f.first_pump_s, 0.5)                    AS first_pump_median_s,
-       round(100 * avg(CAST(f.within_target AS INTEGER)), 2) AS pct_within_6min
+       round(100 * avg(CAST(f.within_target AS INTEGER)), 2) AS pct_within_6min,
+       round(100 * avg(CAST(f.first_pump_s <= 600 AS INTEGER)), 2) AS pct_within_10min,
+       count(*) FILTER (WHERE t.incident_group = 'Fire')        AS fires,
+       count(*) FILTER (WHERE t.incident_group = 'False Alarm') AS false_alarms,
+       round(sum(f.first_pump_s), 0)                         AS first_pump_total_s,
+       count(f.first_pump_s)                                 AS incidents_with_first_pump
 FROM fact_incident f
 JOIN dim_date d USING (date_key)
 LEFT JOIN dim_borough b USING (borough_code)
+LEFT JOIN dim_incident_type t USING (incident_type_key)
 WHERE f.borough_code IS NOT NULL
 GROUP BY d.year_month, f.borough_code, b.borough_name
 ORDER BY d.year_month, b.borough_name;

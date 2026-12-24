@@ -24,6 +24,7 @@ on:
       - '*.py'
       - 'requirements.txt'
       - 'docs/**'
+      - 'data/gold/**'
       - '.github/workflows/**'
   workflow_dispatch:
 
@@ -98,6 +99,9 @@ jobs:
           mkdir -p site
           cp -r docs/. site/
           cp output/dashboard_data.json site/dashboard_data.json
+          # The report (docs/index.html) reads these tables: publish them next to it.
+          mkdir -p site/data
+          cp data/gold/*.csv site/data/
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4

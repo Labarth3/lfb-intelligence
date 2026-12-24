@@ -75,6 +75,11 @@ jobs:
       - name: Ingest, build the warehouse, check, export gold tables
         run: python -m lfb_warehouse run ${{ inputs.force && '--force' || '' }}
 
+      - name: Collect new incident reports from london-fire.gov.uk
+        # Not critical: if the website is unreachable, keep last week's file.
+        continue-on-error: true
+        run: python -m lfb_warehouse reports
+
       - name: Publish silver files to the release
         run: |
           if ! gh release view "$RELEASE" > /dev/null 2>&1; then

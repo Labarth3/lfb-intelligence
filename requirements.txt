@@ -9,3 +9,4 @@ duckdb>=1.1.0
 pyarrow>=15.0.0
 python-calamine>=0.2.0
 pyproj>=3.6.0
+beautifulsoup4>=4.12
