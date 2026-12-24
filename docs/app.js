@@ -502,6 +502,8 @@ function setupRouter() {
     const active = views.find(v => v.dataset.view === view);
     document.title = `${view === "home" ? "When Every Second Counts" : active.dataset.title} · London Fire Brigade response times`;
     if (view === "boroughs" && arg && onBoroughRoute) onBoroughRoute(arg);
+    // Map previews are heavy: load them only once their section is opened.
+    active.querySelectorAll("iframe[data-src]").forEach(f => { f.src = f.dataset.src; f.removeAttribute("data-src"); });
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
     // Charts drawn while their section was hidden need their size again.
     requestAnimationFrame(() => Object.values(window.Chart?.instances || {}).forEach(c => c.resize()));
