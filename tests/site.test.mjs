@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseCSV, mmss, wmean, shiftMonth, ordinal, londonSummary, boroughSummary, byYear } from "../docs/app.js";
+import { parseCSV, mmss, wmean, shiftMonth, ordinal, londonSummary, boroughSummary, byYear, parseRoute } from "../docs/app.js";
 
 test("CSV with quotes, commas and new lines", () => {
   const rows = parseCSV('a,b,c\n1,"x, ""y""",2.5\n2,"line\nbreak",\n');
@@ -50,4 +50,12 @@ test("borough figures use totals, not averages of averages", () => {
   assert.equal(s.first_s, 375);
   assert.equal(s.pct6, 50);
   assert.equal(s.false_alarm_pct, 50);
+});
+
+test("parseRoute maps hashes to sections", () => {
+  assert.deepEqual(parseRoute(""), { view: "home", arg: null });
+  assert.deepEqual(parseRoute("#trend"), { view: "trend", arg: null });
+  assert.deepEqual(parseRoute("#boroughs/Barking%20and%20Dagenham"), { view: "boroughs", arg: "Barking and Dagenham" });
+  assert.deepEqual(parseRoute("#findings"), { view: "insights", arg: null });
+  assert.deepEqual(parseRoute("#nonsense"), { view: "home", arg: null });
 });

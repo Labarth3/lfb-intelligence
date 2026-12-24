@@ -314,9 +314,12 @@ function renderBoroughs(boroughRows, reports, latest) {
     : `${over6.length} of the 33 boroughs have their own average above 6 minutes over the last 12 months: ` +
       `${over6.map(r => `${r.name} (${mmss(r.first_s)})`).join(", ")}.` +
       (over6.every(r => !INNER_LONDON.has(r.name)) ? " All of them are in Outer London." : ""));
+  setText("teaser-boroughs", over6.length
+    ? `${over6.length} of the 33 boroughs average above 6 minutes over the last 12 months. The slowest: ${over6[over6.length - 1].name} (${mmss(over6[over6.length - 1].first_s)}).`
+    : "Every borough averages within 6 minutes over the last 12 months.");
   if (over6.length) {
-    setText("rec-outer", `Driving is about three quarters of the first engine's time. Over the last 12 months, ${over6.length} boroughs have an average above 6 minutes, all ` +
-      `${over6.every(r => !INNER_LONDON.has(r.name)) ? "in Outer London" : "listed above"}: the slowest are ` +
+    setText("rec-outer", `Driving is about three quarters of the first engine's time. Over the last 12 months, ${over6.length} boroughs have an average above 6 minutes` +
+      `${over6.every(r => !INNER_LONDON.has(r.name)) ? ", all in Outer London" : ""}. The slowest are ` +
       `${[...over6].reverse().slice(0, 3).map(r => `${r.name} (${mmss(r.first_s)})`).join(", ")}.`);
   }
   const faTop = [...ranked].sort((a, b) => b.false_alarm_pct - a.false_alarm_pct).slice(0, 3);
@@ -359,8 +362,14 @@ function renderBoroughs(boroughRows, reports, latest) {
   names.forEach(n => select.append(el("option", { value: n, text: n })));
   select.addEventListener("change", () => showBorough(select.value));
 
+  onBoroughRoute = arg => {
+    const match = names.find(n => n.toLowerCase() === arg.toLowerCase());
+    if (match) showBorough(match);
+  };
+
   function showBorough(name) {
     select.value = name;
+    if (location.hash.startsWith("#boroughs")) history.replaceState(null, "", `#boroughs/${encodeURIComponent(name)}`);
     const r = ranked.find(x => x.name === name);
     const rs = rowsOf(name).filter(x => x.year_month > from36);
     const londonByMonth = new Map();
@@ -442,6 +451,66 @@ function renderReportsSummary(reports) {
   setText("reports-first", firstYear < 2021 ? "2021" : String(firstYear));
 }
 
+
+// ---------- Sections (one page, one section shown at a time) ----------
+export const ROUTES = ["home", "trend", "boroughs", "insights", "recommendations", "maps", "method"];
+const LEGACY = { now: "home", "boroughs-section": "boroughs", findings: "insights", about: "method", "": "home" };
+
+/** "#boroughs/Havering" -> { view: "boroughs", arg: "Havering" }; unknown -> home. */
+export function parseRoute(hash) {
+  const raw = decodeURIComponent(String(hash || "").replace(/^#\/?/, ""));
+  const [head, ...rest] = raw.split("/");
+  const view = ROUTES.includes(head) ? head : (LEGACY[head] ?? "home");
+  return { view, arg: rest.join("/") || null };
+}
+
+let onBoroughRoute = null;
+
+function setupRouter() {
+  const views = [...document.querySelectorAll(".view")];
+  if (!views.length) return;
+  document.body.classList.add("routed");
+  const links = [...document.querySelectorAll("[data-route]")];
+  const menu = document.getElementById("nav-links");
+  const toggle = document.querySelector(".nav-toggle");
+  toggle?.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+
+  // "Previous / next" links at the end of each section.
+  views.forEach((v, i) => {
+    const pager = document.createElement("div");
+    pager.className = "pager"; pager.setAttribute("role", "navigation"); pager.setAttribute("aria-label", "Previous and next section");
+    const link = (to, cls, label) => {
+      const a = document.createElement("a");
+      a.href = `#${to.dataset.view}`; a.className = cls;
+      const small = document.createElement("small"); small.textContent = label;
+      const span = document.createElement("span"); span.textContent = to.dataset.title;
+      a.append(small, span); return a;
+    };
+    if (i > 0) pager.append(link(views[i - 1], "prev", "← Previous"));
+    if (i < views.length - 1) pager.append(link(views[i + 1], "next", "Next →"));
+    v.append(pager);
+  });
+
+  const show = (scroll) => {
+    const { view, arg } = parseRoute(location.hash);
+    views.forEach(v => v.classList.toggle("active", v.dataset.view === view));
+    links.forEach(a => a.classList.toggle("active", a.dataset.route === view));
+    if (menu) { menu.classList.remove("open"); toggle?.setAttribute("aria-expanded", "false"); }
+    const active = views.find(v => v.dataset.view === view);
+    document.title = `${view === "home" ? "When Every Second Counts" : active.dataset.title} · London Fire Brigade response times`;
+    if (view === "boroughs" && arg && onBoroughRoute) onBoroughRoute(arg);
+    if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+    // Charts drawn while their section was hidden need their size again.
+    requestAnimationFrame(() => Object.values(window.Chart?.instances || {}).forEach(c => c.resize()));
+  };
+  window.addEventListener("hashchange", () => show(true));
+  show(false);
+  return show;
+}
+
 function revealOnScroll() {
   const items = document.querySelectorAll(".animate-on-scroll");
   if (!("IntersectionObserver" in window)) return;
@@ -452,7 +521,10 @@ function revealOnScroll() {
   items.forEach(n => io.observe(n));
 }
 
+let rerouteAfterData = null;
+
 async function main() {
+  rerouteAfterData = setupRouter();
   revealOnScroll();
   try {
     const [london, boroughs, reports] = await Promise.all([
@@ -464,7 +536,9 @@ async function main() {
     renderValidation(years);
     renderReportsSummary(reports);
     renderBoroughs(boroughs, reports, latest);
+    setText("teaser-trend", document.getElementById("trend-text")?.textContent || "");
     document.body.classList.add("ready");
+    if (rerouteAfterData && parseRoute(location.hash).arg) rerouteAfterData(false);
   } catch (e) {
     console.error(e);
     setText("load-error", "The data could not be loaded. Please reload the page.");
