@@ -102,6 +102,10 @@ jobs:
           # The report (docs/index.html) reads these tables: publish them next to it.
           mkdir -p site/data
           cp data/gold/*.csv site/data/
+          # Browsers keep app.js for a few minutes: give it a new URL at each deploy
+          # so a new page never runs with an old script.
+          sed -i "s|src=\"app.js\"|src=\"app.js?v=${GITHUB_SHA::7}\"|" site/index.html
+          grep -q "app.js?v=" site/index.html
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
